@@ -34,6 +34,25 @@ An ENTSO-E token is optional. To use one, copy `.env.example` to `.env` and fill
 | `tests/` | Tests; `fixtures/` holds recorded real responses (ENTSO-E: made-up samples) |
 | `docs/` | Design, build plan, sources, data dictionary, test plan and security |
 
+## Connect to Claude Desktop
+
+In Claude Desktop open Settings, then Developer, then Edit Config. Add this entry, with the path of
+your own copy, save, and restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "signal380": {
+      "command": "C:\\path\\to\\Signal380\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "signal380", "mcp"]
+    }
+  }
+}
+```
+
+Then ask: "Which data is there on electricity import from France in 2026?"
+On macOS and Linux the command is `.venv/bin/python`. Today there is one tool, `find_data`.
+
 ## Data
 
 Grid and balancing data: Elia Open Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

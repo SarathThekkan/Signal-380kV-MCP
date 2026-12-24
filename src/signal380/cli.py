@@ -1,4 +1,4 @@
-"""Command line: `python -m signal380 backfill <source> <from> <to>`."""
+"""Command line: `backfill <source> <from> <to>` and `mcp`, after `python -m signal380`."""
 
 import argparse
 import sqlite3
@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from signal380 import collect, db, sources
+from signal380 import collect, db, mcp_server, sources
 from signal380.rules import BRUSSELS
 
 DB_FILE = sources.RAW_DIR.parent / "signal.db"
@@ -68,7 +68,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     fill.add_argument("first", type=date.fromisoformat, metavar="from", help="YYYY-MM-DD")
     fill.add_argument("last", type=date.fromisoformat, metavar="to", help="YYYY-MM-DD, included")
     fill.set_defaults(run=_backfill)
+    commands.add_parser("mcp", help="run the tool server for Claude, ChatGPT or Gemini")
     args = parser.parse_args(argv)
+    if args.command == "mcp":  # standard output carries the protocol: print nothing
+        mcp_server.create_server(DB_FILE).run()
+        return 0
     conn = db.connect(DB_FILE)
     try:
         print(args.run(args, conn))

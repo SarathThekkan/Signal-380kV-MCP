@@ -166,6 +166,21 @@ def refresh(
     return len(found)
 
 
+def ensure(
+    conn: sqlite3.Connection, fetch: Fetch = sources.fetch, raw_dir: Path = sources.RAW_DIR
+) -> None:
+    """Read the catalogue if it is missing or a day old. An old one is used when the source
+    does not answer."""
+    read = conn.execute("SELECT MAX(refreshed_at) FROM dataset").fetchone()[0]
+    if read and datetime.now(UTC) - datetime.fromisoformat(read) < MAX_AGE:
+        return
+    try:
+        refresh(conn, fetch, raw_dir)
+    except sources.SourceError:
+        if not read:
+            raise
+
+
 def load(conn: sqlite3.Connection, dataset_id: str) -> Dataset | None:
     row = conn.execute("SELECT * FROM dataset WHERE id = ?", (dataset_id,)).fetchone()
     if row is None:
