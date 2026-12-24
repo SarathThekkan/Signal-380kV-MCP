@@ -1,0 +1,21 @@
+#!/bin/sh
+# Full gate before every push (coverage floors, pip-audit, gitleaks on history).
+# Also refuses a force-push to main or deleting it: this hook guards main
+# in addition to any branch protection on GitHub.
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    if [ "$local_sha" = "$zero" ]; then
+      echo "pre-push: refused, deleting main"; exit 1
+    fi
+    if [ "$remote_sha" != "$zero" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+      echo "pre-push: refused, force-push to main would drop pushed commits"; exit 1
+    fi
+  fi
+done
+# The gate runs on the files on disk, so they must be exactly the commits being pushed.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: refused, commit or stash your changes first (the gate checks the files on disk)"
+  exit 1
+fi
+exec python check.py --push

@@ -1,0 +1,22 @@
+# secrets
+.env
+# data and outputs (never committed)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.eml
+out/
+# drafts and notes that stay on this computer (public repository)
+private/
+# python and tools
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.json
+htmlcov/

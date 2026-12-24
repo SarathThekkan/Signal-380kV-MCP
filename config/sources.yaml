@@ -1,0 +1,112 @@
+# Source and terms register. fetch() refuses any host not listed here,
+# and any source whose terms_status is not "checked" (outside tests).
+# Fields marked "to_map" are filled after reading the real dataset or feed.
+version: 1
+sources:
+  - id: elia_od_imbalance
+    name: Elia Open Data, imbalance prices per quarter-hour (ods134)
+    kind: market
+    format: json
+    base_url: https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods134/records
+    allowed_hosts: [opendata.elia.be]
+    refresh_min: 15
+    auth_env: null
+    terms_status: checked
+    terms_note: Terms read by the owner on 30 November; documented API only, no page scraping. Data is NotValidated until after the 15th of the next month.
+    # Rows with ts before this (UTC) are stored with is_simulated = 1. ods134 holds real published
+    # values (the [Simulated] datasets are ods211 and ods212), so none: decided 30 November.
+    simulated_until: null
+    # Source field holding the quality status; anything but "Validated" is provisional.
+    quality_field: qualitystatus
+    series:
+      imbalance_price: {field: imbalanceprice, unit: EUR/MWh}
+  - id: elia_od_volumes
+    name: Elia Open Data, activated balancing volumes per quarter-hour (ods132)
+    kind: market
+    format: json
+    base_url: https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods132/records
+    allowed_hosts: [opendata.elia.be]
+    refresh_min: 15
+    auth_env: null
+    terms_status: checked
+    terms_note: Same Elia Open Data terms as above. Documented API only.
+    simulated_until: null
+    # No quality field: a row is provisional until after the 15th of the month after its own.
+    quality_field: null
+    series:
+      afrr_up: {field: afrrbeup, unit: MW}
+      mfrr_sa_up: {field: mfrrbesaup, unit: MW}
+      mfrr_da_up: {field: mfrrbedaup, unit: MW}
+      afrr_down: {field: afrrbedown, unit: MW}
+      mfrr_sa_down: {field: mfrrbesadown, unit: MW}
+      mfrr_da_down: {field: mfrrbedadown, unit: MW}
+  - id: elia_od_system_imbalance
+    name: Elia Open Data, system imbalance per quarter-hour (ods162)
+    kind: grid
+    format: json
+    base_url: https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods162/records
+    allowed_hosts: [opendata.elia.be]
+    refresh_min: 15
+    auth_env: null
+    terms_status: checked
+    terms_note: Same Elia Open Data terms as above. Documented API only.
+    simulated_until: null
+    # Read 3 Dec: the dataset holds the current Brussels day only; the same field is in ods134.
+    quality_field: qualitystatus
+    series:
+      system_imbalance: {field: systemimbalance, unit: MW}
+      # Added 4 Dec: ods134 can lag by days. fill_only never replaces another source's value.
+      imbalance_price: {field: imbalanceprice, unit: EUR/MWh, fill_only: true}
+  - id: entsoe_day_ahead
+    name: ENTSO-E Transparency, day-ahead prices BE
+    kind: market
+    format: xml
+    base_url: https://web-api.tp.entsoe.eu/api
+    allowed_hosts: [web-api.tp.entsoe.eu]
+    refresh_min: 60
+    auth_env: ENTSOE_TOKEN
+    auth_param: securityToken
+    provisional: false  # auction results are final
+    terms_status: checked
+    terms_note: Accepted by the owner on 3 December. Documented API only; about 400 requests per minute.
+    params: {documentType: A44, in_Domain: 10YBE----------2, out_Domain: 10YBE----------2}
+    series:
+      day_ahead_price: {field: price.amount, unit: EUR/MWh}
+  - id: entsoe_load
+    name: ENTSO-E Transparency, actual total load BE
+    provisional: true  # measured values can still be revised
+    kind: grid
+    format: xml
+    base_url: https://web-api.tp.entsoe.eu/api
+    allowed_hosts: [web-api.tp.entsoe.eu]
+    refresh_min: 60
+    auth_env: ENTSOE_TOKEN
+    auth_param: securityToken
+    terms_status: checked
+    terms_note: Same ENTSO-E terms as above.
+    params: {documentType: A65, processType: A16, outBiddingZone_Domain: 10YBE----------2}
+    series:
+      load_actual: {field: quantity, unit: MW}
+  - id: eurlex_legislation
+    name: EUR-Lex, Parliament and Council legislation (official RSS)
+    kind: text
+    format: rss
+    base_url: https://eur-lex.europa.eu/EN/display-feed.rss
+    allowed_hosts: [eur-lex.europa.eu]
+    params: {rssId: 162}
+    refresh_min: 1440
+    auth_env: null
+    terms_status: checked
+    terms_note: Accepted by the owner on 3 December for feed reading. Official feed only, no page scraping.
+    language: en
+  - id: ec_energy_news
+    name: European Commission, energy news (RSS)
+    kind: text
+    format: rss
+    base_url: https://energy.ec.europa.eu/node/2/rss_en
+    allowed_hosts: [energy.ec.europa.eu]
+    refresh_min: 1440
+    auth_env: null
+    terms_status: checked
+    terms_note: Accepted by the owner on 3 December for feed reading. Feed only, no page scraping.
+    language: en

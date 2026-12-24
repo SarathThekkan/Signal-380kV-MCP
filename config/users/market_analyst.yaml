@@ -1,0 +1,9 @@
+# Example profile for the demo. Recipients come only from this file.
+name: Market analyst (example)
+role: market_analyst
+email: ""
+settings:
+  price_spike.multiple: 3
+  price_spike.min_periods: 1
+  channel: email
+  digest_time: "07:00"

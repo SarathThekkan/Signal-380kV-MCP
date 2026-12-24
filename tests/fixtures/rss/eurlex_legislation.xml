@@ -1,0 +1,916 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" media="screen" href="./../screen-rss.xsl"?>
+<rss version="2.0">
+<channel xmlns:dc="http://purl.org/dc/elements/1.1/">
+   <title>1 - All Parliament and Council legislation</title>
+   <pubDate>Thu, 03 Dec 2026 08:00:56 +0100</pubDate>
+   <description>This feed retrieves legislative acts adopted by the Council or jointly by the Council and the European Parliament.</description>
+   <language>en</language>
+   <link>https://eur-lex.europa.eu/homepage.html</link>
+   <image>
+      <title>1 - All Parliament and Council legislation</title>
+      <url>https://eur-lex.europa.eu/images/eurlex_logo.png</url>
+      <link>https://eur-lex.europa.eu/homepage.html</link>
+   </image>
+   <item>
+      <title>CELEX:32022L2380R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32022L2380R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:f61e49b2-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:31996L0071R(09)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:31996L0071R(09)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:eb5842f2-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>EP, Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32014L0068R(09)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32014L0068R(09)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:611085e0-edf1-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:31994R2965R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:31994R2965R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:eb5e0f53-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2665: Council Implementing Regulation (EU) 2026/2665 of 1 December 2026 implementing Regulation (EU) 2020/1998 concerning restrictive measures against serious human rights violations and abuses</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2665</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:7b33f5b6-edf1-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32000L0014R(03)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32000L0014R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9fb88529-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024L1640R(04)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024L1640R(04)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9fbbe08a-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2664: Council Decision (CFSP) 2026/2664 of 1 December 2026 amending Decision (CFSP) 2020/1999 concerning restrictive measures against serious human rights violations and abuses</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2664</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:57db0a37-edf1-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32014R0536R(16)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32014R0536R(16)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9fbe9fab-edf0-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D0569: Council Decision (EU) 2026/569 of 19 November 2026 on the security rules for protecting EU classified information and repealing Decision 2013/488/EU</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D0569</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:7d9d2d87-edf1-11f1-a9c0-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024D1472R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024D1472R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:0d7804f3-ed28-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2661: Council Decision (CFSP) 2026/2661 of 30 November 2026 in support of the International Partnership for Nuclear Disarmament Verification (IPNDV)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2661</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:5f2aefc9-ed28-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2662: Decision (EU) 2026/2662 of the European Parliament and of the Council of 25 November 2026 empowering France to accede to the Inter-American Convention for the Protection and Conservation of Sea Turtles</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2662</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c1f7dd11-ed27-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026L2653: Council Directive (EU) 2026/2653 of 30 November 2026 amending Directive 2006/112/EC as regards the extension of the application period of the optional reverse charge mechanism in relation to supplies of certain goods and services susceptible to fraud and of the Quick Reaction Mechanism against VAT fraud</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026L2653</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:cd65c755-ed28-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2591: Council Decision (EU) 2026/2591 of 9 November 2026 on the signing and provisional application of the Agreement between the European Union and Australia on the participation of Australia in Union programmes</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2591</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:78ff6e60-ec5f-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2627: Council Implementing Decision (EU) 2026/2627 of 19 November 2026 on making the financial assistance under Regulation (EU) 2025/1106 available to Hungary</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2627</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:13c1a820-ec60-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2202R(02):            Berichtigung der Verordnung (EU) 2026/2202 des Europäischen Parlaments und des Rates vom 16. September 2026 zur Änderung der Verordnung (EG) Nr. 261/2004 des Europäischen Parlaments und des Rates über eine gemeinsame Regelung für Ausgleichs- und Unterstützungsleistungen für Fluggäste im Fall der Nichtbeförderung und bei Annullierung oder großer Verspätung von Flügen und der Verordnung (EG) Nr. 2027/97 des Rates über die Haftung von Luftfahrtunternehmen bei der Beförderung von Fluggästen und deren Gepäck im Luftverkehr (ABl. L, 2026/2202, 2.10.2026)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2202R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:de2ba85f-ec5e-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>EP, Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32018L0957R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32018L0957R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:ccfc173e-ec5e-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, EP</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024D2840R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024D2840R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d3e4afed-ea02-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2296R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2296R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:29215dc0-ea03-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024D1455R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024D1455R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:da8bdf95-ea02-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2534: Regulation (EU) 2026/2534 of the European Parliament and of the Council of 21 October 2026 amending Regulation (EU) 2017/2107 laying down management, conservation and control measures applicable in the Convention area of the International Commission for the Conservation of Atlantic Tunas (ICCAT), Regulation (EU) 2018/975 laying down management, conservation and control measures applicable in the South Pacific Regional Fisheries Management Organisation (SPRFMO) Convention Area, Regulation (EU) 2019/833 laying down conservation and enforcement measures applicable in the Regulatory Area of the Northwest Atlantic Fisheries Organisation, Regulation (EU) 2021/56 laying down management, conservation and control measures applicable in the Inter-American Tropical Tuna Convention, Regulation (EU) 2022/2056 laying down conservation and management measures applicable in the Western and Central Pacific Fisheries Convention Area, Regulation (EU) 2022/2343 laying down management, conservation and control measures applicable in the Indian Ocean Tuna Commission (IOTC) Area of Competence, and Regulation (EU) 2023/2053 establishing a multiannual management plan for bluefin tuna in the eastern Atlantic and the Mediterranean</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2534</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c955ad16-ea04-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025R0040R(08):            Berichtigung der Verordnung (EU) 2025/40 des Europäischen Parlaments und des Rates vom 19. Dezember 2024 über Verpackungen und Verpackungsabfälle, zur Änderung der Verordnung (EU) 2019/1020 und der Richtlinie (EU) 2019/904 sowie zur Aufhebung der Richtlinie 94/62/EG (ABl. L, 2025/40, 22.1.2025)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025R0040R(08)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:da39a0e4-ea02-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32023R0956R(05)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32023R0956R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:25a0745e-ea03-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026L2610: Directive (EU) 2026/2610 of the European Parliament and of the Council of 25 November 2026 amending Directive 1999/62/EC as regards the variation of charges for heavy-duty vehicles based on their CO2 emissions and to clarify and simplify certain provisions (Text with EEA relevance)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026L2610</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:8bf819e3-ea03-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2632: Council Regulation (EU) 2026/2632 of 25 November 2026 amending Regulation (EU) No 833/2014 concerning restrictive measures in view of Russia’s actions destabilising the situation in Ukraine</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2632</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:ac2003a6-e93a-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2622: Council Decision (CFSP) 2026/2622 of 25 November 2026 amending Decision 2014/512/CFSP concerning restrictive measures in view of Russia’s actions destabilising the situation in Ukraine</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2622</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:6b637180-e93a-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32013R0472R(03)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32013R0472R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:18badc0b-e93a-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:31998L0056R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:31998L0056R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:f9d9fd92-e870-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2623: Council Implementing Decision (EU) 2026/2623 of 23 November 2026 amending Implementing Decision (EU) 2026/919 approving assistance to Ukraine in implementing the Ukrainian Financing Strategy</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2623</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:003e57d6-e871-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2633: Council Decision (CFSP) 2026/2633 of 23 November 2026 amending Decision (CFSP) 2024/1472 on a European Union Diplomatic Academy</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2633</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:bb75d73e-e7a8-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2619: Council Decision (CFSP) 2026/2619 of 23 November 2026 in support of enhancing the operational effectiveness of the Organisation for the Prohibition of Chemical Weapons (OPCW)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2619</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:22ed12c4-e7a8-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2600: Council Decision (CFSP) 2026/2600 of 23 November 2026 amending Decision (CFSP) 2021/1143 on a European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2600</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:712fdd11-e7a8-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2607: Council Decision (EU, Euratom) 2026/2607 of 23 November 2026 amending the Council’s Rules of Procedure</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2607</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c5d313b4-e7a9-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2615: Council Decision (CFSP) 2026/2615 of 23 November 2026 on Union support for the activities of the Preparatory Commission for the Comprehensive Nuclear-Test-Ban Treaty Organization (CTBTO) in order to strengthen its monitoring and verification capabilities</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2615</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:08349999-e7a9-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R0382R(05)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R0382R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:58088b35-e7a9-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2621: Council Decision (CFSP) 2026/2621 of 23 November 2026 amending Decision (CFSP) 2019/1894 concerning restrictive measures in view of Türkiye’s unauthorised drilling activities in the Eastern Mediterranean</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2621</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c0813ae3-e7a9-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D06168: Council Decision of 19 November 2026 replacing an alternate member of the Management Board of the European Foundation for the improvement of living and working conditions for Portugal</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D06168</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:5abf6dd8-e7a9-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2616: Council Implementing Regulation (EU) 2026/2616 of 23 November 2026 implementing Regulation (EC) No 2580/2001 on specific restrictive measures directed against certain persons and entities with a view to combating terrorism</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2616</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:f7202e93-e72a-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2609: Council Decision (EU) 2026/2609 of 17 November 2026 authorising the opening of negotiations for an agreement between the European Union and the Arab Republic of Egypt and an agreement between the European Union and the Hashemite Kingdom of Jordan on sustainable investment facilitation</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2609</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:78301aeb-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2605: Council Decision (CFSP) 2026/2605 of 23 November 2026 amending Decision (CFSP) 2026/455 on restrictive measures to combat terrorism</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2605</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:efcb32c1-e72a-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2618: Council Decision (CFSP) 2026/2618 of 20 November 2026 on an assistance measure under the European Peace Facility to support the Armed Forces of Ukraine through the joint procurement of military equipment not designed to deliver lethal force</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2618</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:822d7a6c-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32021R2259R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32021R2259R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:782a6bb9-e6de-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2606: Council Implementing Decision (EU) 2026/2606 of 17 November 2026 amending Implementing Decision (EU) 2026/410 on making the financial assistance under Regulation (EU) 2025/1106 available to Italy</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2606</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:20ddd37c-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2608: Council Decision (EU) 2026/2608 of 9 November 2026 on the position to be taken on behalf of the European Union within the World Customs Organization with regard to a Recommendation concerning the amendment of the Nomenclature appended as an Annex to the Harmonized System Convention and the approval of Explanatory Notes, Classification Opinions or other advice on the interpretation of the Harmonized System and recommendations to secure uniformity in the interpretation of the Harmonized System under the Harmonized System Convention</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2608</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9a53d6f3-e6de-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2596: Council Implementing Decision (EU) 2026/2596 of 16 November 2026 establishing the satisfactory fulfilment of the conditions for the partial payment of the ninth instalment under the Ukraine Plan of the Ukraine Facility</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2596</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:28c3ebc6-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32014R1286R(09)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32014R1286R(09)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:1e282955-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2620: Council Decision (CFSP) 2026/2620 of 20 November 2026 on an assistance measure under the European Peace Facility to support the Armed Forces of Ukraine through the joint procurement of military equipment designed to deliver lethal force</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2620</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c236740b-e6df-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025R1472R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025R1472R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:15234eb7-e483-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025D1471R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025D1471R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:afaa4974-e482-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2603: Council Decision (EU) 2026/2603 of 29 October 2026 appointing an alternate member, proposed by the Kingdom of the Netherlands, of the Committee of the Regions</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2603</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:bf8a5ae9-e483-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2599: Council Decision (EU) 2026/2599 of 19 November 2026 establishing the position to be taken on behalf of the European Union in the Partnership Council established by the Trade and Cooperation Agreement between the European Union and the European Atomic Energy Community, of the one part, and the United Kingdom of Great Britain and Northern Ireland, of the other part, as regards decision No 1/2026 of the Partnership Council</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2599</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:be570b07-e483-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32023R1230R(06):            Rectificatif au règlement (UE) 2023/1230 du Parlement européen et du Conseil du 14 juin 2023 sur les machines, abrogeant la directive 2006/42/CE du Parlement européen et du Conseil et la directive 73/361/CEE du Conseil (JO L 165 du 29.6.2023)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32023R1230R(06)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:11c9c370-e483-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2598: Council Decision (EU) 2026/2598 of 16 November 2026 appointing a member, proposed by the Kingdom of Spain, of the Committee of the Regions</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2598</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:25f92714-e483-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024R1781R(05)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024R1781R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:3694b26a-e3bb-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32009L0125R(04)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32009L0125R(04)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:866f5ace-e3bb-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32009L0110R(05)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32009L0110R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:671864c1-e3ba-11f1-b745-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2552: Council Decision (EU) 2026/2552 of 9 November 2026 on the position to be taken on behalf of the European Union within the Committee on Customs established under the Free Trade Agreement between the European Union and the Republic of Singapore concerning the mutual recognition of the Secure Trade Partnership Plus Programme of Singapore and the Authorised Economic Operator Programme of the European Union</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2552</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:ac678980-e319-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32023R1230R(05):            Berichtigung der Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14. Juni 2023 über Maschinen und zur Aufhebung der Richtlinie 2006/42/EG des Europäischen Parlaments und des Rates und der Richtlinie 73/361/EWG des Rates (ABl. L 165 vom 29.6.2023)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32023R1230R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:04e8f75e-e319-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2555: Council Decision (EU) 2026/2555 of 9 November 2026 on the position to be taken on behalf of the European Union within the EU-Central America Association Council concerning an amendment to Decision No 2/2020 of the EU-Central America Association Council to replace the Explanatory Note to Article 19 of Annex II to the Agreement establishing an Association between the European Union and its Member States, on the one hand, and Central America on the other and to insert Explanatory Notes to Articles 22 and 27 of Annex II to that Agreement</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2555</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:000d1c8f-e31a-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2553: Council Decision (EU) 2026/2553 of 9 November 2026 on the position to be adopted on behalf of the European Union within the EEA Joint Committee concerning an amendment to Annex IX (Financial services) to the EEA Agreement (EMIR CCP) (Text with EEA relevance)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2553</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:fd5ce5fc-e318-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2542: Council Decision (EU) 2026/2542 of 9 November 2026 on the position to be taken on behalf of the European Union within the World Forum for Harmonization of Vehicle Regulations of the United Nations Economic Commission for Europe concerning the November 2026 proposals for UN regulations</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2542</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:abc94daf-e319-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2554: Council Decision (CFSP) 2026/2554 of 16 November 2026 amending Decision (CFSP) 2023/2682 on an assistance measure under the European Peace Facility to support military actors and navies of coastal states involved in maritime security operations in the Gulf of Guinea</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2554</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:2016cc08-e228-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2556: Council Decision (CFSP) 2026/2556 of 16 November 2026 amending Decision (CFSP) 2024/2643 concerning restrictive measures in view of Russia’s destabilising activities</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2556</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d6dc3d6f-e1a4-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2550: Council Implementing Regulation (EU) 2026/2550 of 16 November 2026 implementing Regulation (EU) 2019/796 concerning restrictive measures against cyber-attacks threatening the Union or its Member States</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2550</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c9f600b7-e1a2-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2570: Council Decision (CFSP) 2026/2570 of 16 November 2026 amending Decision (CFSP) 2024/385 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2570</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d20efded-e1a4-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2546: Council Decision (CFSP) 2026/2546 of 16 November 2026 amending Decision (CFSP) 2019/797 concerning restrictive measures against cyber-attacks threatening the Union or its Member States</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2546</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c1d158d5-e1a2-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2568: Council Implementing Regulation (EU) 2026/2568 of 16 November 2026 implementing Regulation (EU) 2024/386 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2568</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:13319a49-e1a4-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2558: Council Implementing Regulation (EU) 2026/2558 of 16 November 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2558</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d1e1fa7c-e1a4-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2574: Council Implementing Regulation (EU) 2026/2574 of 16 November 2026 implementing Regulation (EU) No 269/2014 concerning restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2574</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:1a7246a9-e1ab-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2575: Council Decision (CFSP) 2026/2575 of 16 November 2026 amending Decision 2014/145/CFSP concerning restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2575</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:3df404eb-e1ad-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R2569: Council Implementing Regulation (EU) 2026/2569 of 16 November 2026 implementing Regulation (EU) 2020/1998 concerning restrictive measures against serious human rights violations and abuses</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2569</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d3f3b191-e1a6-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025R0395R(08)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025R0395R(08)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:b821fc65-e189-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2571: Council Decision (CFSP) 2026/2571 of 16 November 2026 amending Decision (CFSP) 2020/1999 concerning restrictive measures against serious human rights violations and abuses</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2571</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:1e070968-e1af-11f1-aefc-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2535: Council Decision (EU) 2026/2535 of 26 October 2026 on the position to be taken on behalf of the European Union within the Council of Members of the International Olive Council concerning the extension of the International Agreement on Olive Oil and Table Olives, 2015</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2535</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:987eb5b6-df04-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2541: Council Decision (EU) 2026/2541 of 29 October 2026 appointing an alternate member, proposed by the Italian Republic, of the Committee of the Regions</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2541</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:cc4f7038-df03-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2557: Council Decision (EU) 2026/2557 of 9 November 2026 on the position to be taken on behalf of the European Union within the Customs Cooperation Committee established under the Agreement establishing an Association between the European Community and Turkey concerning the adoption of a decision laying down detailed rules for the application of Decision No 1/95 of the EC-Turkey Association Council</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2557</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:d599854f-df03-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2549: Council Decision (EU) 2026/2549 of 9 November 2026 authorising participation in the negotiations for an international agreement to replace the International Tropical Timber Agreement</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2549</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:cba2b575-df03-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32020D0472R(04)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32020D0472R(04)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:0a6f6952-df05-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2543: Council Decision (EU) 2026/2543 of 9 November 2026 on the position to be adopted on behalf of the European Union within the EEA Joint Committee concerning an amendment to Annex II (Technical regulations, standards, testing and certification) and Protocol 37 (Containing the list provided for in Article 101) to the EEA Agreement (Directive on honey) (Text with EEA relevance)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2543</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:2ffd6eb0-df03-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2536: Council Decision (EU) 2026/2536 of 26 October 2026 on the position to be taken on behalf of the European Union within the Council of Members of the International Olive Council concerning the extension of the date for notifying acceptance of the amendment to Article 36 of the International Agreement on Olive Oil and Table Olives, 2015</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2536</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:72a9f4ca-df04-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32004F0757R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32004F0757R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:43874e46-df04-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2551: Council Implementing Decision (EU) 2026/2551 of 9 November 2026 authorising Slovenia to apply reduced rates of excise duty to unleaded petrol and gas oil used as motor fuels, pursuant to Article 19 of Directive 2003/96/EC</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2551</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:134315e6-df05-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D06026: Council Decision of 10 November 2026 replacing an alternate member of the Advisory Committee for the Coordination of Social Security Systems for Sweden</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D06026</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c0a50b62-de39-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2531: Council Decision (EU) 2026/2531 of 29 October 2026 appointing a member, proposed by the Republic of Malta, of the European Economic and Social Committee</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2531</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:c6692e08-de39-11f1-ba80-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32023D0229R(01):            Rectificatif à la décision (PESC) 2023/229 du Conseil du 2 février 2023 modifiant la décision (PESC) 2022/339 relative à une mesure d’assistance au titre de la facilité européenne pour la paix afin de soutenir les forces armées ukrainiennes (JO L 32 du 3.2.2023)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32023D0229R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:56fea2bc-dd70-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32024L2853R(03)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024L2853R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9095d492-dd70-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>European Parliament, Council of the European Union,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2508: Council Decision (CFSP) 2026/2508 of 9 November 2026 amending Decision (CFSP) 2022/1968 on a European Union Military Assistance Mission in support of Ukraine (EUMAM Ukraine)</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2508</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:57b98e4d-dd70-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D2507: Council Decision (CFSP) 2026/2507 of 9 November 2026 amending Decision (CFSP) 2024/2840 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Architecture</title>
+      <description/>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2507</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:e5d149f0-dd70-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025R1494R(05)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025R1494R(05)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:df1636c7-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025D0394R(07)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025D0394R(07)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9aea9589-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R1738R(03):            Berichtigung der Verordnung (EU) 2026/1738 des Europäischen Parlaments und des Rates vom 8. Juli 2026 über Anforderungen an die kreislauforientierte Konstruktion von Fahrzeugen und über die Bewirtschaftung von Altfahrzeugen, zur Änderung der Verordnungen (EU) Nr. 168/2013, (EU) 2018/858, (EU) 2019/1020 und (EU) 2023/1542 und zur Aufhebung der Richtlinien 2000/53/EG und 2005/64/EG (ABl. L, 2026/1738, 24.7.2026)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R1738R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:4026a701-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R1844R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R1844R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:a515bbcf-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32013L0055R(08)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32013L0055R(08)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:943227cf-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025D1495R(03)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025D1495R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9ad42758-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D1849R(02)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D1849R(02)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:94955675-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32025R0395R(07)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32025R0395R(07)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9a2dd537-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026R1848R(03)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R1848R(03)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:dfb9c9c9-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32026D1845R(01)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D1845R(01)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:9b33d38a-dca7-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union</dc:creator>
+   </item>
+   <item>
+      <title>CELEX:32019R0787R(10):            Berichtigung der Verordnung (EU) 2019/787 des Europäischen Parlaments und des Rates vom 17. April 2019 über die Begriffsbestimmung, Bezeichnung, Aufmachung und Kennzeichnung von Spirituosen, die Verwendung der Bezeichnungen von Spirituosen bei der Aufmachung und Kennzeichnung von anderen Lebensmitteln, den Schutz geografischer Angaben für Spirituosen und die Verwendung von Ethylalkohol und Destillaten landwirtschaftlichen Ursprungs in alkoholischen Getränken sowie zur Aufhebung der Verordnung (EG) Nr. 110/2008 (ABl. L 130 vom 17.5.2019)</title>
+      <description>The corrigendum does not concern the English version.</description>
+      <link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32019R0787R(10)</link>
+      <guid>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELLAR:58236d6c-dc05-11f1-8501-01aa75ed71a1</guid>
+      <category>Lex Alerts</category>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Council of the European Union, European Parliament,</dc:creator>
+   </item>
+</channel>
+</rss>

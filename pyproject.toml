@@ -1,0 +1,64 @@
+[project]
+name = "signal380"
+version = "0.0.1"
+description = "380kV Signal: Belgian and EU electricity market data for your own AI assistant, every number with its source"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "python-dotenv==1.2.4",
+    "tzdata==2026.6",
+    "vl-convert-python==1.9.0.post1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.26",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "types-PyYAML==6.0.12.20261122",
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+signal380 = ["schema.sql"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"check.py" = ["S603"]
+
+[tool.mypy]
+strict = true
+files = ["src", "check.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q -m 'not live'"
+markers = ["live: calls a real source; run by hand once a day"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

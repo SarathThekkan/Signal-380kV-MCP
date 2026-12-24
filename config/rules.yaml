@@ -1,0 +1,28 @@
+# Rules and thresholds. Values are proposals for a first run.
+# A change here is a new version, so older answers stay explainable.
+version: 8                      # 8: settings of the old agent removed
+system:
+  spike_window_h: 24          
+  spike_min_history_periods: 8  # earlier real periods needed before price_spike can judge a value
+  baseline_weeks: 8
+  baseline_min_weeks: 2         # below this, unusual_value is skipped with a reason
+  exclude_simulated: true       # simulated rows never enter a baseline
+rules:
+  price_spike:   {multiple: 3, floor: 300, min_periods: 1, explain: true, series: [imbalance_price]}  # floor in EUR/MWh
+  negative_price: {min_periods: 1, close_after_periods: 2, explain: true, series: [imbalance_price]}
+  unusual_value: {z: 3, explain: false, series: [system_imbalance, afrr_up, mfrr_sa_up, mfrr_da_up, afrr_down, mfrr_sa_down, mfrr_da_down]}
+  data_gap:      {max_missing_periods: 2, explain: false}
+  stale_source:  {refresh_factor: 2, explain: false}
+# Settings a user may change, with the allowed range. Detection runs once at the
+# most sensitive allowed values; user settings only filter what that user sees.
+user_settings:
+  price_spike.floor:          {type: number, default: 300, min: 20, max: 10000}   # EUR/MWh
+  price_spike.multiple:       {type: number, default: 3, min: 1.5, max: 6}
+  price_spike.min_periods:    {type: integer, default: 1, min: 1, max: 8}
+  negative_price.min_periods: {type: integer, default: 1, min: 1, max: 8}
+  series_watched:             {type: list, default: all}
+  channel:                    {type: choice, default: email, choices: [email, web]}
+  digest_time:                {type: time, default: "07:00"}
+  explanations:               {type: choice, default: "on", choices: ["on", "off"]}
+limits:
+  max_value_age_min: 120  # a newest value older than this is announced as old data

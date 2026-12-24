@@ -1,0 +1,10 @@
+# Example profile for the demo: only large, longer spikes.
+name: Grid engineer (example)
+role: grid_engineer
+email: ""
+settings:
+  price_spike.floor: 150
+  price_spike.multiple: 4.5
+  price_spike.min_periods: 2
+  channel: email
+  digest_time: "07:30"
