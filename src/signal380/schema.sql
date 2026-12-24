@@ -28,3 +28,8 @@ CREATE TABLE IF NOT EXISTS market_event (
 CREATE TABLE IF NOT EXISTS user_setting (
     reader_id TEXT NOT NULL, setting TEXT NOT NULL, value TEXT NOT NULL, changed_at TEXT NOT NULL,
     changed_by TEXT NOT NULL);
+
+-- dataset: the catalogue, one row per dataset; first and last are asked when a search needs them.
+CREATE TABLE IF NOT EXISTS dataset (
+    id TEXT PRIMARY KEY, source_id TEXT NOT NULL, body TEXT NOT NULL, refreshed_at TEXT NOT NULL,
+    first TEXT, last TEXT, coverage_at TEXT);

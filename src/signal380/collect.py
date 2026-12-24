@@ -117,7 +117,7 @@ class _Words(HTMLParser):
         self.found.append(data)
 
 
-def _plain(markup: str) -> str:
+def plain(markup: str) -> str:
     words = _Words()
     words.feed(markup)
     words.close()
@@ -183,9 +183,9 @@ def _rss(body: bytes) -> list[Item]:
     return [
         Item(
             url=(i.findtext("link") or "").strip().replace("/./", "/", 1),
-            title=_plain(i.findtext("title") or ""),
+            title=plain(i.findtext("title") or ""),
             doc_date=parsedate_to_datetime(i.findtext("pubDate") or "").date().isoformat(),
-            text=_plain(i.findtext("description") or ""),
+            text=plain(i.findtext("description") or ""),
         )
         for i in root.findall("channel/item")
     ]

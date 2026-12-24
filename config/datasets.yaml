@@ -1,0 +1,18 @@
+# Datasets that do not describe themselves: the stored series of sources other than Elia Open Data.
+# The part after "core:" is the series name in market_value.
+version: 1
+datasets:
+  - id: core:day_ahead_price
+    source_id: entsoe_day_ahead
+    title: Day-ahead electricity price in Belgium
+    description: Price set in the auction the day before delivery, also called the wholesale or spot price. Not the imbalance price.
+    fields: [{name: value, label: Day-ahead price, meaning: Price of the period, unit: EUR/MWh, type: double}]
+    time_field: ts
+    url: https://transparency.entsoe.eu/
+  - id: core:load_actual
+    source_id: entsoe_load
+    title: Actual total load in Belgium, as published by ENTSO-E
+    description: Electricity use including losses, without the electricity used for storage.
+    fields: [{name: value, label: Actual load, meaning: Average power during the period, unit: MW, type: double}]
+    time_field: ts
+    url: https://transparency.entsoe.eu/
