@@ -2,7 +2,9 @@
 
 import re
 import sqlite3
-from datetime import UTC, datetime, timedelta
+from calendar import monthrange
+from datetime import UTC, date, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, Protocol, TypeVar
 
@@ -11,11 +13,18 @@ from pydantic import BaseModel, ValidationError
 
 from signal380 import db, sources
 from signal380.collect import plain
+from signal380.readings import Place, Term, Terms, load_terms
+from signal380.rules import BRUSSELS
 
 ELIA = "elia_od_catalogue"
 CORE = "core:"
 PAGE = 100
 MAX_AGE = timedelta(hours=24)
+MAX_HITS = 5
+MAX_CANDIDATES = 10  # each one may need a request of some seconds
+LATE = timedelta(days=2)  # data that stops this short before the end of a period still fits
+NO_DATA = "no suitable data"
+NO_TOKEN = "This needs the free ENTSO-E token. You can add it in Settings."  # noqa: S105  # nosec B105
 OWN_DATASETS = sources.REGISTER.with_name("datasets.yaml")
 Shape = TypeVar("Shape", bound=BaseModel)
 
@@ -211,3 +220,215 @@ def coverage(
            "coverage_at": _now()}  # fmt: skip
     db.upsert(conn, "dataset", [row], ("id",))
     return row["first"], row["last"]
+
+
+class Hit(BaseModel):
+    dataset_id: str
+    title: str
+    why: str
+    first: str | None
+    last: str | None
+    url: str
+
+
+class Miss(BaseModel):
+    dataset_id: str
+    title: str
+    why: str
+
+
+class Found(BaseModel):
+    hits: list[Hit] = []
+    near_misses: list[Miss] = []
+    message: str = ""
+
+
+class _Span(BaseModel):
+    """The days a dataset covers, both included."""
+
+    dataset_id: str
+    first: date
+    last: date
+
+
+def _day(value: str) -> date:
+    """The Brussels day of a stored time."""
+    if len(value) == 10:
+        return date.fromisoformat(value)
+    return datetime.fromisoformat(value).astimezone(BRUSSELS).date()
+
+
+def _said(day: date) -> str:
+    return f"{day.day} {day:%B %Y}"
+
+
+def _by_words(conn: sqlite3.Connection, quantity: str, terms: Terms) -> list[Term]:
+    """Datasets with every word of the quantity in the title, then in the name or label of one
+    field."""
+    asked = terms.words(quantity)
+    titles, fields = [], []
+    for (dataset_id,) in conn.execute("SELECT id FROM dataset ORDER BY id").fetchall():
+        dataset = load(conn, dataset_id)
+        assert dataset is not None  # noqa: S101  # nosec B101  # the id was just read
+        if asked <= terms.words(dataset.title):
+            titles.append(Term(words=[], means=dataset.title, dataset=dataset_id))
+            continue
+        for f in dataset.fields:
+            if asked <= terms.words(f.label) or asked <= terms.words(f.name):
+                means = f.label or f.name
+                fields.append(Term(words=[], means=means, dataset=dataset_id, field=f.name))
+                break
+    return titles + fields
+
+
+def _place_note(dataset: Dataset, name: str | None, place: Place | None) -> tuple[bool, str]:
+    """Whether the dataset holds the place, and what to say about it."""
+    if name is None or (place and not place.field_values):
+        return True, ""
+    names = {f.name for f in dataset.fields}
+    filters = [f"{k} = {v}" for k, v in (place.field_values if place else {}).items() if k in names]
+    if not filters or place is None:
+        return False, f"no separate values for {name}"
+    note = f"; for {name} use {filters[0]}"
+    if place.capacity_mw:
+        note += f"; nominal capacity {place.capacity_mw:g} MW ({place.source_url})"
+    return True, note
+
+
+def _span(dataset_id: str, dates: tuple[str | None, str | None], terms: Terms) -> _Span | None:
+    if dates[0] is None or dates[1] is None:
+        return None
+    last = _day(dates[1])
+    if dataset_id in terms.monthly:
+        last = last.replace(day=monthrange(last.year, last.month)[1])
+    return _Span(dataset_id=dataset_id, first=_day(dates[0]), last=last)
+
+
+def _date_problem(span: _Span, start: date, end: date, plans: bool) -> str:
+    """Why the dates do not fit the period, or an empty text."""
+    if span.first > start:
+        return f"starts on {_said(span.first)}"
+    enough = span.last >= start if plans else span.last >= max(start, end - LATE)
+    return "" if enough else f"ends on {_said(span.last)}"
+
+
+def _in_parts(spans: list[_Span], start: date, end: date) -> str:
+    """Datasets that follow each other and together cover the period, or an empty text."""
+    parts: list[_Span] = []
+    day = start
+    while day <= end - LATE or not parts:
+        fitting = [s for s in spans if s.first <= day <= s.last]
+        if not fitting:
+            return ""
+        parts.append(max(fitting, key=lambda s: s.last))
+        day = parts[-1].last + timedelta(days=1)
+    if len(parts) < 2:
+        return ""
+    texts = [f"{parts[0].dataset_id} until {_said(parts[0].last)}"]
+    texts += [f"{p.dataset_id} from {_said(b.last + timedelta(days=1))}"
+              for b, p in pairwise(parts)]  # fmt: skip
+    return f"No single dataset covers this period; search again for each part: {', '.join(texts)}."
+
+
+def _log_gap(
+    conn: sqlite3.Connection, quantity: str, place: str | None, start: date, end: date, why: str
+) -> None:
+    db.insert(
+        conn,
+        'INSERT INTO gap (asked_at, quantity, place, start, "end", role, why)'
+        " VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (_now(), quantity, place or "", start.isoformat(), end.isoformat(), "", why),
+    )
+
+
+class _Search:
+    """One search: checks each candidate and collects hits and near misses."""
+
+    def __init__(
+        self,
+        conn: sqlite3.Connection,
+        place: str | None,
+        terms: Terms,
+        start: date,
+        end: date,
+        today: date,
+        fetch: Fetch,
+        raw_dir: Path,
+    ) -> None:
+        self.conn, self.place, self.terms = conn, place, terms
+        self.fetch, self.raw_dir = fetch, raw_dir
+        self.start = start
+        self.until = end if start > today else min(end, today)  # no values from the future yet
+        self.register = sources.load_register()
+        self.known = terms.place(place) if place else None
+        self.found = Found()
+        self.spans: list[_Span] = []
+
+    def _refusal(self, dataset: Dataset) -> str:
+        """Why the source cannot be used, or an empty text."""
+        source = self.register[dataset.source_id]
+        if source.terms_status != "checked":
+            return "terms of use not checked yet"
+        if not sources.is_set_up(source):
+            self.found.message = NO_TOKEN
+            return NO_TOKEN
+        return ""
+
+    def _dates(self, dataset: Dataset) -> str:
+        """Why the dates do not fit, or an empty text; a fitting or not, the span is kept."""
+        dates = coverage(self.conn, dataset.id, self.fetch, self.raw_dir)
+        dataset.first, dataset.last = dates
+        span = _span(dataset.id, dates, self.terms)
+        if span is None:
+            return "no dates are known for this data"
+        self.spans.append(span)
+        return _date_problem(span, self.start, self.until, dataset.id in self.terms.plans)
+
+    def check(self, term: Term) -> None:
+        dataset = load(self.conn, term.dataset)
+        if dataset is None:  # Elia removed it
+            return
+        has_place, note = _place_note(dataset, self.place, self.known)
+        problem = ("" if has_place else note) or self._refusal(dataset) or self._dates(dataset)
+        if problem:
+            miss = Miss(dataset_id=dataset.id, title=dataset.title, why=problem)
+            self.found.near_misses.append(miss)
+            return
+        why = term.means + (f", field {term.field}" if term.field else "") + note
+        why += f"; latest value: {_said(self.spans[-1].last)}"
+        self.found.hits.append(Hit(dataset_id=dataset.id, title=dataset.title, why=why,
+                                   first=dataset.first, last=dataset.last,
+                                   url=dataset.url))  # fmt: skip
+
+
+def find(
+    conn: sqlite3.Connection,
+    quantity: str,
+    place: str | None,
+    start: date,
+    end: date,
+    today: date,
+    *,
+    fetch: Fetch = sources.fetch,
+    raw_dir: Path = sources.RAW_DIR,
+) -> Found:
+    """The datasets that hold a quantity for a place and a period. Without one, the message says
+    so, near misses say why, and the search is recorded as a gap."""
+    terms = load_terms()
+    if not terms.words(quantity):
+        raise ValueError("the quantity has no words to search for")
+    if end < start:
+        raise ValueError(f"the period starts on {start} but ends on {end}")
+    search = _Search(conn, place, terms, start, end, today, fetch, raw_dir)
+    candidates = terms.matching(quantity) or _by_words(conn, quantity, terms)
+    for term in candidates[:MAX_CANDIDATES]:
+        search.check(term)
+    found = search.found
+    del found.hits[MAX_HITS:]
+    if not found.hits and not found.message:  # a missing token is not a gap
+        found.message = _in_parts(search.spans, start, search.until)
+        if not found.message:
+            found.message = NO_DATA
+            why = "; ".join(f"{m.dataset_id}: {m.why}" for m in found.near_misses)
+            _log_gap(conn, quantity, place, start, end, why or "no dataset has these words")
+    return found

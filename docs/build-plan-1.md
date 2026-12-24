@@ -171,7 +171,7 @@ Table: `gap(id INTEGER PRIMARY KEY, asked_at, quantity, place, start, end, role,
 ```python
 def test_at_least_27_of_30_searches_are_right(conn):  # prints the misses
 def test_all_five_gaps_are_reported(conn):            # hits == [] and message == "no suitable data"
-def test_an_ended_archive_is_a_near_miss(conn):       # why contains "ends on 22 May 2024"
+def test_an_ended_archive_is_a_near_miss(conn):       # why contains "ends on 21 May 2024"
 def test_plans_in_the_future_are_found(conn):         # outages of power plants, 2027 -> ods202
 def test_live_dataset_before_archive(conn):           # "imbalance price" December 2026 -> ods134 first
 def test_gap_row_holds_no_full_question(conn):        # only the six columns of the table

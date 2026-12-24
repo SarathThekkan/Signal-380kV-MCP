@@ -1,0 +1,128 @@
+# Everyday words for datasets and places, in EN, NL, FR and DE.
+# A search matches a term when both have the same words; order, plural -s, accents and the words
+# under "ignore" do not count. Several terms may share words: the period then decides, and the
+# first one that fits comes first.
+version: 1
+
+# One value per month, dated on the first day: the last value covers its whole month.
+monthly: [ods074]
+# Messages about the future: dates after today are plans, not missing values.
+plans: [ods202, ods203]
+
+ignore: [the, a, of, in, for, to, and, belgium, belgian, total, average, de, het, een, van, voor,
+  en, belgie, belgische, totale, gemiddelde, la, le, les, l, d, du, des, un, une, pour, belgique,
+  belge, totale, moyenne, der, die, das, und, von, fur, belgien, belgische, gesamte]
+
+terms:
+  - dataset: ods026
+    field: physicalflowatborder
+    means: physical flow by border (positive is export from Belgium, negative is import)
+    words: &flows [electricity import, import, power import, electricity export, export, power export,
+      electricity import export, physical flow, cross-border flow, border flow, energy exchange,
+      electricity exchange, exchange, net import, net electricity import, net export,
+      invoer elektriciteit, elektriciteitsinvoer, invoer, uitvoer elektriciteit, elektriciteitsuitvoer,
+      uitvoer, fysieke stroom, fysieke stromen, uitwisseling elektriciteit, elektriciteitsuitwisseling,
+      importation electricite, importations electricite, importation, exportation electricite,
+      exportation, echange electricite, flux physique, stromimport, stromexport, stromaustausch,
+      physikalischer fluss]
+  - {dataset: ods160, field: physicalflowatborder, means: "physical flow by border, today and yesterday", words: *flows}
+
+  - dataset: ods201
+    field: generatedpower
+    means: generation in Belgium by fuel (imports are not included)
+    words: [energy mix, electricity mix, generation mix, generation, electricity generation,
+      electricity production, power generation, production, generation by fuel, generation by fuel type,
+      nuclear generation, nuclear production, gas generation, energiemix, elektriciteitsmix,
+      elektriciteitsproductie, productie per brandstof, kernproductie, mix energetique,
+      mix electrique, production electricite, production par combustible, production nucleaire,
+      strommix, stromerzeugung, erzeugung nach energietrager]
+
+  - dataset: ods202
+    means: outage messages of power plants, with plans for the future
+    words: [outage, maintenance, unavailability, plant outage, power plant outage, outage of power plant,
+      plant maintenance, power plant maintenance, unavailability of power plant, planned outage,
+      nuclear outage, nuclear maintenance, reactor stop, reactor outage, onderhoud, onderhoud kerncentrale,
+      onderhoud kerncentrales, onderhoud centrales, onbeschikbaarheid, onbeschikbaarheid centrale,
+      onbeschikbaarheid centrales, onbeschikbaarheid kerncentrales, stilstand kerncentrale,
+      arret centrale, arret centrale nucleaire, arret reacteur, maintenance nucleaire,
+      maintenance centrale nucleaire, indisponibilite, indisponibilite centrale,
+      indisponibilite centrale nucleaire, kraftwerksausfall, nichtverfugbarkeit kraftwerke, wartung]
+
+  - dataset: ods203
+    means: outage messages of the 380/220 kV grid, with plans for the future
+    words: [grid outage, grid maintenance, line outage, transmission outage, grid unavailability,
+      unavailability of grid, onderhoud net, netonderhoud, onbeschikbaarheid net, indisponibilite reseau,
+      maintenance reseau, netzausfall, netzwartung]
+
+  - dataset: ods001
+    field: totalload
+    means: total load on the Belgian grid (electricity use including losses)
+    words: [load, total load, electricity load, consumption, electricity consumption, power consumption,
+      electricity use, electricity demand, demand, elektriciteitsverbruik, verbruik, verbruik elektriciteit,
+      belasting, elektriciteitsvraag, consommation, consommation electricite, demande electricite,
+      charge, stromverbrauch, last, verbrauch]
+
+  - dataset: ods134
+    field: imbalanceprice
+    means: imbalance price per quarter-hour
+    words: &imbalance_price [imbalance price, imbalance tariff, onbalansprijs, onevenwichtsprijs,
+      onevenwichtstarief, prix desequilibre, tarif desequilibre, ausgleichsenergiepreis]
+  - {dataset: ods162, field: imbalanceprice, means: "imbalance price per quarter-hour, today and yesterday", words: *imbalance_price}
+  - {dataset: ods047, means: "imbalance price per quarter-hour, archive", words: *imbalance_price}
+
+  - dataset: ods134
+    field: systemimbalance
+    means: system imbalance per quarter-hour (negative is a shortage)
+    words: &system_imbalance [system imbalance, imbalance, grid imbalance, systeemonbalans,
+      systeemonevenwicht, onbalans systeem, onbalans, onevenwicht, desequilibre, desequilibre systeme,
+      systemungleichgewicht]
+  - {dataset: ods162, field: systemimbalance, means: "system imbalance per quarter-hour, today and yesterday", words: *system_imbalance}
+
+  - dataset: core:day_ahead_price
+    field: value
+    means: day-ahead price, set in the auction the day before delivery
+    words: [day-ahead price, day ahead price, day-ahead electricity price, wholesale price,
+      wholesale electricity price, electricity price, power price, spot price, elektriciteitsprijs,
+      stroomprijs, groothandelsprijs, day-ahead prijs, spotprijs, prix electricite, prix gros,
+      prix spot, prix day-ahead, strompreis, borsenstrompreis, grosshandelspreis]
+
+  - dataset: ods031
+    field: measured
+    means: wind power, at sea and on land
+    words: [wind, wind power, wind energy, wind production, wind generation, wind power production,
+      windenergie, windproductie, windkracht, eolien, energie eolienne, production eolienne,
+      windkraft, windstrom]
+
+  - dataset: ods032
+    field: measured
+    means: solar power, until 25 October 2026
+    words: &solar [solar, solar power, solar energy, solar production, solar generation, photovoltaic,
+      photovoltaic production, photovoltaic power, zonne-energie, zonnestroom, zonneproductie,
+      energie solaire, production solaire, photovoltaique, production photovoltaique, solaire,
+      solarenergie, solarstrom, photovoltaik]
+  - {dataset: ods209, field: measured_upscaled, means: "solar power, from 26 October 2026", words: *solar}
+
+  - dataset: ods074
+    field: congbearea_redispatchingandcountertrading
+    means: net congestion costs per month
+    words: [congestion cost, cost of congestion, congestion management cost, redispatching cost,
+      congestiekosten, kosten congestie, cout congestion, couts congestion, engpasskosten]
+
+  - dataset: ods192
+    field: production
+    means: CO2 per kWh of electricity produced in Belgium
+    words: [co2 intensity, carbon intensity, co2 per kwh, co2-intensiteit, intensite co2,
+      intensite carbone, co2-intensitat]
+
+# field_values: the value to filter on, per field. No values: the whole of Belgium.
+places:
+  - {words: [belgium, belgie, belgique, belgien], field_values: {}}
+  - {words: [france, frankrijk, frankreich], field_values: {controlarea: France, country: France}}
+  - {words: [netherlands, the netherlands, nederland, pays-bas, niederlande, holland], field_values: {controlarea: Netherlands, country: Netherlands}}
+  - {words: [germany, duitsland, allemagne, deutschland], field_values: {controlarea: Germany, country: Germany}}
+  - {words: [luxembourg, luxemburg], field_values: {controlarea: Luxembourg}}
+  - {words: [united kingdom, uk, great britain, england, verenigd koninkrijk, groot-brittannie, royaume-uni, grande-bretagne, vereinigtes konigreich, grossbritannien], field_values: {controlarea: UnitedKingdom, country: UnitedKingdom}}
+  - words: [nemo link, nemo]
+    field_values: {controlarea: UnitedKingdom, country: UnitedKingdom}
+    capacity_mw: 1000
+    source_url: https://www.elia.be/press/2024/02/20240131_5th-anniversary-nemo-link

@@ -127,7 +127,7 @@ Returns at most five datasets, each with the reason it fits. A dataset fits only
 2. its dates cover the period; and
 3. its terms are checked.
 
-If none fits, it returns **"no suitable data"** and lists near misses with the reason, such as "ends on 22 May 2024". The gap is recorded (section 8).
+If none fits, it returns **"no suitable data"** and lists near misses with the reason, such as "ends on 21 May 2024". The gap is recorded (section 8).
 
 Test results that led to these rules:
 
