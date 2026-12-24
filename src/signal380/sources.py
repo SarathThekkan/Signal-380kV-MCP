@@ -3,6 +3,7 @@
 import hashlib
 import logging
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -55,6 +56,9 @@ class Source(BaseModel):
     series: dict[str, SeriesSpec] = {}
     quality_field: str | None = None
     provisional: bool | None = None  # fixed for the source; else by quality field or month
+    paths: str | None = None  # pattern of the sub-paths that may be asked for
+    timeout_s: float = TIMEOUT_S
+    max_bytes: int = MAX_BYTES
     simulated_until: str | None = None  # UTC; earlier rows are stored is_simulated = 1
 
 
@@ -99,11 +103,29 @@ def _clean(
     return str(url), status, body
 
 
+def _key(source: Source) -> str:
+    load_dotenv()
+    return os.environ.get(source.auth_env or "", "").strip()
+
+
+def is_set_up(source: Source) -> bool:
+    """False if the source needs a key that the user has not given."""
+    return not source.auth_env or bool(_key(source))
+
+
+def _at(source: Source, path: str) -> Source:
+    """The source with its address extended by a path the register allows."""
+    if not path:
+        return source
+    if not source.paths or not re.fullmatch(source.paths, path):
+        raise SourceError(f"path not allowed for {source.id}")
+    return source.model_copy(update={"base_url": f"{source.base_url}/{path}"})
+
+
 def _secret(source: Source) -> str:
     if not source.auth_env:
         return ""
-    load_dotenv()
-    value = os.environ.get(source.auth_env, "").strip()
+    value = _key(source)
     if not value or not source.auth_param:
         raise SourceError(f"{source.auth_env} is empty: fill it in .env")
     return value
@@ -146,7 +168,7 @@ def _get(
     """Read with the caller's client, or with a client opened and closed here."""
     if client is not None:
         return _read(client, source, params, max_bytes, secret)
-    with httpx.Client(timeout=TIMEOUT_S, follow_redirects=False) as http:
+    with httpx.Client(timeout=source.timeout_s, follow_redirects=False) as http:
         return _read(http, source, params, max_bytes, secret)
 
 
@@ -187,26 +209,29 @@ def fetch(
     source_id: str,
     params: dict[str, str | int] | None = None,
     *,
+    path: str = "",
     register: dict[str, Source] | None = None,
     client: httpx.Client | None = None,
     conn: sqlite3.Connection | None = None,
     raw_dir: Path = RAW_DIR,
-    max_bytes: int = MAX_BYTES,
+    max_bytes: int | None = None,
 ) -> Raw:
-    """Fetch a registered source. Refused before sending: unknown id, terms not checked, not https,
-    host off the allowlist. Failures after sending (redirect off the allowlist, size cap, timeout)
-    raise FetchError. With `conn`, the raw body and one fetch_log row are kept."""
+    """Fetch a registered source. Refused before sending: unknown id, terms not checked, path
+    outside the pattern, not https, host off the allowlist. Failures after sending (redirect off
+    the allowlist, size cap, timeout) raise FetchError. With `conn`, the raw body and one
+    fetch_log row are kept."""
     source = (register or load_register()).get(source_id)
     if source is None:
         raise SourceError(f"unknown source: {source_id}")
     if source.terms_status != "checked":
         raise SourceError(f"terms not checked for {source_id}")
+    source = _at(source, path)
     if why := _refusal(source, source.base_url):
         raise SourceError(why)
     secret = _secret(source)
     started = time.monotonic()
     try:
-        url, status, body = _get(client, source, params, max_bytes, secret)
+        url, status, body = _get(client, source, params, max_bytes or source.max_bytes, secret)
     except FetchError as exc:
         error = exc
     except httpx.TimeoutException:

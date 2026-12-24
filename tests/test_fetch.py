@@ -200,3 +200,54 @@ def test_a_client_opened_by_fetch_is_closed_afterwards(
         fetch("s1", register={"s1": SOURCE})
     (client_,) = opened
     assert client_.is_closed
+
+
+CATALOGUE = SOURCE.model_copy(update={"paths": "[a-z0-9_-]+(/exports/json|/records)?"})
+
+
+def test_a_path_is_added_to_the_base_url() -> None:
+    raw = fetch(
+        "s1", {"limit": 1}, register={"s1": CATALOGUE}, client=client(ok()),
+        path="ods026/exports/json",
+    )  # fmt: skip
+    assert raw.url == f"{HOST}/api/x/ods026/exports/json?limit=1"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "../secret",
+        "ods026/exports/csv",
+        "ods026/exports/json?x=1",
+        "http://evil.test",
+        "ods026\n",
+        "@evil.test",
+    ],
+)
+def test_a_path_outside_the_pattern_is_refused(conn: sqlite3.Connection, bad: str) -> None:
+    with pytest.raises(SourceError, match="path not allowed"):
+        fetch("s1", register={"s1": CATALOGUE}, client=client(ok()), conn=conn, path=bad)
+    assert logged(conn) == []
+
+
+def test_a_path_on_a_source_without_paths_is_refused() -> None:
+    with pytest.raises(SourceError, match="path not allowed"):
+        fetch("s1", register={"s1": SOURCE}, client=client(ok()), path="ods026")
+
+
+def test_the_limits_of_a_source_override_the_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    small = SOURCE.model_copy(update={"max_bytes": 3, "timeout_s": 60.0})
+    with pytest.raises(FetchError, match="size cap"):
+        fetch("s1", register={"s1": small}, client=client(ok()))
+    # a limit given by the caller still wins
+    assert fetch("s1", register={"s1": small}, client=client(ok()), max_bytes=100).status == 200
+    seen: list[object] = []
+    real = httpx.Client
+
+    def make(**kwargs: object) -> httpx.Client:
+        seen.append(kwargs["timeout"])
+        return real(transport=httpx.MockTransport(ok(b"{}")))
+
+    monkeypatch.setattr(sources.httpx, "Client", make)
+    fetch("s1", register={"s1": small})
+    assert seen == [60.0]

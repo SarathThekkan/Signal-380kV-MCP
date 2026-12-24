@@ -57,6 +57,19 @@ sources:
       system_imbalance: {field: systemimbalance, unit: MW}
       # Added 4 Dec: ods134 can lag by days. fill_only never replaces another source's value.
       imbalance_price: {field: imbalanceprice, unit: EUR/MWh, fill_only: true}
+  - id: elia_od_catalogue
+    name: Elia Open Data, catalogue and all datasets
+    kind: market
+    format: json
+    base_url: https://opendata.elia.be/api/explore/v2.1/catalog/datasets
+    paths: "[a-z0-9_-]+(/exports/json|/records)?"
+    allowed_hosts: [opendata.elia.be]
+    refresh_min: 1440
+    timeout_s: 60
+    max_bytes: 62914560
+    auth_env: null
+    terms_status: checked
+    terms_note: CC BY 4.0, read on 24 December 2026. Documented API only.
   - id: entsoe_day_ahead
     name: ENTSO-E Transparency, day-ahead prices BE
     kind: market

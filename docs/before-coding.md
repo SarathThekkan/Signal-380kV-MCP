@@ -6,10 +6,10 @@ Short documents, one or two pages each. Tick a line when the owner has approved 
 
 - [x] `docs/design.md`: the design, approved on 24 December 2026.
 - [x] `docs/build-plan-1.md`: tasks for M1 to M4.
-- [ ] `docs/sources.md`: sources, licences and what may be public. Written, waiting for approval.
-- [ ] `docs/data-dictionary.md`: tables, fields, units and time rules. Written, waiting for approval.
-- [ ] `docs/test-plan.md`: 30 searches and 25 questions with their right answers. Written, waiting for approval.
-- [ ] `docs/security.md`: risks, what is stored and what leaves the computer. Written, waiting for approval.
+- [x] `docs/sources.md`: sources, licences and what may be public. Approved on 24 December 2026.
+- [x] `docs/data-dictionary.md`: tables, fields, units and time rules. Approved on 24 December 2026.
+- [x] `docs/test-plan.md`: 30 searches and 25 questions with their right answers. Approved on 24 December 2026.
+- [x] `docs/security.md`: risks, what is stored and what leaves the computer. Approved on 24 December 2026.
 - [x] `LICENSE`: MIT, chosen by the owner on 24 December 2026.
 
 ## Before the first push (after M1)

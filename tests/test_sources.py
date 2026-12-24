@@ -3,7 +3,8 @@
 import httpx
 import pytest
 
-from signal380.sources import Source, SourceError, fetch, load_register
+from signal380 import sources
+from signal380.sources import Source, SourceError, fetch, is_set_up, load_register
 
 
 def source(**over: object) -> Source:
@@ -55,3 +56,24 @@ def test_fetch_returns_body_status_and_utc_fetch_time() -> None:
     raw = fetch("s1", {"limit": 3}, register={"s1": source()}, client=client(body=b'{"a":1}'))
     assert raw.body == b'{"a":1}' and raw.status == 200
     assert raw.fetched_at.endswith("Z") and "limit=3" in raw.url
+
+
+def test_a_source_that_needs_a_key_is_set_up_only_with_the_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(sources, "load_dotenv", lambda: False)
+    needs_key = source(auth_env="SOME_TOKEN", auth_param="key")
+    monkeypatch.delenv("SOME_TOKEN", raising=False)
+    assert not is_set_up(needs_key)
+    monkeypatch.setenv("SOME_TOKEN", "  ")
+    assert not is_set_up(needs_key)
+    monkeypatch.setenv("SOME_TOKEN", "x")
+    assert is_set_up(needs_key)
+    assert is_set_up(source())
+
+
+def test_the_register_opens_every_elia_dataset_but_nothing_else() -> None:
+    s = load_register()["elia_od_catalogue"]
+    assert (s.terms_status, s.auth_env, s.timeout_s) == ("checked", None, 60)
+    raw = fetch("elia_od_catalogue", client=client(), path="open-data-news/records")
+    assert raw.url.endswith("/catalog/datasets/open-data-news/records")
