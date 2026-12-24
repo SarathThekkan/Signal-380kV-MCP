@@ -14,9 +14,9 @@ Short documents, one or two pages each. Tick a line when the owner has approved 
 
 ## Before the first push (after M1)
 
-- [ ] The two recorded ENTSO-E replies are gone from the files **and** the history (build plan, Task 1, step 0).
+- [x] The two recorded ENTSO-E replies are gone from the files **and** the history (build plan, Task 1, step 0). Checked on 24 December 2026.
 - [ ] `docs/test-plan.md`, "Before each push".
-- [ ] The name "380kV Signal" is checked for existing use.
+- [x] The name "380kV Signal" is checked for existing use. Web search on 24 December 2026 found no product of that name. No trademark register was searched.
 - [ ] The owner creates or approves the public repository `Signal-380kV-MCP`, with private vulnerability reporting switched on.
 
 ## Before M2 starts
