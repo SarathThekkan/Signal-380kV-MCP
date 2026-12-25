@@ -7,6 +7,7 @@ outlooks:
     low: 3.5
     high: 12.5
     unit: TWh per year
+    change: more_demand
     publisher: BCG
     published_on: 2025-05-31
     source_url: https://web-assets.bcg.com/f9/d3/f35435ce484e93d0fe1e9dfdc70b/the-power-of-compute-the-effects-of-data-center-growth-on-belgiums-energy-system-r.pdf

@@ -1,6 +1,7 @@
 """Comparing periods, events and series. Pure functions, like methods.py."""
 
 import statistics
+from bisect import bisect_left
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -9,9 +10,10 @@ from signal380.rules import BRUSSELS
 
 ENERGY = {"GWh": 1.0, "TWh": 1000.0}  # in GWh
 WEEKS, MIN_POINTS, LATEST = 4, 20, 5
+LONGEST = timedelta(days=367)
 
 
-def _day(text: str, end: bool = False) -> date:
+def day(text: str, end: bool = False) -> date:
     """The Brussels day of a number's start or end."""
     if len(text) <= 10:
         return bucket_days(text)[1 if end else 0]
@@ -23,8 +25,8 @@ def _period(outcome: Outcome) -> tuple[date, date]:
     if not outcome.numbers:
         raise ValueError("there is nothing to compare")
     return (
-        min(_day(n.start) for n in outcome.numbers),
-        max(_day(n.end, end=True) for n in outcome.numbers),
+        min(day(n.start) for n in outcome.numbers),
+        max(day(n.end, end=True) for n in outcome.numbers),
     )
 
 
@@ -43,21 +45,29 @@ def _check_equal(a: tuple[date, date], b: tuple[date, date]) -> None:
 def _changes(old: Number, new: Number) -> tuple[list[Number], str | None]:
     """Difference and percentage of one quantity, both in the later number's unit."""
     before = old.value * ENERGY.get(old.unit, 1) / ENERGY.get(new.unit, 1)
+    after, label, turned = new.value, new.label, False
+    if new.key.endswith("net") and ("Net import" in old.label) != ("Net import" in new.label):
+        sign = 1 if "Net import" in new.label else -1  # both as net import
+        after, before, turned = sign * after, -sign * before, True
+        label = new.label.replace("Net export (from Belgium)", "net import (to Belgium)")
+        label = label.replace("Net import", "net import")
     unit = "percentage points" if new.unit == "%" else new.unit
 
     def change(key: str, value: float, unit: str) -> Number:
         return Number(
-            key=f"{new.key}:{key}", label=f"Change in {new.label}", value=round(value, 6),
+            key=f"{new.key}:{key}", label=f"Change in {label}", value=round(value, 6),
             unit=unit, start=old.start, end=new.end, missing=old.missing + new.missing,
             doubtful=old.doubtful + new.doubtful,
         )  # fmt: skip
 
-    found = [change("difference", new.value - before, unit)]
+    found = [change("difference", after - before, unit)]
+    if turned:
+        return found, f"No percentage for {label}: the direction of the flow turned round."
     if new.unit == "%":
         return found, None
     if before == 0:
         return found, f"No percentage for {new.label}: the earlier value is zero."
-    percent = 100 * (new.value - before) / abs(before)
+    percent = 100 * (after - before) / abs(before)
     found.append(change("percent", percent, "%"))
     return found, None
 
@@ -94,14 +104,15 @@ class _Window:
     """Averages of a series over stretches of time; flows are turned into net import."""
 
     def __init__(self, s: Series) -> None:
-        self.s, self.values = s, _values(s)
+        self.s, self.values = s, sorted(_values(s), key=lambda v: v[0])
+        self.times = [at for at, _, _ in self.values]
         flow = bool(s.reading and s.reading.positive_means == "export")
         self.sign, self.name = (-1, "net_import") if flow else (1, "average")
         self.label = "Average net import (to Belgium)" if flow else "Average"
 
     def average(self, start: datetime, end: datetime, key: str) -> Number | None:
         low, high = start.astimezone(UTC), end.astimezone(UTC)
-        inside = [(at, v, r) for at, v, r in self.values if low <= at < high]
+        inside = self.values[bisect_left(self.times, low) : bisect_left(self.times, high)]
         if not inside:
             return None
         minutes = inside[0][2]["minutes"] or 1
@@ -157,6 +168,8 @@ def around_event(s: Series, start: datetime, end: datetime) -> Outcome:
     """Before, during and after an event, next to the same hours of earlier weeks."""
     if end <= start:
         raise ValueError("the event ends before it starts")
+    if end - start > LONGEST:
+        raise ValueError("an event of more than a year is not looked at")
     start, end = start.astimezone(BRUSSELS), end.astimezone(BRUSSELS)
     window, length = _Window(s), end - start
     parts = [
@@ -185,7 +198,7 @@ def similar_events(s: Series, level: float) -> Outcome:
     if not values:
         raise ValueError("there are no values to search")
     reached = [(v, r) for _, v, r in values if (v >= level if level >= 0 else v <= level)]
-    first, last = (_day(values[i][2]["ts"]) for i in (0, -1))
+    first, last = (day(values[i][2]["ts"]) for i in (0, -1))
     unit = s.unit or "unit not given"
     count = Number(
         key="count", label=f"Periods that reached {level:g} {unit}, {s.name}",
@@ -206,8 +219,10 @@ def _keyed(s: Series) -> dict[str, float]:
         raise ValueError(f"{s.name} has no unit, so it is not combined with other data")
     if len({r["split"] for r in s.rows}) > 1:
         raise ValueError("each series needs one link or part; filter on one")
-    name, column = ("ts", "value") if s.step == "raw" else ("bucket", "total")
-    return {r[name]: r[column] for r in s.rows if r[column] is not None}
+    if s.step == "raw":
+        return {r["ts"]: r["value"] for r in s.rows if r["value"] is not None}
+    return {r["bucket"]: r["total"] / r["count"]
+            for r in s.rows if r["total"] is not None and r["count"]}  # fmt: skip
 
 
 def compare_series(many: list[Series]) -> Outcome:
@@ -221,6 +236,8 @@ def compare_series(many: list[Series]) -> Outcome:
     if not shared:
         raise ValueError("the series have no time in common")
     first, last = shared[0], shared[-1]
+    if many[0].step != "raw":
+        first, last = str(bucket_days(first)[0]), str(bucket_days(last)[1])
     numbers = [
         Number(key=f"s{i}:average", label=f"Average, {s.name}", unit=s.unit or "",
                value=round(statistics.fmean(k[t] for t in shared), 6), start=first, end=last)

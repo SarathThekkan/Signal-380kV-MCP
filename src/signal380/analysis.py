@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
 from signal380 import catalogue, compare, dataset, influence, methods, sources
 from signal380.readings import load_readings
@@ -47,6 +47,8 @@ class Options(BaseModel):
     below: float = Field(default=10.0, gt=0)
     count: int = Field(default=5, ge=1, le=20)
 
+    _end = field_validator("end", mode="before")(influence.whole_day)
+
 
 Method = Callable[[list[methods.Series], Options], methods.Outcome]
 
@@ -69,6 +71,11 @@ def _usage(found: list[methods.Series], options: Options) -> methods.Outcome:
 def _compare_periods(found: list[methods.Series], options: Options) -> methods.Outcome:
     if len(found) != 2:
         raise ValueError("compare_periods takes two data_ids")
+    a, b = found
+    if (a.name, a.parts) != (b.name, b.parts):
+        raise ValueError("compare_periods needs the same data, place and parts twice")
+    if a.first and b.first and a.last and b.last and a.first <= b.last and b.first <= a.last:
+        raise ValueError("the two periods overlap; give two separate periods")
     of = options.of
     if of is None:
         summed = all(s.reading and s.reading.kind in methods.SUMMED for s in found)
@@ -130,9 +137,11 @@ def load_series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series,
     if stored is None:
         raise sources.SourceError(f"unknown data_id: {data_id}; call get_data first")
     chosen = dataset.Selection.model_validate_json(stored["body"])
-    name = " ".join([chosen.dataset_id, chosen.field, *chosen.filters.values()])
+    parts = sorted(chosen.split_values or [])
+    name = " ".join([chosen.dataset_id, chosen.field, *chosen.filters.values(), *parts])
     found = methods.Series(
-        name=name, unit=chosen.unit, step=chosen.step, rows=dataset.rows(conn, data_id),
+        name=name, parts=parts, unit=chosen.unit, step=chosen.step,
+        rows=dataset.rows(conn, data_id),
         reading=load_readings().get((chosen.dataset_id, chosen.field)),
         missing=chosen.missing, doubtful=chosen.quality.get(methods.DOUBTFUL, 0),
         first=date.fromisoformat(chosen.start), last=_last_day(chosen),
@@ -144,27 +153,36 @@ def messages_of_plants(
     conn: sqlite3.Connection | None, fetch: catalogue.Fetch
 ) -> list[dict[str, Any]]:
     """Every outage message, every version: a later one can cancel or move an outage."""
+    return _outage_messages(conn, fetch)[0]
+
+
+def _outage_messages(
+    conn: sqlite3.Connection | None, fetch: catalogue.Fetch
+) -> tuple[list[dict[str, Any]], str]:
+    """The messages and when they were fetched."""
     found = catalogue.load(conn, "ods202") if conn else None
     source = found.source_id if found else "elia_od_catalogue"
     raw = fetch(source, {"limit": -1}, path="ods202/exports/json", conn=conn)
     if raw.status != 200:
         raise sources.FetchError(f"HTTP {raw.status}")
     try:
-        return ROWS.validate_json(raw.body)
+        return ROWS.validate_json(raw.body), raw.fetched_at
     except ValueError as exc:
         raise sources.FetchError("unexpected reply from ods202") from exc
 
 
 def _checked(conn: sqlite3.Connection, method: str, loaded: list[methods.Series],
-             event: influence.Event, fetch: catalogue.Fetch) -> methods.Outcome:  # fmt: skip
+             event: influence.Event,
+             fetch: catalogue.Fetch) -> tuple[methods.Outcome, str]:  # fmt: skip
     """The influence checks on all the selections together."""
     if method not in COMPARING:
         raise ValueError(f"influence_of works with {' and '.join(COMPARING)} only")
     if len({(s.name, s.step) for s in loaded}) > 1:
         raise ValueError("the checks need selections of the same data and step")
     rows = [row for s in loaded for row in s.rows]
-    return influence.checks(loaded[0].model_copy(update={"rows": rows}), event,
-                            messages_of_plants(conn, fetch))  # fmt: skip
+    found, fetched_at = _outage_messages(conn, fetch)
+    merged = loaded[0].model_copy(update={"rows": rows})
+    return influence.checks(merged, event, found), fetched_at
 
 
 def analyse(
@@ -183,7 +201,9 @@ def analyse(
     event = checked.influence_of
     if event and method == "around_event":
         checked = checked.model_copy(update={"start": event.start, "end": event.end})
-    checks = _checked(conn, method, found, event, fetch) if event else None
+    checks, extra = None, {}
+    if event:
+        checks, extra["outages_fetched_at"] = _checked(conn, method, found, event, fetch)
     outcome = METHODS[method](found, checked)
     if checks:
         outcome = methods.Outcome(numbers=outcome.numbers + checks.numbers,
@@ -195,7 +215,7 @@ def analyse(
         StoredNumber(**n.model_dump(), ref=f"res:{result_id}:{n.key}") for n in outcome.numbers
     ]
     notes = list(dict.fromkeys([note for _, c in loaded for note in c.notes] + outcome.notes))
-    keep(conn, result_id, method, options, data_ids, notes, numbers)
+    keep(conn, result_id, method, {**options, **extra}, data_ids, notes, numbers)
     return Result(result_id=result_id, method=method, numbers=numbers, notes=notes)
 
 

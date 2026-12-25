@@ -7,7 +7,7 @@ from conftest import Get
 from test_dataset import DECEMBER, FLOW, Y2026
 from test_scenarios import OWN, ask
 
-from signal380 import analysis, brief
+from signal380 import analysis, brief, wording
 
 TODAY = date(2026, 12, 25)
 
@@ -125,4 +125,6 @@ def test_doubtful_values_are_said(get: Get) -> None:
 def test_financial_results_are_not_a_cause(get: Get) -> None:
     found = made(get, not_found=("Financial results of the link",))
     assert found.dropped == []
-    assert brief.CAUSE.search("as a result of the work") and brief.CAUSE.search("it resulted in")
+    assert wording.CAUSE.search("as a result of the work") and wording.CAUSE.search(
+        "it resulted in"
+    )

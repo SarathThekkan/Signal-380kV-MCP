@@ -75,6 +75,15 @@ class _Page:
         self.dropped: list[brief.Dropped] = []
         self.credits: list[str] = []
         self.kept = 0
+        self.scenarios: dict[str, str] = {}  # what-if items, shown under their own heading
+
+    def _what_if(self, known: brief.Known) -> None:
+        self.scenarios[known.number.ref] = (f"<li>{_e(known.number.label)} "
+            f'<span class="facts">({_e(brief.origin(known))})</span></li>')  # fmt: skip
+
+    def possible(self) -> str:
+        items = "".join(self.scenarios.values())
+        return f"<section><h2>{brief.SCENARIOS}</h2><ul>{items}</ul></section>" if items else ""
 
     def _lines(self, lines: list[brief.Line]) -> str:
         kept, dropped = brief.checked(self.conn, lines, self.today)
@@ -104,6 +113,9 @@ class _Page:
                 self.dropped.append(brief.Dropped(text=ref, why="unknown ref"))
                 continue
             self.used[ref] = known
+            if known.method == "scenario":
+                self._what_if(known)
+                continue
             n = known.number
             gaps = "; ".join(brief.facts(n)[2:])
             rows.append([_e(n.label), brief.amount(n.value), _e(n.unit), _e(brief.period(n)),
@@ -140,17 +152,19 @@ class _Page:
         rows = []
         for ref, known in self.used.items():
             data = [
-                [_e(s.dataset_id), _e(f"{s.start} to {s.end}"), _e(f"Fetched {s.fetched_at}"),
-                 _source(s.credit, s.source_url)]
-                for s in known.data
+                [_e(name), _e(span), _e(f"Fetched {fetched}"), _source(credit, url)]
+                for name, span, fetched, credit, url in brief.sources_of(known)
             ] or [["", _e(brief.period(known.number)), "", _e(brief.origin(known))]]  # fmt: skip
-            self.credits += [s.credit for s in known.data] + [brief.origin(known)]
+            credits = [credit for *_, credit, _ in brief.sources_of(known)]
+            self.credits += [*credits, brief.origin(known)]
             rows += [[_e(ref), _e(known.method), *cells] for cells in data]
         if not rows:
             return ""
         head = ["Ref", "Method", "Dataset", "Period", "Fetch time", "Licence and source"]
         note = '<p class="facts">Totals, shares and averages calculated by 380kV Signal.</p>'
-        return f"<section><h2>Data and method</h2>{note}{_table(head, rows)}</section>"
+        limits = "".join(f"<li>{_e(n)}</li>" for n in brief.notes_of(list(self.used.values())))
+        body = note + _table(head, rows) + (f"<ul>{limits}</ul>" if limits else "")
+        return f"<section><h2>Data and method</h2>{body}</section>"
 
 
 def _file_name(title: str, page: str, today: date) -> str:
@@ -174,6 +188,7 @@ def make_report(
     ordered = sorted(sections, key=lambda s: order.index(s.heading))
     before = [page.section(s) for s in ordered if s.heading != "What we could not find"]
     after = [page.section(s) for s in ordered if s.heading == "What we could not find"]
+    before.append(page.possible())
     if not page.used and not page.credits:
         before.append("<p>No suitable data for these statements.</p>")
     body = "".join([*before, page.method(), *after])

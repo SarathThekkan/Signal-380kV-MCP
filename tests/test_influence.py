@@ -36,7 +36,7 @@ def nuclear(get: Get) -> analysis.Result:
 
 def test_nuclear_was_lower_before_the_maintenance(get: Get) -> None:
     result = nuclear(get)
-    assert numbers(result)["before:percent"].value == pytest.approx(-42, abs=0.5)
+    assert numbers(result)["check:percent"].value == pytest.approx(-42, abs=0.5)
     assert any("before" in note for note in result.notes)
 
 
@@ -72,7 +72,7 @@ def test_missing_earlier_year_is_said() -> None:
     event = influence.Event(name="x", start="2026-02-01", end="2026-02-02")
     found = influence.checks(series(rows(date(2026, 1, 1), 31)), event, [])
     assert any("2025-01-01 to 2025-01-31" in note for note in found.notes)
-    assert not any(n.key.startswith("before") for n in found.numbers)
+    assert not any(n.key.startswith("check") for n in found.numbers)
 
 
 def test_influence_needs_a_comparing_method(get: Get) -> None:

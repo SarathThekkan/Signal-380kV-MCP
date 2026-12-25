@@ -35,8 +35,11 @@ def register(server: MCPServer, db_file: Path, *, today: Callable[[], date]) -> 
         """Write a brief from statements. Each must cite the ref of a number from analyse or
         scenario; statements the number does not back are left out, with the reason. Show the
         returned text as it is and do not add statements to it."""
-        with closing(db.connect(db_file)) as conn:
-            return brief.make_brief(conn, title, lines, not_found or [], today())
+        try:
+            with closing(db.connect(db_file)) as conn:
+                return brief.make_brief(conn, title, lines, not_found or [], today())
+        except ValueError as exc:
+            raise ToolError(f"the brief could not be written: {exc}") from exc
 
 
 def _register_report(server: MCPServer, db_file: Path, today: Callable[[], date]) -> None:
@@ -60,5 +63,5 @@ def _register_report(server: MCPServer, db_file: Path, today: Callable[[], date]
             with closing(db.connect(db_file)) as conn:
                 return report.make_report(conn, title, sections, db_file.parent / "reports",
                                           today())  # fmt: skip
-        except OSError as exc:
-            raise ToolError(f"the report could not be written: {exc.strerror}") from exc
+        except (OSError, ValueError) as exc:
+            raise ToolError(f"the report could not be written: {exc}") from exc

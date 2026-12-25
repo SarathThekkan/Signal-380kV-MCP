@@ -257,6 +257,8 @@ def get_data(
     rows, fetched, extra = _load(conn, query, start, end, fetch=fetch, raw_dir=raw_dir, now=now)
     if split_values:
         rows = _only(rows, split_values)
+    if step == "raw" and len(rows) > MAX_ROWS:  # a dataset finer than a quarter-hour
+        raise sources.SourceError("too much for one selection; use step 'day' or 'month'")
     today = now.astimezone(BRUSSELS).date()
     missing = 0
     if rows:

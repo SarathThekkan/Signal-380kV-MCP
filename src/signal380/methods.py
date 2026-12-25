@@ -37,6 +37,7 @@ class Series(BaseModel):
     reading: Reading | None
     step: Literal["raw", "day", "month"]
     rows: list[dict[str, Any]]
+    parts: list[str] = []  # the split_values asked for; empty means all parts
     missing: int = 0  # of the whole selection; used where the rows do not carry it
     doubtful: int = 0
     first: date | None = None  # Brussels days the data covers, needed for day and month rows
@@ -66,10 +67,34 @@ def _span(s: Series, rows: list[dict[str, Any]]) -> tuple[str, str]:
     return min(r["ts"] for r in rows), _after(latest["ts"], latest["minutes"] or 0)
 
 
+def _short(s: Series, row: dict[str, Any]) -> int:
+    """The periods a day or month bucket has no value for."""
+    if not row["minutes"] or row["bucket"] == max(r["bucket"] for r in s.rows):
+        return 0  # the last bucket may still be running
+    first, last = bucket_days(row["bucket"])
+    first, last = max(first, s.first or first), min(last, s.last or last)
+    low, high = (datetime(d.year, d.month, d.day, tzinfo=BRUSSELS).timestamp()
+                 for d in (first, last + timedelta(days=1)))  # fmt: skip
+    return max(0, int((high - low) // (row["minutes"] * 60)) - int(row["count"]))
+
+
+def _filled(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The rows plus an empty one for every period that is not there."""
+    found = list(rows)
+    for split in {r["split"] for r in rows}:
+        mine = [r for r in rows if r["split"] == split and r["minutes"]]
+        for before, after in itertools.pairwise(mine):
+            ts = _after(before["ts"], before["minutes"])
+            while ts < after["ts"]:
+                found.append({**before, "ts": ts, "value": None, "quality": None})
+                ts = _after(ts, before["minutes"])
+    return found
+
+
 def _gaps(s: Series, rows: list[dict[str, Any]]) -> int:
     """Periods without a value: empty ones and ones that are not there at all."""
     if s.step != "raw":
-        return s.missing
+        return s.missing if len(rows) == len(s.rows) else sum(_short(s, r) for r in rows)
     found = sum(r["value"] is None for r in rows)
     for split in {r["split"] for r in rows}:
         mine = [r for r in rows if r["split"] == split and r["minutes"]]
@@ -86,10 +111,11 @@ def _doubtful(s: Series, rows: list[dict[str, Any]]) -> int:
 
 
 def _number(s: Series, rows: list[dict[str, Any]], key: str, label: str, value: float,
-            unit: str) -> Number:  # fmt: skip
+            unit: str, missing: int | None = None) -> Number:  # fmt: skip
     start, end = _span(s, rows)
+    gaps = _gaps(s, rows) if missing is None else missing
     return Number(key=key, label=label, value=round(value, 6), unit=unit, start=start, end=end,
-                  missing=_gaps(s, rows), doubtful=_doubtful(s, rows))  # fmt: skip
+                  missing=gaps, doubtful=_doubtful(s, rows))  # fmt: skip
 
 
 def _groups(rows: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, Any]]]]:
@@ -122,7 +148,10 @@ def _spread(s: Series, rows: list[dict[str, Any]], prefix: str) -> list[Number]:
     total = sum(r["value"] if raw else r["total"] for r in filled)
     count = len(filled) if raw else sum(r["count"] for r in filled)
     average = total / count
-    found = [_number(s, rows, f"{prefix}average", f"Average, {s.name}", average, unit)]
+    who = f"{prefix.split(':')[0]}, " if rows[0]["split"] and prefix else ""
+    who = who if len({r["split"] for r in rows}) == 1 else ""
+    gaps = sum(r["value"] is None for r in rows) if raw else None  # holes are filled already
+    found = [_number(s, rows, f"{prefix}average", f"{who}Average, {s.name}", average, unit, gaps)]
     low, high = ("value", "value") if raw else ("low", "high")
     ends: list[tuple[str, str, Callable[..., dict[str, Any]], str]] = [
         ("lowest", "Lowest", min, low), ("highest", "Highest", max, high)
@@ -131,14 +160,18 @@ def _spread(s: Series, rows: list[dict[str, Any]], prefix: str) -> list[Number]:
         known = [r for r in filled if r[name] is not None]
         if known:
             at = pick(known, key=lambda r: r[name])
-            found.append(_number(s, [at], prefix + key, f"{word}, {s.name}", at[name], unit))
+            label = f"{who}{word}, {s.name}"
+            found.append(_number(s, [at], prefix + key, label, at[name], unit))
     return found
 
 
 def summary(s: Series, per: Per = "all") -> Outcome:
     """Average, lowest and highest, for the whole selection or per calendar period."""
     numbers: list[Number] = []
-    for prefix, rows in _groups(s.rows):
+    groups = _groups(s.rows)
+    for prefix, group in groups[1:] if len(groups) > 1 else groups:  # parts are not mixed
+        rows = _filled(group) if s.step == "raw" else group
+        rows = sorted(rows, key=lambda r: str(r.get("ts") or r.get("bucket")))
         if per == "all":
             numbers += _spread(s, rows, prefix)
             continue
@@ -189,7 +222,7 @@ def _flows(s: Series, rows: list[dict[str, Any]], prefix: str) -> list[Number]:
         ("export", "Export (from Belgium)", exports),
         ("net", net, abs(imports - exports)),
     ]  # fmt: skip
-    return [_number(s, rows, prefix + key, who + label, *energy(mwh))
+    return [_number(s, rows, prefix + key, f"{who}{label}, {s.name}", *energy(mwh))
             for key, label, mwh in amounts]  # fmt: skip
 
 
@@ -219,6 +252,8 @@ def share_of_total(s: Series) -> Outcome:
     """Each part's energy and its percentage of all parts together."""
     if s.reading is None or s.reading.kind not in ("power", "energy"):
         raise ValueError("shares need a checked power or energy dataset")
+    if s.parts:
+        raise ValueError("shares need all parts: call get_data without split_values")
     parts = dict(_groups(s.rows)[1:])
     if not parts or s.reading.positive_means:
         raise ValueError("shares need several parts, such as fuels; flows have no shares")

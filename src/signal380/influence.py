@@ -3,7 +3,7 @@
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from signal380 import messages
 from signal380.methods import Number, Outcome, Series, bucket_days, energy
@@ -12,6 +12,13 @@ from signal380.rules import BRUSSELS
 
 LOOK_BACK, OTHERS = timedelta(days=90), 8
 SAME = 5.0  # percent; a smaller difference is "about the same"
+
+
+def whole_day(value: Any) -> Any:
+    """An end given as a date includes that day."""
+    if isinstance(value, str) and len(value) == len("2026-01-31"):
+        return (date.fromisoformat(value) + timedelta(days=1)).isoformat()
+    return value
 
 
 class Event(BaseModel):
@@ -23,6 +30,8 @@ class Event(BaseModel):
     end: datetime
     message_ids: list[str] = Field(default=[], max_length=50)
     units: list[str] = Field(default=[], max_length=20)  # plant names
+
+    _end = field_validator("end", mode="before")(whole_day)
 
 
 def _local(moment: datetime) -> datetime:
@@ -87,7 +96,7 @@ def _before(s: Series, event: Event) -> Outcome:
     unit = s.unit or "unit not given"
 
     def number(key: str, label: str, value: float, unit: str) -> Number:
-        return Number(key=f"before:{key}", label=f"{label}, {s.name}", value=round(value, 6),
+        return Number(key=f"check:{key}", label=f"{label}, {s.name}", value=round(value, 6),
                       unit=unit, start=str(first), end=str(last))  # fmt: skip
 
     numbers = [
@@ -152,7 +161,8 @@ def checks(s: Series, event: Event, rows: list[dict[str, Any]]) -> Outcome:
     before = _before(s, event)
     numbers = before.numbers + _others(others, _midnight(_window(start.date())[0]), end)
     notes = [*before.notes, "Other outages of power plants in the period are listed (8 at most)."]
-    label = f"Largest possible effect of {event.name} (all energy not produced)"
+    plants = ", ".join(sorted({o.unit for o in own}))  # from the data, not the assistant
+    label = f"Largest possible effect of the outages of {plants} (all energy not produced)"
     if largest := _lost(own, "largest_effect", label, start, end):
         numbers.append(largest)
         notes.append("The effect is at most this; other plants or imports may replace part of it.")

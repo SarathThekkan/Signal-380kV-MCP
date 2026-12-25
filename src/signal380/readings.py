@@ -142,6 +142,7 @@ class Outlook(BaseModel):
     low: float
     high: float
     unit: Literal["TWh per year"]
+    change: Literal["more_generation", "less_generation", "more_demand", "less_demand"]
     publisher: str
     published_on: date
     source_url: str
