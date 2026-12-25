@@ -51,7 +51,8 @@
 | `src/signal380/analysis.py` | Loads selections, runs a method, stores results with refs |
 | `src/signal380/scenarios.py` | "What if" calculations |
 | `src/signal380/plots.py` | Chart specifications from stored results |
-| `src/signal380/brief.py` | Checks statements, builds briefs and reports |
+| `src/signal380/brief.py` | Checks statements, builds briefs |
+| `src/signal380/report.py` | The report as one HTML file |
 | `src/signal380/mcp_server.py` | Creates the server, runs it |
 | `src/signal380/mcp_data.py`, `mcp_briefing.py` | Thin tool wrappers |
 | `config/terms.yaml`, `readings.yaml`, `outlooks.yaml`, `datasets.yaml`, `searches.yaml` | Hand-kept knowledge and the search test |

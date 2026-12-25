@@ -18,8 +18,8 @@ SCENARIOS = "Possible, not certain"
 ORDER = ("What changed", "Why it matters", "What comes next", SCENARIOS)
 PREFIX = {"interpretation": "Interpretation: ", "influence": "Influence (not proven): "}
 CAUSE = re.compile(
-    r"\b(because|caused?|causes|causing|due to|led to|leads to|result(s|ed|ing)? (in|of|from)|"
-    r"thanks to|owing to|driven by|drove)\b",
+    r"\b(because|caused?|causes|causing|due to|led to|leads to|result(s|ed|ing)? (in|from)|"
+    r"as a result|thanks to|owing to|driven by|drove)\b",
     re.IGNORECASE,
 )
 PREDICTS = re.compile(r"\b(will|next (day|week|month|year))\b", re.IGNORECASE)
@@ -161,19 +161,28 @@ def period(number: analysis.StoredNumber) -> str:
     return f"{start:%Y-%m-%d %H:%M} to {end:%Y-%m-%d %H:%M} {end.tzname()}"
 
 
-def _written(line: Line, known: Known) -> str:
-    """The statement with the facts behind it, written by code."""
-    number = known.number
-    if known.method == "scenario":
-        origin = known.options.get("sources", {}).get(number.ref, "")
-        return f"- {number.label} ({origin})"
-    facts = [f"{number.label}: {amount(number.value)} {number.unit}", period(number)]
+def facts(number: analysis.StoredNumber) -> list[str]:
+    """Value, unit, period and what is wrong with the data, as code states them."""
+    found = [f"{number.label}: {amount(number.value)} {number.unit}", period(number)]
     if number.missing:
-        facts.append(f"{number.missing} values missing")
+        found.append(f"{number.missing} values missing")
     if number.doubtful:
-        facts.append(f"{number.doubtful} values marked doubtful by the source")
+        found.append(f"{number.doubtful} values marked doubtful by the source")
+    return found
+
+
+def origin(known: Known) -> str:
+    """Where a what-if number comes from."""
+    return str(known.options.get("sources", {}).get(known.number.ref, ""))
+
+
+def _written(line: Line, known: Known) -> str:
+    """The statement with the facts behind it."""
+    if known.method == "scenario":
+        return f"- {known.number.label} ({origin(known)})"
     sources = list(dict.fromkeys(f"{s.credit}, {s.source_url}" for s in known.data))
-    text = f"- {PREFIX.get(line.label, '')}{line.text} ({'; '.join(facts + sources)})"
+    behind = "; ".join(facts(known.number) + sources)
+    text = f"- {PREFIX.get(line.label, '')}{line.text} ({behind})"
     if line.label == "influence":
         text += "".join(f"\n  - Note: {note}" for note in known.notes)
     return text

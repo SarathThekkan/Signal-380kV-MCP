@@ -94,6 +94,7 @@ async def test_the_server_and_every_tool_say_when_to_use_them(client: Client) ->
         "analyse",
         "scenario",
         "plot",
+        "make_report",
         "make_brief",
     ]
     assert all(len(t.description or "") > 80 for t in tools)

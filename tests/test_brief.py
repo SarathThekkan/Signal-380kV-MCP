@@ -120,3 +120,9 @@ def test_doubtful_values_are_said(get: Get) -> None:
     ref = next(n.ref for n in result.numbers if n.key == "highest")
     found = made(get, line("The price reached 14,400 €/MWh on 7 December", ref))
     assert found.kept == 1 and "marked doubtful" in found.text
+
+
+def test_financial_results_are_not_a_cause(get: Get) -> None:
+    found = made(get, not_found=("Financial results of the link",))
+    assert found.dropped == []
+    assert brief.CAUSE.search("as a result of the work") and brief.CAUSE.search("it resulted in")
