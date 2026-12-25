@@ -51,7 +51,8 @@ your own copy, save, and restart Claude Desktop:
 ```
 
 Then ask: "Which data is there on electricity import from France in 2026?"
-On macOS and Linux the command is `.venv/bin/python`. Today there is one tool, `find_data`.
+On macOS and Linux the command is `.venv/bin/python`. There are two tools: `find_data` says which data exists, and `get_data` downloads the values
+with their unit, direction and gaps. Then ask: "What were the imports from France in July 2026?"
 
 ## Data
 

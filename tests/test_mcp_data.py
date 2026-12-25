@@ -1,0 +1,116 @@
+"""get_data as an assistant calls it."""
+
+from collections.abc import AsyncIterator
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from conftest import Elia
+from mcp import Client
+from test_dataset import Recorded
+from test_mcp import text
+
+from signal380 import catalogue, mcp_server
+
+FLOWS = {"dataset": "ods026", "field": "physicalflowatborder", "start": "2026-01-01",
+         "end": "2026-12-23", "step": "month"}  # fmt: skip
+
+
+class Both:
+    """The recorded catalogue, and the recorded or made-up query replies."""
+
+    def __init__(self) -> None:
+        self.elia, self.queries = Elia(), Recorded()
+
+    def fetch(self, source_id: str, params: Any = None, *, path: str = "", **io: Any) -> Any:
+        if path.endswith("/exports/json"):
+            return self.queries.fetch(source_id, params, path=path, **io)
+        return self.elia.fetch(source_id, params, path=path, **io)
+
+
+@pytest.fixture
+def anyio_backend() -> str:
+    return "asyncio"
+
+
+@pytest.fixture
+def both() -> Both:
+    found = Both()
+    found.queries.now = datetime(2026, 12, 25, 12, tzinfo=UTC)
+    return found
+
+
+@pytest.fixture
+async def client(
+    tmp_path: Path, both: Both, monkeypatch: pytest.MonkeyPatch
+) -> AsyncIterator[Client]:
+    monkeypatch.delenv("ENTSOE_TOKEN", raising=False)
+    server = mcp_server.create_server(
+        tmp_path / "signal.db", fetch=both.fetch, today=lambda: date(2026, 12, 25)
+    )
+    async with Client(server) as c:
+        yield c
+
+
+@pytest.mark.anyio
+async def test_place_becomes_a_filter(client: Client, both: Both) -> None:
+    both.queries.body = b"[]"
+    ask = {**FLOWS, "place": "Nemo Link"}
+    result = await client.call_tool("get_data", ask)
+    assert not result.is_error and result.structured_content is not None
+    assert result.structured_content["filters"] == {"controlarea": "UnitedKingdom"}
+    assert "controlarea='UnitedKingdom'" in str(both.queries.asked[0][1]["where"])
+
+
+@pytest.mark.anyio
+async def test_unknown_place_lists_known_ones(client: Client, both: Both) -> None:
+    result = await client.call_tool("get_data", {**FLOWS, "place": "Spain"})
+    assert result.is_error and "no suitable data" in text(result)
+    for border in ("France", "Germany", "Luxembourg", "Netherlands", "UnitedKingdom"):
+        assert border in text(result)
+    assert not both.queries.asked
+
+
+@pytest.mark.anyio
+async def test_a_place_the_dataset_cannot_filter_on_is_no_suitable_data(client: Client) -> None:
+    ask = {**FLOWS, "dataset": "ods134", "field": "imbalanceprice", "place": "France"}
+    result = await client.call_tool("get_data", ask)
+    assert result.is_error and "no suitable data" in text(result)
+
+
+@pytest.mark.anyio
+async def test_only_the_asked_split_values_are_returned(client: Client) -> None:
+    ask = {"dataset": "ods201", "field": "generatedpower", "start": "2026-01-01",
+           "end": "2026-12-23", "step": "month", "split_values": ["Nuclear", "Solar"]}  # fmt: skip
+    result = await client.call_tool("get_data", ask)
+    assert result.structured_content is not None and result.structured_content["rows"] == 24
+    wrong = await client.call_tool("get_data", {**ask, "split_values": ["Coal"]})
+    assert wrong.is_error and "no suitable data" in text(wrong) and "Nuclear" in text(wrong)
+
+
+@pytest.mark.anyio
+async def test_preview_is_at_most_20_rows(client: Client) -> None:
+    result = await client.call_tool("get_data", FLOWS)
+    assert result.structured_content is not None
+    assert result.structured_content["rows"] == 60
+    assert len(result.structured_content["preview"]) == 20
+
+
+@pytest.mark.anyio
+async def test_missing_token_gives_the_exact_text(client: Client, both: Both) -> None:
+    ask = {"dataset": "core:day_ahead_price", "field": "value",
+           "start": "2026-12-24", "end": "2026-12-24"}  # fmt: skip
+    result = await client.call_tool("get_data", ask)
+    assert result.is_error and catalogue.NO_TOKEN in text(result)
+    assert not both.queries.asked
+
+
+@pytest.mark.anyio
+async def test_a_field_without_unit_says_so(client: Client, both: Both) -> None:
+    both.queries.body = b"[]"
+    ask = {"dataset": "ods032", "field": "loadfactor", "start": "2026-07-01", "end": "2026-07-02"}
+    result = await client.call_tool("get_data", ask)
+    assert result.structured_content is not None
+    assert result.structured_content["unit"] is None
+    assert "unit not given by the source" in result.structured_content["notes"]

@@ -32,6 +32,7 @@ MAX_ROWS = 200_000
 MAX_DOWNLOADS, WINDOW = 20, timedelta(minutes=10)
 FRESH, SETTLED = timedelta(minutes=60), timedelta(days=45)
 PREVIEW = 20
+NO_UNIT = "unit not given by the source"
 NUMBERS = ("int", "double")
 
 STORED = """SELECT fetched_at, start, "end" FROM chunk
@@ -56,6 +57,7 @@ class Selection(BaseModel):
     start: str
     end: str
     step: Step
+    split_values: list[str] | None = None
     rows: int
     missing: int
     last_value_at: str | None
@@ -81,6 +83,8 @@ def _query(conn: sqlite3.Connection, dataset_id: str, field: str, filters: dict[
         raise sources.SourceError(f"{field} is not a number")
     reading = load_readings().get((dataset_id, field))
     unit = unit_of(reading, fields[field].unit) if reading else fields[field].unit
+    if unit in ("", "0", "-"):  # how the source writes that there is none
+        unit = None
     if reading:
         filters = reading.with_whole(filters)
     return Query(dataset=found, reading=reading, field=field, filters=filters, step=step), unit
@@ -210,6 +214,15 @@ def _load(
     return trimmed(found), fetched, notes
 
 
+def _only(rows: list[Row], values: list[str]) -> list[Row]:
+    known = sorted({r.split for r in rows if r.split})
+    if rows and (unknown := [v for v in values if v not in known]):
+        raise sources.SourceError(
+            f"no suitable data for {', '.join(unknown)}; known: {', '.join(known)}"
+        )
+    return [r for r in rows if r.split in values]
+
+
 def get_data(
     conn: sqlite3.Connection,
     dataset_id: str,
@@ -221,12 +234,15 @@ def get_data(
     fetch: Fetch = sources.fetch,
     raw_dir: Path = sources.RAW_DIR,
     now: datetime | None = None,
+    split_values: list[str] | None = None,
 ) -> Selection:
     """Values of one field for Brussels days `start` to `end`, both included."""
     now = now or datetime.now(UTC)
     query, unit = _query(conn, dataset_id, field, filters, step)
     _check_size(query, start, end)
     rows, fetched, extra = _load(conn, query, start, end, fetch=fetch, raw_dir=raw_dir, now=now)
+    if split_values:
+        rows = _only(rows, split_values)
     today = now.astimezone(BRUSSELS).date()
     missing = 0
     if rows:
@@ -234,7 +250,7 @@ def get_data(
                    else missing_bucketed(rows, start, end, today))  # fmt: skip
     last = max((r.key for r in rows), default=None)
     listed = [public(r, step, query.split is not None) for r in rows]
-    asked = [dataset_id, field, query.filters, str(start), str(end), step]
+    asked = [dataset_id, field, query.filters, str(start), str(end), step, split_values]
     quality: dict[str, int] = {}
     for row in rows:
         for mark, count in row.quality.items():
@@ -242,9 +258,11 @@ def get_data(
     found = Selection(
         data_id="d" + hashlib.sha256(json.dumps(asked, sort_keys=True).encode()).hexdigest()[:12],
         dataset_id=dataset_id, field=field, filters=query.filters, start=str(start), end=str(end),
-        step=step, rows=len(rows), missing=missing, last_value_at=last, unit=unit,
+        step=step, split_values=split_values, rows=len(rows), missing=missing,
+        last_value_at=last, unit=unit,
         fetched_at=min(fetched), quality=quality,
-        notes=extra + notes_for(query, rows, missing, end, today), preview=listed[:PREVIEW],
+        notes=extra + notes_for(query, rows, missing, end, today) + ([] if unit else [NO_UNIT]),
+        preview=listed[:PREVIEW],
     )  # fmt: skip
     conn.execute("INSERT OR REPLACE INTO selection VALUES (?, ?)",
                  (found.data_id, found.model_dump_json()))  # fmt: skip
@@ -261,4 +279,6 @@ def rows(conn: sqlite3.Connection, data_id: str) -> list[dict[str, Any]]:
     query, _ = _query(conn, chosen.dataset_id, chosen.field, chosen.filters, chosen.step)
     start, end = date.fromisoformat(chosen.start), date.fromisoformat(chosen.end)
     found, _, _ = _load(conn, query, start, end, fetch=None, raw_dir=sources.RAW_DIR, now=None)
+    if chosen.split_values:
+        found = [r for r in found if r.split in chosen.split_values]
     return [public(r, chosen.step, query.split is not None) for r in found]

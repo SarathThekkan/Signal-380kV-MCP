@@ -1,5 +1,6 @@
 """Tools for data and analysis."""
 
+import sqlite3
 from collections.abc import Callable
 from contextlib import closing
 from datetime import date
@@ -11,7 +12,34 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from signal380 import catalogue, db, sources
+from signal380 import catalogue, dataset, db, sources
+from signal380.readings import load_readings, load_terms
+
+
+def _place_filter(conn: sqlite3.Connection, dataset_id: str, field: str,
+                  place: str | None) -> dict[str, str]:  # fmt: skip
+    """The filter a place name stands for in this dataset."""
+    if place is None:
+        return {}
+    terms, found = load_terms(), catalogue.load(conn, dataset_id)
+    names = {f.name for f in found.fields} if found else set()
+    known = terms.place(place)
+    if known is not None:
+        if not known.field_values:  # all of Belgium
+            return {}
+        if matching := {k: v for k, v in known.field_values.items() if k in names}:
+            return matching
+    reading = load_readings().get((dataset_id, field))
+    split = reading.split_by if reading else None
+    places = sorted({p.field_values[split] for p in terms.places if split in p.field_values})
+    listed = f"; known places: {', '.join(places)}" if places else "; it has no places"
+    raise sources.SourceError(f"no suitable data for {place} in {dataset_id}{listed}")
+
+
+def _not_set_up(dataset_id: str, conn: sqlite3.Connection) -> bool:
+    found = catalogue.load(conn, dataset_id) if dataset_id.startswith("core:") else None
+    source = sources.load_register().get(found.source_id) if found else None
+    return source is not None and not sources.is_set_up(source)
 
 
 def register(
@@ -49,5 +77,40 @@ def register(
                 return catalogue.find(
                     conn, quantity, place, start, end, today(), fetch=fetch, raw_dir=raw_dir
                 )
+        except (ValueError, sources.SourceError) as exc:
+            raise ToolError(str(exc)) from exc
+
+    @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
+    def get_data(
+        dataset_id: Annotated[str, Field(alias="dataset", description="Id from find_data.")],
+        field: Annotated[str, Field(description="Field with the values, from find_data.")],
+        start: Annotated[date, Field(description="First Brussels day, YYYY-MM-DD.")],
+        end: Annotated[date, Field(description="Last Brussels day, YYYY-MM-DD.")],
+        place: Annotated[
+            str | None, Field(description="A country or link such as 'France'. Empty: Belgium.")
+        ] = None,
+        split_values: Annotated[
+            list[str] | None,
+            Field(description="Keep only these parts, for example fuels such as 'Nuclear'."),
+        ] = None,
+        step: Annotated[
+            dataset.Step,
+            Field(description="'raw' for every period (up to 3 years), else 'day' or 'month'."),
+        ] = "raw",
+    ) -> dataset.Selection:
+        """Get the values of one dataset for a period, with unit, direction, gaps and time of
+        download. Returns a data_id for later calculations and at most 20 rows as a preview. Do
+        not add up the preview: it is not the whole selection."""
+        try:
+            with closing(db.connect(db_file)) as conn:
+                catalogue.ensure(conn, fetch, raw_dir)
+                filters = _place_filter(conn, dataset_id, field, place)
+                found = dataset.get_data(
+                    conn, dataset_id, field, filters, start, end, step,
+                    fetch=fetch, raw_dir=raw_dir, split_values=split_values,
+                )  # fmt: skip
+                if not found.rows and _not_set_up(dataset_id, conn):
+                    raise ToolError(catalogue.NO_TOKEN)
+                return found
         except (ValueError, sources.SourceError) as exc:
             raise ToolError(str(exc)) from exc

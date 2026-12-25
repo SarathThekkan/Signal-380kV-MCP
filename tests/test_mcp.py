@@ -88,7 +88,7 @@ async def test_text_that_is_not_a_date_is_a_tool_error(client: Client) -> None:
 @pytest.mark.anyio
 async def test_the_server_and_every_tool_say_when_to_use_them(client: Client) -> None:
     tools = (await client.list_tools()).tools
-    assert [t.name for t in tools] == ["find_data"]
+    assert [t.name for t in tools] == ["find_data", "get_data"]
     assert all(len(t.description or "") > 80 for t in tools)
     assert (client.instructions or "").startswith("Use find_data")
     assert "no suitable data" in (client.instructions or "")[:512]
