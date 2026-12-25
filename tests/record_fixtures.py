@@ -69,6 +69,15 @@ def queries() -> None:
                 get("ods026", "physicalflowatborder", first, last, controlarea=country)
             get("ods201", "generatedpower", first, last, "month")
             get("ods026", "physicalflowatborder", first, last, "month")
+            get("ods201", "generatedpower", first, last, "month", fueltypeentsoe="Nuclear")
+        get(
+            "ods026",
+            "physicalflowatborder",
+            date(2026, 1, 1),
+            date(2026, 12, 23),
+            "month",
+            controlarea="France",
+        )
         get("ods134", "imbalanceprice", date(2026, 12, 1), date(2026, 12, 23))
         get("ods134", "imbalanceprice", date(2024, 5, 22), date(2026, 12, 23), "month")
         conn.close()

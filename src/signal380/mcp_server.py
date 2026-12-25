@@ -12,7 +12,8 @@ from signal380.rules import BRUSSELS
 # The first 512 characters matter most: some assistants read no more.
 INSTRUCTIONS = (
     "Use find_data to see which data exists before you answer a question about the Belgian "
-    "electricity system, then get_data for the values. Use only numbers returned by these "
+    "electricity system, then get_data for the values and analyse for any calculation. "
+    "Use only numbers returned by these "
     "tools. When a tool says "
     "'no suitable data', tell the reader; do not substitute other data."
 )

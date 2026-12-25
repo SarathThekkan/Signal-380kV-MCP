@@ -7,9 +7,9 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
-from signal380 import compare, dataset, methods, sources
+from signal380 import catalogue, compare, dataset, influence, methods, sources
 from signal380.readings import load_readings
 from signal380.rules import BRUSSELS
 
@@ -17,6 +17,8 @@ INSERT_RESULT = "INSERT OR REPLACE INTO result VALUES (?, ?, ?, ?, ?, ?)"
 INSERT_NUMBER = "INSERT OR REPLACE INTO result_number VALUES (?, ?, ?)"
 SELECTION = "SELECT body FROM selection WHERE data_id = ?"
 NUMBER = "SELECT body FROM result_number WHERE ref = ?"
+COMPARING = ("around_event", "compare_periods")
+ROWS = TypeAdapter(list[dict[str, Any]])
 
 
 class StoredNumber(methods.Number):
@@ -40,6 +42,7 @@ class Options(BaseModel):
     start: datetime | None = None  # of an event; without a zone it is Brussels time
     end: datetime | None = None
     level: float | None = None
+    influence_of: influence.Event | None = None
     basis: str | None = Field(default=None, max_length=100)
     below: float = Field(default=10.0, gt=0)
     count: int = Field(default=5, ge=1, le=20)
@@ -137,15 +140,52 @@ def _series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series, dat
     return found, chosen
 
 
+def _messages(conn: sqlite3.Connection, fetch: catalogue.Fetch) -> list[dict[str, Any]]:
+    """Every outage message, every version: a later one can cancel or move an outage."""
+    found = catalogue.load(conn, "ods202")
+    source = found.source_id if found else "elia_od_catalogue"
+    raw = fetch(source, {"limit": -1}, path="ods202/exports/json", conn=conn)
+    if raw.status != 200:
+        raise sources.FetchError(f"HTTP {raw.status}")
+    try:
+        return ROWS.validate_json(raw.body)
+    except ValueError as exc:
+        raise sources.FetchError("unexpected reply from ods202") from exc
+
+
+def _checked(conn: sqlite3.Connection, method: str, loaded: list[methods.Series],
+             event: influence.Event, fetch: catalogue.Fetch) -> methods.Outcome:  # fmt: skip
+    """The influence checks on all the selections together."""
+    if method not in COMPARING:
+        raise ValueError(f"influence_of works with {' and '.join(COMPARING)} only")
+    if len({(s.name, s.step) for s in loaded}) > 1:
+        raise ValueError("the checks need selections of the same data and step")
+    rows = [row for s in loaded for row in s.rows]
+    return influence.checks(loaded[0].model_copy(update={"rows": rows}), event,
+                            _messages(conn, fetch))  # fmt: skip
+
+
 def analyse(
-    conn: sqlite3.Connection, method: str, data_ids: list[str], options: dict[str, Any]
+    conn: sqlite3.Connection,
+    method: str,
+    data_ids: list[str],
+    options: dict[str, Any],
+    fetch: catalogue.Fetch = sources.fetch,
 ) -> Result:
     """One method on one or more selections. The same question gives the same refs."""
     if method not in METHODS:
         raise ValueError(f"unknown method: {method}; known: {', '.join(METHODS)}")
     checked = Options.model_validate(options)
     loaded = [_series(conn, data_id) for data_id in data_ids]
-    outcome = METHODS[method]([series for series, _ in loaded], checked)
+    found = [series for series, _ in loaded]
+    event = checked.influence_of
+    if event and method == "around_event":
+        checked = checked.model_copy(update={"start": event.start, "end": event.end})
+    checks = _checked(conn, method, found, event, fetch) if event else None
+    outcome = METHODS[method](found, checked)
+    if checks:
+        outcome = methods.Outcome(numbers=outcome.numbers + checks.numbers,
+                                  notes=outcome.notes + checks.notes)  # fmt: skip
     asked = [method, options, data_ids, [chosen.fetched_at for _, chosen in loaded]]
     result_id = hashlib.sha256(json.dumps(asked, sort_keys=True, default=str).encode()).hexdigest()
     result_id = result_id[:8]

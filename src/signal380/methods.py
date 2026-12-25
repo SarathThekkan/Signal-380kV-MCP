@@ -175,7 +175,8 @@ def _hours(s: Series, row: dict[str, Any]) -> float:
     return float(row["minutes"]) / 60
 
 
-def _energy(mwh: float) -> tuple[float, str]:
+def energy(mwh: float) -> tuple[float, str]:
+    """MWh in the unit that reads best."""
     return (mwh / 1e6, "TWh") if abs(mwh) >= 1e6 else (mwh / 1e3, "GWh")
 
 
@@ -188,7 +189,7 @@ def _flows(s: Series, rows: list[dict[str, Any]], prefix: str) -> list[Number]:
         ("export", "Export (from Belgium)", exports),
         ("net", net, abs(imports - exports)),
     ]  # fmt: skip
-    return [_number(s, rows, prefix + key, who + label, *_energy(mwh))
+    return [_number(s, rows, prefix + key, who + label, *energy(mwh))
             for key, label, mwh in amounts]  # fmt: skip
 
 
@@ -196,7 +197,7 @@ def _sum(s: Series, rows: list[dict[str, Any]], prefix: str) -> list[Number]:
     name = "value" if s.step == "raw" else "total"
     amount = sum(r[name] * _hours(s, r) for r in rows if r[name] is not None)
     if s.reading is not None and s.reading.kind == "power":
-        return [_number(s, rows, f"{prefix}energy", f"Energy, {s.name}", *_energy(amount))]
+        return [_number(s, rows, f"{prefix}energy", f"Energy, {s.name}", *energy(amount))]
     unit = s.unit or "unit not given"
     return [_number(s, rows, f"{prefix}total", f"Total, {s.name}", amount, unit)]
 
@@ -231,8 +232,8 @@ def share_of_total(s: Series) -> Outcome:
     numbers = []
     for name in sorted(amounts, key=lambda n: -amounts[n]):
         rows = parts[f"{name}:"]
-        energy = _energy(amounts[name])
-        numbers.append(_number(s, rows, f"{name}:energy", f"{name}, energy", *energy))
+        made = energy(amounts[name])
+        numbers.append(_number(s, rows, f"{name}:energy", f"{name}, energy", *made))
         share = 100 * amounts[name] / whole
         numbers.append(_number(s, rows, f"{name}:share", f"{name}, share", share, "%"))
     return Outcome(numbers=numbers, notes=[s.reading.note] if s.reading.note else [])

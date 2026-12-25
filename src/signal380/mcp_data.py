@@ -5,14 +5,14 @@ from collections.abc import Callable
 from contextlib import closing
 from datetime import date
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from signal380 import catalogue, dataset, db, sources
+from signal380 import analysis, catalogue, dataset, db, sources
 from signal380.readings import load_readings, load_terms
 
 
@@ -112,5 +112,29 @@ def register(
                 if not found.rows and _not_set_up(dataset_id, conn):
                     raise ToolError(catalogue.NO_TOKEN)
                 return found
+        except (ValueError, sources.SourceError) as exc:
+            raise ToolError(str(exc)) from exc
+
+    @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
+    def analyse(
+        method: Annotated[str, Field(description=f"One of: {', '.join(analysis.METHODS)}.")],
+        data_ids: Annotated[list[str], Field(description="Ids from get_data.", max_length=4)],
+        options: Annotated[
+            dict[str, Any] | None,
+            Field(
+                description="summary: per (all, hour, day, week, month). compare_periods: of "
+                "(total, summary, share_of_total, usage_rate). usage_rate: capacity_mw, basis, "
+                "per. lowest_periods: below (MW), count. around_event: start, end. "
+                "similar_events: level. For 'how did X influence Y' add influence_of "
+                "{name, start, end, units: plant names} to around_event or compare_periods."
+            ),
+        ] = None,
+    ) -> analysis.Result:
+        """Calculate from selections made with get_data. Never add or average values yourself:
+        use this. Every number it returns has a ref; state numbers only with their ref's value,
+        and repeat the notes that limit them."""
+        try:
+            with closing(db.connect(db_file)) as conn:
+                return analysis.analyse(conn, method, data_ids, options or {}, fetch=fetch)
         except (ValueError, sources.SourceError) as exc:
             raise ToolError(str(exc)) from exc

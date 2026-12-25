@@ -127,3 +127,15 @@ async def test_the_result_says_which_way_is_positive_and_where_it_is_from(
     plain = await client.call_tool("get_data", ask)
     assert plain.structured_content is not None and plain.structured_content["sign"] is None
     assert plain.structured_content["source_url"].endswith("/ods032/")
+
+
+@pytest.mark.anyio
+async def test_analyse_tool_returns_refs(client: Client) -> None:
+    data = await client.call_tool("get_data", {**FLOWS, "place": "France"})
+    assert data.structured_content is not None
+    ask = {"method": "total", "data_ids": [data.structured_content["data_id"]]}
+    result = await client.call_tool("analyse", ask)
+    assert not result.is_error and result.structured_content is not None
+    assert result.structured_content["numbers"][0]["ref"].startswith("res:")
+    wrong = await client.call_tool("analyse", {**ask, "method": "guess"})
+    assert wrong.is_error and "summary" in text(wrong)
