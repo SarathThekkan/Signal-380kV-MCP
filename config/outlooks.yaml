@@ -1,0 +1,13 @@
+# Published forecasts, typed in by a person from the source; only figure, title, date and link.
+# The owner checks every row against its source and sets checked_on.
+outlooks:
+  - id: datacentre_demand_2035
+    quantity: extra electricity demand of data centres in Belgium
+    year: 2035
+    low: 3.5
+    high: 12.5
+    unit: TWh per year
+    publisher: BCG
+    published_on: 2025-05-31
+    source_url: https://web-assets.bcg.com/f9/d3/f35435ce484e93d0fe1e9dfdc70b/the-power-of-compute-the-effects-of-data-center-growth-on-belgiums-energy-system-r.pdf
+    checked_on: 2026-12-24

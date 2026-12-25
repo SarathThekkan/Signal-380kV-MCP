@@ -12,7 +12,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from signal380 import analysis, catalogue, dataset, db, sources
+from signal380 import analysis, catalogue, dataset, db, scenarios, sources
 from signal380.readings import load_readings, load_terms
 
 
@@ -136,5 +136,30 @@ def register(
         try:
             with closing(db.connect(db_file)) as conn:
                 return analysis.analyse(conn, method, data_ids, options or {}, fetch=fetch)
+        except (ValueError, sources.SourceError) as exc:
+            raise ToolError(str(exc)) from exc
+
+    @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
+    def scenario(
+        target: scenarios.Target,
+        start: Annotated[date, Field(description="First day of the future period.")],
+        end: Annotated[date, Field(description="Last day of the future period.")],
+        assumptions: Annotated[
+            list[scenarios.Assumption],
+            Field(
+                description="One to six. origin 'planned' needs message_ids of outage messages, "
+                "'published' an outlook_id (datacentre_demand_2035), 'trend' the ref of a "
+                "difference, 'user' the reader's own size in mwh. Never invent a size."
+            ),
+        ],
+    ) -> scenarios.Scenario:
+        """For questions about the future: if this happens, what may rise or fall, and by at most
+        how much. It does not predict. Quote each sentence as it is, with its origin and
+        warnings, and do not add the effects up."""
+        try:
+            with closing(db.connect(db_file)) as conn:
+                return scenarios.scenario(
+                    conn, target, start, end, assumptions, today(), fetch=fetch
+                )
         except (ValueError, sources.SourceError) as exc:
             raise ToolError(str(exc)) from exc

@@ -140,9 +140,11 @@ def _series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series, dat
     return found, chosen
 
 
-def _messages(conn: sqlite3.Connection, fetch: catalogue.Fetch) -> list[dict[str, Any]]:
+def messages_of_plants(
+    conn: sqlite3.Connection | None, fetch: catalogue.Fetch
+) -> list[dict[str, Any]]:
     """Every outage message, every version: a later one can cancel or move an outage."""
-    found = catalogue.load(conn, "ods202")
+    found = catalogue.load(conn, "ods202") if conn else None
     source = found.source_id if found else "elia_od_catalogue"
     raw = fetch(source, {"limit": -1}, path="ods202/exports/json", conn=conn)
     if raw.status != 200:
@@ -162,7 +164,7 @@ def _checked(conn: sqlite3.Connection, method: str, loaded: list[methods.Series]
         raise ValueError("the checks need selections of the same data and step")
     rows = [row for s in loaded for row in s.rows]
     return influence.checks(loaded[0].model_copy(update={"rows": rows}), event,
-                            _messages(conn, fetch))  # fmt: skip
+                            messages_of_plants(conn, fetch))  # fmt: skip
 
 
 def analyse(
@@ -193,12 +195,25 @@ def analyse(
         StoredNumber(**n.model_dump(), ref=f"res:{result_id}:{n.key}") for n in outcome.numbers
     ]
     notes = list(dict.fromkeys([note for _, c in loaded for note in c.notes] + outcome.notes))
+    keep(conn, result_id, method, options, data_ids, notes, numbers)
+    return Result(result_id=result_id, method=method, numbers=numbers, notes=notes)
+
+
+def keep(
+    conn: sqlite3.Connection,
+    result_id: str,
+    method: str,
+    options: dict[str, Any],
+    data_ids: list[str],
+    notes: list[str],
+    numbers: list[StoredNumber],
+) -> None:
+    """Store a result so that each of its numbers can be found again by its ref."""
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     conn.execute(INSERT_RESULT, (result_id, method, json.dumps(options, default=str),
                                  json.dumps(data_ids), json.dumps(notes), now))  # fmt: skip
     conn.executemany(INSERT_NUMBER, [(n.ref, result_id, n.model_dump_json()) for n in numbers])
     conn.commit()
-    return Result(result_id=result_id, method=method, numbers=numbers, notes=notes)
 
 
 def number(conn: sqlite3.Connection, ref: str) -> StoredNumber | None:

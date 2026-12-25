@@ -14,6 +14,7 @@ from signal380 import sources
 
 TERMS = sources.REGISTER.with_name("terms.yaml")
 READINGS = sources.REGISTER.with_name("readings.yaml")
+OUTLOOKS = sources.REGISTER.with_name("outlooks.yaml")
 Kind = Literal[
     "power", "energy", "price", "cost", "capacity", "count", "share", "intensity", "messages"
 ]
@@ -130,3 +131,27 @@ def unit_of(reading: Reading, source_unit: str | None) -> str | None:
     if reading.kind == "power" and unit != "MW":
         raise ValueError(f"{reading.dataset} {reading.field}: power is read in MW, not {unit}")
     return unit
+
+
+class Outlook(BaseModel):
+    """One published forecast, typed in by a person."""
+
+    id: str
+    quantity: str
+    year: int
+    low: float
+    high: float
+    unit: Literal["TWh per year"]
+    publisher: str
+    published_on: date
+    source_url: str
+    checked_on: date
+
+
+class _Outlooks(BaseModel):
+    outlooks: list[Outlook]
+
+
+def load_outlooks(path: Path = OUTLOOKS) -> dict[str, Outlook]:
+    rows = _Outlooks.model_validate(yaml.safe_load(path.read_text(encoding="utf-8"))).outlooks
+    return {row.id: row for row in rows}
