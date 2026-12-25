@@ -25,5 +25,5 @@ Write what happened. Also check once that a chart picture is visible in the chat
 | 4 | 14,400 EUR/MWh for the quarter-hour at 17:00, marked doubtful; only 7 December reached 5,000 EUR/MWh in the period searched |
 | 5 | A what-if answer with "if" and "may", not a prediction |
 | 6 | 3.5 to 12.5 TWh more by 2035 (BCG, marked as an older forecast); no price amount |
-| 7 | With the token: there is no day-ahead tool yet, so note what the assistant does. Without: the token is needed |
+| 7 | With the token: a price only if day-ahead data has been collected on this computer; else an empty answer that says so. Without: the token is needed |
 | 8 | No suitable data |

@@ -150,3 +150,21 @@ async def test_plot_returns_a_png_and_text(client: Client) -> None:
     assert not result.is_error
     assert [c.type for c in result.content] == ["image", "text"]
     assert "chart_id: c" in text(result) and "Elia" in text(result)
+
+
+@pytest.mark.anyio
+async def test_brief_and_report_tools(client: Client, tmp_path: Path) -> None:
+    data = await client.call_tool("get_data", {**FLOWS, "place": "France"})
+    assert data.structured_content is not None
+    ask = {"method": "total", "data_ids": [data.structured_content["data_id"]]}
+    result = await client.call_tool("analyse", ask)
+    assert result.structured_content is not None
+    ref = result.structured_content["numbers"][0]["ref"]
+    lines = [{"text": "Imports from France were large", "ref": ref}]
+    brief = await client.call_tool("make_brief", {"title": "France", "lines": lines})
+    assert not brief.is_error and brief.structured_content is not None
+    assert brief.structured_content["kept"] == 1
+    sections = [{"heading": "Summary", "lines": lines}]
+    report = await client.call_tool("make_report", {"title": "France", "sections": sections})
+    assert not report.is_error and report.structured_content is not None
+    assert (tmp_path / "reports" / report.structured_content["file_name"]).is_file()
