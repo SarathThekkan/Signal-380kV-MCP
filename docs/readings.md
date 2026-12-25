@@ -4,7 +4,7 @@ The meaning, unit and direction of the ten datasets the tool uses most. M2 turns
 `config/readings.yaml`. **The owner checks it before M2 starts.**
 
 Checked on 25 December 2026 against Elia's field descriptions and against the data itself. Where the
-two do not settle a point, it is under "Open points" with a proposal.
+two do not settle a point, it is under "Decisions on the open points".
 
 ## Rules for all datasets
 
@@ -52,7 +52,7 @@ Link for each: `https://opendata.elia.be/explore/dataset/<id>/`
 | --- | --- |
 | `ods202` | Per `mrid` take the highest `version`, then keep the rows with `outagestatus = Active`. One version can hold both `Active` and `Dismissed` rows. One message has many rows, one per step of available power |
 | `ods203`, rows with an `id` (from 2025) | Per `id` take the highest `version`. Count it only if its status is `Active` |
-| `ods203`, rows without an `id` (most older rows) | No identifier and no version. Count rows with the same asset, start and end once. See open point 3 |
+| `ods203`, rows without an `id` (most older rows) | No identifier and no version. Count rows with the same asset, start and end once. See decision 3 |
 
 ### Quality marks
 
@@ -60,16 +60,18 @@ Link for each: `https://opendata.elia.be/explore/dataset/<id>/`
 says how many were not validated and how many have a data issue. Elia validates a month after the 15th
 of the next month.
 
-## Open points for the owner
+## Decisions on the open points
 
-| # | What I found | My proposal | Your decision |
+The owner accepted all six proposals on 25 December 2026.
+
+| # | What the data showed | Rule | Owner |
 | --- | --- | --- | --- |
-| 1 | `ods026`: 12 quarter-hours above 6,000 MW on the French border, up to 13,146 MW (5 March 2021). This looks too high to be real. I found no quality mark for it | Use the values, and warn when one border is above 6,000 MW | |
-| 2 | `ods201`: `Hydro Pumped Storage` is empty for about 6 of 10 quarter-hours and `Wind Offshore` for about 1 of 10. An empty value may mean "not running", but Elia does not say so | Treat as missing and say so. Never read it as zero | |
-| 3 | `ods203` without `id`: an `Active` and a `Cancelled` row for the same outage cannot be linked for certain | Drop an outage if a `Cancelled` row has the same asset, start and end, and say that older data is less certain | |
-| 4 | `ods202`: 291 rows have more available power than the unit's maximum | Count the lost capacity as 0 there, and say how many rows | |
-| 5 | `ods074` has two totals, "BE area" (actions activated in the Belgian area) and "BE system" (actions for the Belgian system). Since 2019 they differ: 16.0 and 15.4 million EUR | Use "BE area" and name it in the answer | |
-| 6 | `ods134` `systemimbalance`: the field description gives no sign. Elia's [imbalance price page](https://www.elia.be/en/electricity-market-and-system/imbalance-price-explanation-methodology) does: when it is positive, Elia activates downward reserves. The data agrees: below −500 MW the price averaged 497 EUR/MWh, above 500 MW it averaged −395. The page also says the price formula will change | Negative = shortage | |
+| 1 | `ods026`: 12 quarter-hours above 6,000 MW on the French border, up to 13,146 MW (5 March 2021). This looks too high to be real. I found no quality mark for it | Use the values, and warn when one border is above 6,000 MW | Accepted |
+| 2 | `ods201`: `Hydro Pumped Storage` is empty for about 6 of 10 quarter-hours and `Wind Offshore` for about 1 of 10. An empty value may mean "not running", but Elia does not say so | Treat as missing and say so. Never read it as zero | Accepted |
+| 3 | `ods203` without `id`: an `Active` and a `Cancelled` row for the same outage cannot be linked for certain | Drop an outage if a `Cancelled` row has the same asset, start and end, and say that older data is less certain | Accepted |
+| 4 | `ods202`: 291 rows have more available power than the unit's maximum | Count the lost capacity as 0 there, and say how many rows | Accepted |
+| 5 | `ods074` has two totals, "BE area" (actions activated in the Belgian area) and "BE system" (actions for the Belgian system). Since 2019 they differ: 16.0 and 15.4 million EUR | Use "BE area" and name it in the answer | Accepted |
+| 6 | `ods134` `systemimbalance`: the field description gives no sign. Elia's [imbalance price page](https://www.elia.be/en/electricity-market-and-system/imbalance-price-explanation-methodology) does: when it is positive, Elia activates downward reserves. The data agrees: below −500 MW the price averaged 497 EUR/MWh, above 500 MW it averaged −395. The page also says the price formula will change | Negative = shortage | Accepted |
 
 ## Not in the ten
 
