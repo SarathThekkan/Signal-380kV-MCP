@@ -33,6 +33,7 @@ MAX_DOWNLOADS, WINDOW = 20, timedelta(minutes=10)
 FRESH, SETTLED = timedelta(minutes=60), timedelta(days=45)
 PREVIEW = 20
 NO_UNIT = "unit not given by the source"
+CREDITS = {"elia": "Elia Open Data, CC BY 4.0", "entsoe": "ENTSO-E Transparency Platform"}
 NUMBERS = ("int", "double")
 
 STORED = """SELECT fetched_at, start, "end" FROM chunk
@@ -62,6 +63,9 @@ class Selection(BaseModel):
     missing: int
     last_value_at: str | None
     unit: str | None
+    sign: str | None = None
+    source_url: str = ""
+    credit: str = ""
     fetched_at: str
     quality: dict[str, int]
     notes: list[str]
@@ -223,6 +227,16 @@ def _only(rows: list[Row], values: list[str]) -> list[Row]:
     return [r for r in rows if r.split in values]
 
 
+def _provenance(query: Query) -> dict[str, str | None]:
+    """Which way is positive, where it is from and whom to credit."""
+    reading, found = query.reading, query.dataset
+    return {
+        "sign": reading.sign if reading else None,
+        "source_url": reading.source_url if reading else found.url,
+        "credit": CREDITS.get(found.source_id.split("_")[0], ""),
+    }
+
+
 def get_data(
     conn: sqlite3.Connection,
     dataset_id: str,
@@ -260,7 +274,7 @@ def get_data(
         dataset_id=dataset_id, field=field, filters=query.filters, start=str(start), end=str(end),
         step=step, split_values=split_values, rows=len(rows), missing=missing,
         last_value_at=last, unit=unit,
-        fetched_at=min(fetched), quality=quality,
+        fetched_at=min(fetched), quality=quality, **_provenance(query),  # type: ignore[arg-type]
         notes=extra + notes_for(query, rows, missing, end, today) + ([] if unit else [NO_UNIT]),
         preview=listed[:PREVIEW],
     )  # fmt: skip

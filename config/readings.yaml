@@ -4,9 +4,11 @@
 version: 1
 readings:
   - {dataset: ods026, field: physicalflowatborder, kind: power, positive_means: export,
+     sign: "positive = export from Belgium, negative = import",
      split_by: controlarea, split_values: 5, warn_above: 6000,
      source_url: &flows "https://opendata.elia.be/explore/dataset/ods026/", checked_on: 2026-12-25}
   - {dataset: ods160, field: physicalflowatborder, kind: power, positive_means: export,
+     sign: "positive = export from Belgium, negative = import",
      split_by: controlarea, split_values: 5, warn_above: 6000,
      source_url: "https://opendata.elia.be/explore/dataset/ods160/", checked_on: 2026-12-25}
   - {dataset: ods201, field: generatedpower, kind: power, split_by: fueltypeentsoe, split_values: 12,
@@ -15,12 +17,14 @@ readings:
      source_url: "https://opendata.elia.be/explore/dataset/ods001/", checked_on: 2026-12-25}
   - {dataset: ods134, field: imbalanceprice, kind: price, quality_field: qualitystatus,
      source_url: "https://opendata.elia.be/explore/dataset/ods134/", checked_on: 2026-12-25}
-  - {dataset: ods134, field: systemimbalance, kind: power, quality_field: qualitystatus,
+  - {dataset: ods134, field: systemimbalance, kind: power,
+     sign: "negative = shortage, positive = surplus, -25 to +25 MW counts as balanced", quality_field: qualitystatus,
      source_url: "https://www.elia.be/en/electricity-market-and-system/imbalance-price-explanation-methodology",
      checked_on: 2026-12-25}
   - {dataset: ods162, field: imbalanceprice, kind: price, quality_field: qualitystatus,
      source_url: "https://opendata.elia.be/explore/dataset/ods162/", checked_on: 2026-12-25}
-  - {dataset: ods162, field: systemimbalance, kind: power, quality_field: qualitystatus,
+  - {dataset: ods162, field: systemimbalance, kind: power,
+     sign: "negative = shortage, positive = surplus, -25 to +25 MW counts as balanced", quality_field: qualitystatus,
      source_url: "https://opendata.elia.be/explore/dataset/ods162/", checked_on: 2026-12-25}
   - {dataset: ods202, field: null, kind: messages, message_id: mrid, version: version,
      status: {field: outagestatus, keep: Active},
@@ -36,7 +40,7 @@ readings:
   - {dataset: ods209, field: measured_upscaled, kind: power, unit: MW, period_min: 15,
      whole: {region: Belgium, gridconnectiontype: Total},
      source_url: "https://opendata.elia.be/explore/dataset/ods209/", checked_on: 2026-12-25}
-  - {dataset: ods074, field: congbearea_redispatchingandcountertrading, kind: cost,
+  - {dataset: ods074, field: congbearea_redispatchingandcountertrading, kind: cost, sign: "positive = cost, negative = income",
      source_url: "https://opendata.elia.be/explore/dataset/ods074/", checked_on: 2026-12-25}
   - {dataset: ods192, field: production, kind: intensity, period_min: 60,
      source_url: "https://opendata.elia.be/explore/dataset/ods192/", checked_on: 2026-12-25}

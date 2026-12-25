@@ -114,3 +114,20 @@ async def test_a_field_without_unit_says_so(client: Client, both: Both) -> None:
     assert result.structured_content is not None
     assert result.structured_content["unit"] is None
     assert "unit not given by the source" in result.structured_content["notes"]
+
+
+@pytest.mark.anyio
+async def test_the_result_says_which_way_is_positive_and_where_it_is_from(
+    client: Client, both: Both
+) -> None:
+    result = await client.call_tool("get_data", FLOWS)
+    assert result.structured_content is not None
+    found = result.structured_content
+    assert found["sign"] == "positive = export from Belgium, negative = import"
+    assert found["source_url"] == "https://opendata.elia.be/explore/dataset/ods026/"
+    assert "Elia" in found["credit"] and "CC BY 4.0" in found["credit"]
+    both.queries.body = b"[]"
+    ask = {**FLOWS, "dataset": "ods032", "field": "loadfactor"}
+    plain = await client.call_tool("get_data", ask)
+    assert plain.structured_content is not None and plain.structured_content["sign"] is None
+    assert plain.structured_content["source_url"].endswith("/ods032/")

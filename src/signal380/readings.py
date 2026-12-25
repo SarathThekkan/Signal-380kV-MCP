@@ -85,6 +85,7 @@ class Reading(BaseModel):
     whole: dict[str, str] = {}  # rows that hold the total; the others are parts of it
     positive_means: Literal["export", "import"] | None = None
     warn_above: float | None = None  # a size that looks wrong
+    sign: str | None = None  # what positive and negative values mean, for the reader
     message_id: str | None = None
     version: str | None = None
     same_message: list[str] = []  # rows without a message_id that agree on these are one
