@@ -28,18 +28,18 @@ readings:
   - {dataset: ods203, field: null, kind: messages, message_id: id, version: version,
      status: {field: outagestatus, keep: Active},
      source_url: "https://opendata.elia.be/explore/dataset/ods203/", checked_on: 2026-12-25}
-  - {dataset: ods031, field: measured, kind: power,
+  - {dataset: ods031, field: measured, kind: power, several_rows: true,
      source_url: "https://opendata.elia.be/explore/dataset/ods031/", checked_on: 2026-12-25}
   - {dataset: ods032, field: measured, kind: power, whole: {region: Belgium},
      source_url: "https://opendata.elia.be/explore/dataset/ods032/", checked_on: 2026-12-25}
-  - {dataset: ods209, field: measured_upscaled, kind: power, unit: MW,
+  - {dataset: ods209, field: measured_upscaled, kind: power, unit: MW, period_min: 15,
      whole: {region: Belgium, gridconnectiontype: Total},
      source_url: "https://opendata.elia.be/explore/dataset/ods209/", checked_on: 2026-12-25}
   - {dataset: ods074, field: congbearea_redispatchingandcountertrading, kind: cost,
      source_url: "https://opendata.elia.be/explore/dataset/ods074/", checked_on: 2026-12-25}
-  - {dataset: ods192, field: production, kind: intensity,
+  - {dataset: ods192, field: production, kind: intensity, period_min: 60,
      source_url: "https://opendata.elia.be/explore/dataset/ods192/", checked_on: 2026-12-25}
-  - {dataset: ods192, field: consumption, kind: intensity,
+  - {dataset: ods192, field: consumption, kind: intensity, period_min: 60,
      source_url: "https://opendata.elia.be/explore/dataset/ods192/", checked_on: 2026-12-25}
   - {dataset: ods009, field: nettransfercapacity, kind: capacity, split_by: direction, split_values: 2,
      source_url: "https://opendata.elia.be/explore/dataset/ods009/", checked_on: 2026-12-25}

@@ -61,7 +61,7 @@ def _utc(ts: datetime) -> str:
     return ts.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _minutes(code: str) -> int:
+def period_minutes(code: str) -> int:
     if not (m := RESOLUTION.fullmatch(code)):
         raise ValueError(f"unknown resolution: {code}")
     return int(m[1]) * (60 if m[2] == "H" else 1)
@@ -88,7 +88,7 @@ def _rows(records: list[Record], source: Source, raw: sources.Raw) -> list[dict[
         ts = _utc(rec.datetime)
         common = {
             "ts": ts,
-            "resolution_min": _minutes(rec.resolutioncode),
+            "resolution_min": period_minutes(rec.resolutioncode),
             "provisional": _provisional(rec, source, raw.fetched_at),
             "is_simulated": int(source.simulated_until is not None and ts < source.simulated_until),
             "fetch_id": raw.fetch_id,
@@ -143,7 +143,7 @@ def _period(period: ET.Element) -> list[Record]:
     start = datetime.fromisoformat(_text(period, "timeInterval/start"))
     end = datetime.fromisoformat(_text(period, "timeInterval/end"))
     code = _text(period, "resolution")
-    step = timedelta(minutes=_minutes(code))
+    step = timedelta(minutes=period_minutes(code))
     count = int((end - start) / step)
     given = {
         int(_text(p, "position")): {c.tag.rpartition("}")[2]: c.text for c in p}

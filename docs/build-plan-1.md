@@ -41,7 +41,9 @@
 | `src/signal380/schema.sql` (modify) | New tables |
 | `src/signal380/catalogue.py` | Dataset descriptions: refresh, load, find |
 | `src/signal380/readings.py` | Loads and validates `terms.yaml`, `readings.yaml`, `outlooks.yaml` |
-| `src/signal380/dataset.py` | `get_data`: query, download, store, select |
+| `src/signal380/dataset.py` | `get_data`: download, store, select |
+| `src/signal380/query.py` | One request to an Elia dataset |
+| `src/signal380/shape.py` | Rows per day or month, gaps, notes |
 | `src/signal380/messages.py` | Latest active version of outage messages, joined outages |
 | `src/signal380/methods.py` | Pure calculations |
 | `src/signal380/analysis.py` | Loads selections, runs a method, stores results with refs |

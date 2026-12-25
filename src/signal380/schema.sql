@@ -38,3 +38,17 @@ CREATE TABLE IF NOT EXISTS dataset (
 CREATE TABLE IF NOT EXISTS gap (
     id INTEGER PRIMARY KEY, asked_at TEXT NOT NULL, quantity TEXT NOT NULL, place TEXT NOT NULL,
     start TEXT NOT NULL, "end" TEXT NOT NULL, role TEXT NOT NULL, why TEXT NOT NULL);
+
+-- data_row: downloaded rows of any dataset. filters also holds the period for day and month rows.
+CREATE TABLE IF NOT EXISTS data_row (
+    dataset_id TEXT NOT NULL, field TEXT NOT NULL, filters TEXT NOT NULL, step TEXT NOT NULL,
+    ts TEXT NOT NULL, split TEXT NOT NULL, body TEXT NOT NULL, fetch_id TEXT NOT NULL,
+    PRIMARY KEY (dataset_id, field, filters, step, ts, split));
+
+-- chunk: one row per download, newest last; also the count behind the download limit.
+CREATE TABLE IF NOT EXISTS chunk (
+    dataset_id TEXT NOT NULL, field TEXT NOT NULL, filters TEXT NOT NULL, step TEXT NOT NULL,
+    start TEXT NOT NULL, "end" TEXT NOT NULL, fetched_at TEXT NOT NULL);
+
+-- selection: what a data_id stands for.
+CREATE TABLE IF NOT EXISTS selection (data_id TEXT PRIMARY KEY, body TEXT NOT NULL);

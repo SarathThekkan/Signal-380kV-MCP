@@ -89,6 +89,8 @@ class Reading(BaseModel):
     version: str | None = None
     status: Status | None = None
     quality_field: str | None = None
+    several_rows: bool = False  # more than one row per time: add them before anything else
+    period_min: int | None = None  # only where the dataset has no resolutioncode
     source_url: str
     checked_on: date
 
