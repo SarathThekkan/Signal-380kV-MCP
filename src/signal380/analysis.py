@@ -125,7 +125,7 @@ def _last_day(chosen: dataset.Selection) -> date:
     return min(end, datetime.fromisoformat(last).astimezone(BRUSSELS).date())
 
 
-def _series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series, dataset.Selection]:
+def load_series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series, dataset.Selection]:
     stored = conn.execute(SELECTION, (data_id,)).fetchone()
     if stored is None:
         raise sources.SourceError(f"unknown data_id: {data_id}; call get_data first")
@@ -178,7 +178,7 @@ def analyse(
     if method not in METHODS:
         raise ValueError(f"unknown method: {method}; known: {', '.join(METHODS)}")
     checked = Options.model_validate(options)
-    loaded = [_series(conn, data_id) for data_id in data_ids]
+    loaded = [load_series(conn, data_id) for data_id in data_ids]
     found = [series for series, _ in loaded]
     event = checked.influence_of
     if event and method == "around_event":

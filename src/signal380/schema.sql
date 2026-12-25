@@ -59,3 +59,6 @@ CREATE TABLE IF NOT EXISTS result (
     notes TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS result_number (
     ref TEXT PRIMARY KEY, result_id TEXT NOT NULL, body TEXT NOT NULL);
+
+-- chart: what a chart shows, kept so that a report can draw it again.
+CREATE TABLE IF NOT EXISTS chart (id TEXT PRIMARY KEY, body TEXT NOT NULL);

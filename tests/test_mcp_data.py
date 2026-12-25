@@ -139,3 +139,14 @@ async def test_analyse_tool_returns_refs(client: Client) -> None:
     assert result.structured_content["numbers"][0]["ref"].startswith("res:")
     wrong = await client.call_tool("analyse", {**ask, "method": "guess"})
     assert wrong.is_error and "summary" in text(wrong)
+
+
+@pytest.mark.anyio
+async def test_plot_returns_a_png_and_text(client: Client) -> None:
+    data = await client.call_tool("get_data", {**FLOWS, "place": "France"})
+    assert data.structured_content is not None
+    ask = {"data_ids": [data.structured_content["data_id"]], "kind": "bar"}
+    result = await client.call_tool("plot", ask)
+    assert not result.is_error
+    assert [c.type for c in result.content] == ["image", "text"]
+    assert "chart_id: c" in text(result) and "Elia" in text(result)

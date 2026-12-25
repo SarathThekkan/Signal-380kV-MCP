@@ -8,11 +8,12 @@ from pathlib import Path
 from typing import Annotated, Any
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver import Image
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
+from mcp.types import ImageContent, TextContent, ToolAnnotations
 from pydantic import Field
 
-from signal380 import analysis, catalogue, dataset, db, scenarios, sources
+from signal380 import analysis, catalogue, charts, dataset, db, plots, scenarios, sources
 from signal380.readings import load_readings, load_terms
 
 
@@ -163,3 +164,28 @@ def register(
                 )
         except (ValueError, sources.SourceError) as exc:
             raise ToolError(str(exc)) from exc
+
+    _register_plot(server, db_file)
+
+
+def _register_plot(server: MCPServer, db_file: Path) -> None:
+    @server.tool(annotations=ToolAnnotations(read_only_hint=True), structured_output=False)
+    def plot(
+        data_ids: Annotated[
+            list[str], Field(description="Ids from get_data.", min_length=1, max_length=6)
+        ],
+        kind: Annotated[
+            plots.Kind,
+            Field(description="line, bar (day or month rows) or share (parts, such as fuels)."),
+        ] = "line",
+    ) -> list[TextContent | ImageContent]:
+        """Draw selections as one chart: a picture, then its caption, chart_id and data table.
+        Show the caption with the chart. Give the chart_id to make_report to include it."""
+        try:
+            with closing(db.connect(db_file)) as conn:
+                made = plots.make(conn, data_ids, kind)
+        except (ValueError, sources.SourceError) as exc:
+            raise ToolError(str(exc)) from exc
+        image = Image(data=charts.png(made.spec), format="png").to_image_content()
+        words = f"{made.caption}\nchart_id: {made.chart_id}\n\n{plots.table(made.spec, 40)}"
+        return [image, TextContent(type="text", text=words)]
