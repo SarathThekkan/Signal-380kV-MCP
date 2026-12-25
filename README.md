@@ -1,49 +1,61 @@
 # 380kV Signal
 
-Ask your own AI assistant about the Belgian electricity market. 380kV Signal finds the right public
-data, does the calculation, and gives every number a source and a date. When the data is missing,
-it says so.
+Ask your own AI assistant about the Belgian electricity market. 380kV Signal is a local MCP server:
+it finds the right public data, does the calculation, and gives every number a source and a date.
+When the data is missing, it says so.
 
-**Status: in development. There is nothing to install yet.** The code so far collects and checks
-the data; the tools for Claude and other assistants are being built. See the
-[design](docs/design.md) and the [build plan](docs/build-plan-1.md).
+**Status: early version.** It works when installed from the source code, as below. There is no
+installer yet. It has been used on Windows with Claude's desktop app; other systems and assistants
+have not been tried.
 
-This is an independent project. It is not affiliated with, or endorsed by, Elia.
+This is an independent hobby project. It is not affiliated with, or endorsed by, Elia.
 
-The tool runs on your own computer, but your question and its answers go to the company behind your
-assistant. See [docs/security.md](docs/security.md).
+## What you can ask
 
-## For developers
+- "What were the electricity imports from France in 2026, compared with 2025?"
+- "Belgian nuclear plants were stopped this summer. What changed in the energy mix?"
+- "Compare the gas price and the day-ahead electricity price over two years in one graph."
+- "Make a performance report of Nemo Link for 2025 and 2026."
 
-Needs Python 3.11 or later and [gitleaks](https://github.com/gitleaks/gitleaks).
+| Tool | What it does |
+| --- | --- |
+| `find_data` | Says which data exists for a quantity, place and period |
+| `get_data` | Downloads the values with their unit, direction and gaps |
+| `analyse` | Totals, shares, comparisons and events, calculated in tested code |
+| `scenario` | What-if answers. They are not predictions |
+| `plot` | Draws a chart |
+| `make_brief`, `make_report` | Writes checked text; a report is an HTML file in `data/reports` |
+
+No key for an AI model is needed: the model is the assistant you already use, with its own plan
+and limits.
+
+## Install
+
+Needs Python 3.11 or later and Git.
 
 ```powershell
+git clone https://github.com/SarathThekkan/Signal-380kV-MCP.git
+cd Signal-380kV-MCP
 py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-git config core.hooksPath .githooks
-python check.py
+.venv\Scripts\python -m pip install -e .
 ```
 
-An ENTSO-E token is optional. To use one, copy `.env.example` to `.env` and fill it in.
+On macOS and Linux use `python3 -m venv .venv` and `.venv/bin/python`.
 
-| Folder | Holds |
-| --- | --- |
-| `config/` | Source register, rules and thresholds, example profiles |
-| `src/signal380/` | The code |
-| `tests/` | Tests; `fixtures/` holds recorded real responses (ENTSO-E: made-up samples) |
-| `docs/` | Design, build plan, sources, data dictionary, test plan and security |
+Optional: day-ahead prices need a free ENTSO-E token. Copy `.env.example` to `.env` and fill it
+in. Everything based on Elia data works without it.
 
-## Connect to Claude Desktop
+## Connect to Claude's desktop app
 
-In Claude Desktop open Settings, then Developer, then Edit Config. Add this entry, with the path of
-your own copy, save, and restart Claude Desktop:
+Open Settings, then Developer, then Edit Config. If you cannot find it, the file is
+`claude_desktop_config.json` in `%APPDATA%\Claude` (macOS: `~/Library/Application Support/Claude`).
+Add this entry with the path of your own copy, save, and restart the app:
 
 ```json
 {
   "mcpServers": {
     "signal380": {
-      "command": "C:\\path\\to\\Signal380\\.venv\\Scripts\\python.exe",
+      "command": "C:\\path\\to\\Signal-380kV-MCP\\.venv\\Scripts\\python.exe",
       "args": ["-m", "signal380", "mcp"]
     }
   }
@@ -51,13 +63,45 @@ your own copy, save, and restart Claude Desktop:
 ```
 
 Then ask: "Which data is there on electricity import from France in 2026?"
-On macOS and Linux the command is `.venv/bin/python`. The tools: `find_data` says which data exists, `analyse` calculates, `scenario` answers what-if questions, `plot` draws a chart, `make_brief` and `make_report` write checked text (reports go to a `reports` folder next to the database), and `get_data` downloads the values
-with their unit, direction and gaps. Then ask: "What were the imports from France in July 2026?"
+
+## Daily or weekly reports
+
+The server has no scheduler of its own. An assistant that offers scheduled tasks can run a prompt
+such as "Use signal380 to make a report of last week's imports and prices" every day or week, with
+the computer on and the app open. This has not been tested yet, and may need a paid plan.
+
+## Limits
+
+- It covers the Belgian electricity system from public data. It does not forecast, and it does not
+  prove what caused what.
+- Public data can be late, incomplete or corrected later. Answers say so where the source does.
+- A report with ENTSO-E values is not free to republish.
+- The server runs on your computer, but your question and its answers go to the company behind
+  your assistant. See [docs/security.md](docs/security.md).
+
+## For developers
+
+Also needs [gitleaks](https://github.com/gitleaks/gitleaks).
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+git config core.hooksPath .githooks
+python check.py
+```
+
+| Folder | Holds |
+| --- | --- |
+| `config/` | Source register, rules and thresholds, example profiles |
+| `src/signal380/` | The code |
+| `tests/` | Tests; `fixtures/` holds recorded real responses (ENTSO-E: made-up samples) |
+| `docs/` | [Design](docs/design.md), sources, data dictionary, test plan and security |
 
 ## Data
 
 Grid and balancing data: Elia Open Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-EU legislation: EUR-Lex. Energy news: European Commission, CC BY 4.0. Day-ahead prices: ENTSO-E,
+Monthly European gas price: World Bank
+(its sources are Bloomberg and World Gas Intelligence). EU legislation: EUR-Lex. Energy news: European Commission, CC BY 4.0. Day-ahead prices: ENTSO-E,
 only with your own token. All terms and credit lines are in [docs/sources.md](docs/sources.md).
 
 ## Licence
