@@ -1,72 +1,17 @@
 """get_data: download any Elia dataset once, keep it, and select from it."""
 
-import sqlite3
-from datetime import UTC, date, datetime, timedelta
-from pathlib import Path
+from datetime import date, timedelta
 from typing import Any
 
 import pytest
-from conftest import Elia, recorded
-from querylog import name
+from conftest import NOW, Get
 
-from signal380 import catalogue, dataset
-from signal380.sources import FetchError, Raw, SourceError, record
+from signal380 import dataset
+from signal380.sources import SourceError
 
-NOW = datetime(2026, 12, 25, 12, 0, tzinfo=UTC)
 FLOW, BORDER = "physicalflowatborder", "controlarea"
 Y2026 = (date(2026, 1, 1), date(2026, 12, 23))
 DECEMBER = (date(2026, 12, 1), date(2026, 12, 23))
-
-
-class Recorded:
-    """Stands in for sources.fetch with the recorded query replies; `asked` lists the requests."""
-
-    def __init__(self) -> None:
-        self.asked: list[tuple[str, dict[str, str | int]]] = []
-        self.offline = False
-        self.now = NOW
-        self.body: bytes | None = None
-
-    def fetch(
-        self,
-        source_id: str,
-        params: dict[str, str | int] | None = None,
-        *,
-        path: str = "",
-        conn: sqlite3.Connection | None = None,
-        raw_dir: Path = Path("data/raw"),
-    ) -> Raw:
-        self.asked.append((path, params or {}))
-        if self.offline:
-            raise FetchError("ConnectError")
-        raw = Raw(source_id=source_id, url="https://opendata.elia.be/test", status=200,
-                  body=self.body or recorded(name(path, params)),
-                  fetched_at=self.now.strftime("%Y-%m-%dT%H:%M:%SZ"))  # fmt: skip
-        return record(conn, raw, raw_dir) if conn else raw
-
-
-class Get:
-    def __init__(self, conn: sqlite3.Connection, tmp_path: Path) -> None:
-        self.conn, self.raw_dir, self.elia = conn, tmp_path, Recorded()
-
-    def __call__(
-        self,
-        dataset_id: str,
-        field: str,
-        period: tuple[date, date],
-        step: str = "raw",
-        **filters: str,
-    ) -> dataset.Selection:
-        return dataset.get_data(
-            self.conn, dataset_id, field, filters, *period, step,  # type: ignore[arg-type]
-            fetch=self.elia.fetch, raw_dir=self.raw_dir, now=self.elia.now,
-        )  # fmt: skip
-
-
-@pytest.fixture
-def get(conn: sqlite3.Connection, tmp_path: Path) -> Get:
-    catalogue.refresh(conn, fetch=Elia().fetch, raw_dir=tmp_path)
-    return Get(conn, tmp_path)
 
 
 def test_a_year_of_quarter_hours_is_one_selection(get: Get) -> None:

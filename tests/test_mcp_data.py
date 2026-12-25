@@ -6,9 +6,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import Elia
+from conftest import Elia, Recorded
 from mcp import Client
-from test_dataset import Recorded
 from test_mcp import text
 
 from signal380 import catalogue, mcp_server

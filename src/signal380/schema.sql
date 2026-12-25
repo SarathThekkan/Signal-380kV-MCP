@@ -52,3 +52,10 @@ CREATE TABLE IF NOT EXISTS chunk (
 
 -- selection: what a data_id stands for.
 CREATE TABLE IF NOT EXISTS selection (data_id TEXT PRIMARY KEY, body TEXT NOT NULL);
+
+-- result: one calculation; result_number: each of its numbers, found again by its ref.
+CREATE TABLE IF NOT EXISTS result (
+    id TEXT PRIMARY KEY, method TEXT NOT NULL, options TEXT NOT NULL, data_ids TEXT NOT NULL,
+    notes TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS result_number (
+    ref TEXT PRIMARY KEY, result_id TEXT NOT NULL, body TEXT NOT NULL);

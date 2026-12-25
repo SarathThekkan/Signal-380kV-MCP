@@ -4,11 +4,13 @@ import gzip
 import json
 import sqlite3
 from collections.abc import Iterator
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
+from querylog import name
 
-from signal380 import db
+from signal380 import catalogue, dataset, db
 from signal380.sources import FetchError, Raw, record
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -103,3 +105,57 @@ class Elia:
 @pytest.fixture
 def elia() -> Elia:
     return Elia()
+
+
+NOW = datetime(2026, 12, 25, 12, 0, tzinfo=UTC)
+
+
+class Recorded:
+    """Stands in for sources.fetch with the recorded query replies; `asked` lists the requests."""
+
+    def __init__(self) -> None:
+        self.asked: list[tuple[str, dict[str, str | int]]] = []
+        self.offline = False
+        self.now = NOW
+        self.body: bytes | None = None
+
+    def fetch(
+        self,
+        source_id: str,
+        params: dict[str, str | int] | None = None,
+        *,
+        path: str = "",
+        conn: sqlite3.Connection | None = None,
+        raw_dir: Path = Path("data/raw"),
+    ) -> Raw:
+        self.asked.append((path, params or {}))
+        if self.offline:
+            raise FetchError("ConnectError")
+        raw = Raw(source_id=source_id, url="https://opendata.elia.be/test", status=200,
+                  body=self.body or recorded(name(path, params)),
+                  fetched_at=self.now.strftime("%Y-%m-%dT%H:%M:%SZ"))  # fmt: skip
+        return record(conn, raw, raw_dir) if conn else raw
+
+
+class Get:
+    def __init__(self, conn: sqlite3.Connection, tmp_path: Path) -> None:
+        self.conn, self.raw_dir, self.elia = conn, tmp_path, Recorded()
+
+    def __call__(
+        self,
+        dataset_id: str,
+        field: str,
+        period: tuple[date, date],
+        step: str = "raw",
+        **filters: str,
+    ) -> dataset.Selection:
+        return dataset.get_data(
+            self.conn, dataset_id, field, filters, *period, step,  # type: ignore[arg-type]
+            fetch=self.elia.fetch, raw_dir=self.raw_dir, now=self.elia.now,
+        )  # fmt: skip
+
+
+@pytest.fixture
+def get(conn: sqlite3.Connection, tmp_path: Path) -> Get:
+    catalogue.refresh(conn, fetch=Elia().fetch, raw_dir=tmp_path)
+    return Get(conn, tmp_path)
