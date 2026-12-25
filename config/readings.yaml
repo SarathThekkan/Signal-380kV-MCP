@@ -12,6 +12,7 @@ readings:
      split_by: controlarea, split_values: 5, warn_above: 6000,
      source_url: "https://opendata.elia.be/explore/dataset/ods160/", checked_on: 2026-12-25}
   - {dataset: ods201, field: generatedpower, kind: power, split_by: fueltypeentsoe, split_values: 12,
+     note: "Shares are of generation in Belgium; imports are not included.",
      source_url: "https://opendata.elia.be/explore/dataset/ods201/", checked_on: 2026-12-25}
   - {dataset: ods001, field: totalload, kind: power, unit: MW,
      source_url: "https://opendata.elia.be/explore/dataset/ods001/", checked_on: 2026-12-25}

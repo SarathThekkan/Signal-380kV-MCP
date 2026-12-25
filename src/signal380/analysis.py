@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from signal380 import dataset, methods, sources
 from signal380.readings import load_readings
@@ -29,7 +29,18 @@ class Result(BaseModel):
     notes: list[str]
 
 
-Method = Callable[[list[methods.Series], dict[str, Any]], methods.Outcome]
+class Options(BaseModel):
+    """Every option any method takes; anything else is refused."""
+
+    model_config = ConfigDict(extra="forbid")
+    per: methods.Per = "all"
+    capacity_mw: float | None = Field(default=None, gt=0)
+    basis: str | None = Field(default=None, max_length=100)
+    below: float = Field(default=10.0, gt=0)
+    count: int = Field(default=5, ge=1, le=20)
+
+
+Method = Callable[[list[methods.Series], Options], methods.Outcome]
 
 
 def _one(found: list[methods.Series]) -> methods.Series:
@@ -38,9 +49,23 @@ def _one(found: list[methods.Series]) -> methods.Series:
     return found[0]
 
 
+def _usage(found: list[methods.Series], options: Options) -> methods.Outcome:
+    if options.capacity_mw is None:
+        raise ValueError("usage_rate needs the option capacity_mw")
+    if options.per not in ("all", "month"):
+        raise ValueError("usage_rate is per 'all' or 'month'")
+    basis = options.basis or f"{options.capacity_mw:g} MW, as given"
+    return methods.usage_rate(_one(found), options.capacity_mw, basis, options.per)
+
+
 METHODS: dict[str, Method] = {
-    "summary": lambda found, options: methods.summary(_one(found), options.get("per", "all")),
+    "summary": lambda found, options: methods.summary(_one(found), options.per),
     "total": lambda found, options: methods.total(_one(found)),
+    "share_of_total": lambda found, options: methods.share_of_total(_one(found)),
+    "usage_rate": _usage,
+    "lowest_periods": lambda found, options: methods.lowest_periods(
+        _one(found), options.below, options.count
+    ),
 }
 
 
@@ -64,8 +89,9 @@ def analyse(
     """One method on one or more selections. The same question gives the same refs."""
     if method not in METHODS:
         raise ValueError(f"unknown method: {method}; known: {', '.join(METHODS)}")
+    checked = Options.model_validate(options)
     loaded = [_series(conn, data_id) for data_id in data_ids]
-    outcome = METHODS[method]([series for series, _ in loaded], options)
+    outcome = METHODS[method]([series for series, _ in loaded], checked)
     asked = [method, options, data_ids, [chosen.fetched_at for _, chosen in loaded]]
     result_id = hashlib.sha256(json.dumps(asked, sort_keys=True, default=str).encode()).hexdigest()
     result_id = result_id[:8]

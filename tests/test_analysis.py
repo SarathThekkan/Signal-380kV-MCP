@@ -1,5 +1,6 @@
 """Stored results: every number has a ref that leads back to it."""
 
+from datetime import date
 from typing import Any
 
 import pytest
@@ -54,3 +55,53 @@ def test_unknown_method_lists_the_known_ones(get: Get) -> None:
         of(get, "guess", chosen.data_id)
     with pytest.raises(SourceError, match="unknown data_id"):
         of(get, "total", "dnothing")
+
+
+MIX = "generatedpower"
+Y2025 = (date(2025, 1, 1), date(2025, 12, 23))
+
+
+def test_energy_mix(get: Get) -> None:
+    for period, nuclear, gas in ((Y2025, 33, 22), (Y2026, 13, 33)):
+        chosen = get("ods201", MIX, period, "month")
+        found = numbers(of(get, "share_of_total", chosen.data_id))
+        assert found["Nuclear:share"].value == pytest.approx(nuclear, abs=0.5)
+        assert found["Fossil Gas:share"].value == pytest.approx(gas, abs=0.5)
+        assert found["Nuclear:share"].unit == "%" and found["Nuclear:energy"].unit == "TWh"
+
+
+def test_mix_note_names_imports(get: Get) -> None:
+    chosen = get("ods201", MIX, Y2026, "month")
+    notes = " ".join(of(get, "share_of_total", chosen.data_id).notes)
+    assert "generation in Belgium" in notes and "imports are not included" in notes
+
+
+def nemo(get: Get, period: tuple[date, date]) -> str:
+    return get("ods026", FLOW, period, controlarea="UnitedKingdom").data_id
+
+
+def test_nemo_usage(get: Get) -> None:
+    link = {"capacity_mw": 1000, "basis": "nominal 1,000 MW"}
+    for period, share in ((Y2025, 63.2), (Y2026, 60.1)):
+        result = of(get, "usage_rate", nemo(get, period), **link)
+        assert numbers(result)["usage"].value == pytest.approx(share, abs=0.5)
+        assert any("nominal 1,000 MW" in note for note in result.notes)
+    months = numbers(of(get, "usage_rate", nemo(get, Y2026), per="month", **link))
+    lowest = min(months.values(), key=lambda n: n.value)
+    assert lowest.key == "2026-09:usage" and lowest.value == pytest.approx(45, abs=0.5)
+
+
+def test_nemo_lowest(get: Get) -> None:
+    result = of(get, "lowest_periods", nemo(get, Y2026))
+    found = numbers(result)
+    assert (found["stretch1:hours"].value, found["stretch2:hours"].value) == (114.75, 75.5)
+    assert found["stretch1:hours"].start == "2026-09-21T05:15:00Z"  # 07:15 in Brussels
+    assert found["stretch2:hours"].start == "2026-10-28T08:15:00Z"  # 09:15 in Brussels
+    assert "The data gives no reason for these periods." in result.notes
+
+
+def test_an_unknown_option_is_refused(get: Get) -> None:
+    with pytest.raises(ValueError, match="capacity"):
+        of(get, "usage_rate", nemo(get, Y2026))
+    with pytest.raises(ValueError, match="colour"):
+        of(get, "summary", nemo(get, Y2026), colour="red")

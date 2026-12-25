@@ -199,3 +199,114 @@ def total(s: Series) -> Outcome:
     if s.reading.positive_means == "export":
         return Outcome(numbers=[n for p, rows in _groups(s.rows) for n in _flows(s, rows, p)])
     return Outcome(numbers=_sum(s, s.rows, ""))
+
+
+def share_of_total(s: Series) -> Outcome:
+    """Each part's energy and its percentage of all parts together."""
+    if s.reading is None or s.reading.kind not in ("power", "energy"):
+        raise ValueError("shares need a checked power or energy dataset")
+    parts = dict(_groups(s.rows)[1:])
+    if not parts or s.reading.positive_means:
+        raise ValueError("shares need several parts, such as fuels; flows have no shares")
+    amounts = {
+        name: sum(r[_column(s)] * _hours(s, r) for r in rows if r[_column(s)] is not None)
+        for name, rows in ((k.rstrip(":"), v) for k, v in parts.items())
+    }
+    whole = sum(amounts.values())
+    if whole <= 0:
+        raise ValueError("there are no values to share")
+    numbers = []
+    for name in sorted(amounts, key=lambda n: -amounts[n]):
+        rows = parts[f"{name}:"]
+        energy = _energy(amounts[name])
+        numbers.append(_number(s, rows, f"{name}:energy", f"{name}, energy", *energy))
+        share = 100 * amounts[name] / whole
+        numbers.append(_number(s, rows, f"{name}:share", f"{name}, share", share, "%"))
+    return Outcome(numbers=numbers, notes=[s.reading.note] if s.reading.note else [])
+
+
+def _column(s: Series) -> str:
+    return "value" if s.step == "raw" else "total"
+
+
+def _one_flow(s: Series) -> None:
+    if s.reading is None or s.reading.kind != "power":
+        raise ValueError("this needs a checked power dataset")
+    if len(_groups(s.rows)) > 1:
+        raise ValueError("this needs one link or part; filter on one place")
+
+
+def _absolute(s: Series, row: dict[str, Any]) -> tuple[float, int] | None:
+    """The sum of the sizes of a row's values, and how many there are."""
+    if s.step == "raw":
+        return None if row["value"] is None else (abs(row["value"]), 1)
+    if row["total"] is None:
+        return None
+    if row["negative"] is None:
+        raise ValueError("use step raw: day and month rows here lose the direction")
+    return row["total"] - 2 * row["negative"], row["count"]
+
+
+def usage_rate(s: Series, capacity_mw: float, basis: str,
+               per: Literal["all", "month"] = "all") -> Outcome:  # fmt: skip
+    """The average size of the flow as a percentage of a capacity."""
+    _one_flow(s)
+    periods: dict[str, list[dict[str, Any]]] = {}
+    for row in s.rows:
+        periods.setdefault("" if per == "all" else _calendar(row, per) + ":", []).append(row)
+    numbers = []
+    for prefix, rows in sorted(periods.items()):
+        sizes = [found for r in rows if (found := _absolute(s, r))]
+        if not sizes:
+            continue
+        rate = 100 * sum(v for v, _ in sizes) / sum(n for _, n in sizes) / capacity_mw
+        label = f"Average use of the capacity, {s.name}"
+        numbers.append(_number(s, rows, f"{prefix}usage", label, rate, "%"))
+    return Outcome(numbers=numbers, notes=[f"Capacity used: {basis}."])
+
+
+def _stretches(rows: list[dict[str, Any]], below: float) -> list[list[dict[str, Any]]]:
+    """Unbroken runs of periods under the level; a missing value or period ends a run."""
+    found: list[list[dict[str, Any]]] = []
+    for row in rows:
+        if row["value"] is None or abs(row["value"]) >= below:
+            continue
+        last = found[-1][-1] if found else None
+        if last and _after(last["ts"], last["minutes"]) == row["ts"]:
+            found[-1].append(row)
+        else:
+            found.append([row])
+    return found
+
+
+def _lowest_of(s: Series, per: Per, word: str) -> Number | None:
+    periods: dict[str, list[dict[str, Any]]] = {}
+    for row in s.rows:
+        periods.setdefault(_calendar(row, per), []).append(row)
+    means = {
+        key: sum(abs(r["value"]) for r in rows if r["value"] is not None)
+        / sum(r["value"] is not None for r in rows)
+        for key, rows in periods.items()
+        if any(r["value"] is not None for r in rows)
+    }
+    if not means:
+        return None
+    key = min(means, key=lambda k: means[k])
+    label = f"Lowest {word} by average size, {s.name}"
+    return _number(s, periods[key], f"lowest_{word}", label, means[key], s.unit or "MW")
+
+
+def lowest_periods(s: Series, below: float = 10.0, count: int = 5) -> Outcome:
+    """The lowest day and month, and the longest stretches with almost no flow."""
+    _one_flow(s)
+    if s.step != "raw":
+        raise ValueError("stretches need step raw")
+    numbers = [n for per, word in (("day", "day"), ("month", "month"))
+               if (n := _lowest_of(s, per, word))]  # type: ignore[arg-type]  # fmt: skip
+    longest = sorted(_stretches(s.rows, below), key=len, reverse=True)[:count]
+    for index, rows in enumerate(longest, start=1):
+        hours = sum(r["minutes"] for r in rows) / 60
+        label = f"Stretch below {below:g} MW, {s.name}"
+        numbers.append(_number(s, rows, f"stretch{index}:hours", label, hours, "h"))
+    note = "The data gives no reason for these periods."
+    return Outcome(numbers=numbers, notes=[f"Almost no flow means below {below:g} MW.", note])

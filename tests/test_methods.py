@@ -58,3 +58,11 @@ def test_summary_per_day_and_per_hour_of_the_day() -> None:
     assert value(days, "2026-01-02:average") == 100 and len(days.numbers) == 6
     hours = methods.summary(series(values), "hour")
     assert value(hours, "00:average") == 100 and len(hours.numbers) == 72
+
+
+def test_a_gap_ends_a_stretch() -> None:
+    values = rows(date(2026, 1, 1), 1, value=0)
+    values[8]["value"] = None
+    found = methods.lowest_periods(series(values, reading=FLOW))
+    lengths = [n.value for n in found.numbers if n.key.startswith("stretch")]
+    assert lengths == [21.75, 2.0]
