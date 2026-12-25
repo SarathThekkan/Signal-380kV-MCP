@@ -100,6 +100,19 @@ sources:
     params: {documentType: A65, processType: A16, outBiddingZone_Domain: 10YBE----------2}
     series:
       load_actual: {field: quantity, unit: MW}
+  - id: entsoe_outages
+    name: ENTSO-E Transparency, outages of power plants
+    kind: grid
+    format: zip
+    base_url: https://web-api.tp.entsoe.eu/api
+    allowed_hosts: [web-api.tp.entsoe.eu]
+    refresh_min: 60
+    timeout_s: 120
+    auth_env: ENTSOE_TOKEN
+    auth_param: securityToken
+    terms_status: checked
+    terms_note: Same ENTSO-E terms as above. Own token only; never published.
+    params: {documentType: A80}
   - id: eurlex_legislation
     name: EUR-Lex, Parliament and Council legislation (official RSS)
     kind: text

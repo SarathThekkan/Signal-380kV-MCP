@@ -300,7 +300,7 @@ The role changes what is searched first and how much is shown. It never changes 
 | Elia Open Data News | None | Works; EN, NL and FR |
 | EUR-Lex and European Commission feeds | None | Already collected |
 | ENTSO-E: day-ahead price and load | Free data token, **optional**: each user requests their own | Already collected |
-| ENTSO-E: outages of plants outside Belgium | Same token | **Not tested yet**; first check in M2 |
+| ENTSO-E: outages of plants outside Belgium | Same token | Works for one day at a time (checked 25 December 2026); no tool uses it yet |
 | ACER daily LNG price | None | Page works, working days only. **Blocked until the owner has checked the terms** |
 | ACER news feed | None | Works; links and dates need repair. **Blocked until the owner has checked the terms** |
 

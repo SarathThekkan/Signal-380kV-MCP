@@ -68,7 +68,7 @@ def test_without_a_token_nothing_is_sent(
     conn: sqlite3.Connection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(sources, "load_dotenv", lambda: False)
-    monkeypatch.delenv("ENTSOE_TOKEN", raising=False)
+    monkeypatch.setenv("ENTSOE_TOKEN", "")
     with pytest.raises(sources.SourceError, match="ENTSOE_TOKEN"):
         get(conn, tmp_path, lambda r: pytest.fail("a request left the machine"))
 

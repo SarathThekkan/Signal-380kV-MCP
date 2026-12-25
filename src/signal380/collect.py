@@ -124,7 +124,7 @@ def plain(markup: str) -> str:
     return scrub(" ".join("".join(words.found).split()))
 
 
-def _root(body: bytes) -> ET.Element:
+def xml_root(body: bytes) -> ET.Element:
     # A DTD can expand without limit; a NUL means an encoding that would hide one from this check.
     if b"<!DOCTYPE" in body.upper() or b"<!ENTITY" in body.upper() or b"\0" in body:
         raise ValueError("refused: the reply declares a DTD or is not UTF-8")
@@ -162,7 +162,7 @@ def _period(period: ET.Element) -> list[Record]:
 
 def _xml(body: bytes) -> list[Record]:
     """An ENTSO-E market or load document; the first time series giving a period wins."""
-    root = _root(body)
+    root = xml_root(body)
     if not root.tag.endswith(("}Publication_MarketDocument", "}GL_MarketDocument")):
         raise ValueError("not a data document")
     found: dict[datetime, Record] = {}
@@ -177,7 +177,7 @@ PARSERS: dict[str, Callable[[bytes], list[Record]]] = {"json": _json, "xml": _xm
 
 
 def _rss(body: bytes) -> list[Item]:
-    root = _root(body)
+    root = xml_root(body)
     if root.tag != "rss":
         raise ValueError("not an RSS feed")
     return [

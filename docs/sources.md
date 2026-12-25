@@ -11,7 +11,7 @@ The MIT licence covers the code only. The data keeps the licence of its source.
 | --- | --- | --- | --- | --- |
 | Elia Open Data | None | CC BY 4.0 | Yes | **Yes**, with credit |
 | ENTSO-E: day-ahead price, actual load | Free token | Terms of Use; **not** on the free re-use list | Yes, each user with their own token | **No**: made-up samples only |
-| ENTSO-E: outages of power plants | Same token | Same; **not** on the list | Not yet (check in M2) | **No** |
+| ENTSO-E: outages of power plants | Same token | Same; **not** on the list | Yes, parser only (checked 25 December 2026) | **No** |
 | EUR-Lex feed | None | Re-use allowed; metadata CC0 | Yes | **Yes**, with credit |
 | European Commission energy news feed | None | CC BY 4.0 unless marked otherwise | Yes | **Yes**, text only, no images |
 | BCG and PwC reports (data centres) | None | Copyright of the publisher | A person types in single figures | Figure, title, date and link only; never the file |

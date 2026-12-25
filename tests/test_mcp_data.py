@@ -42,10 +42,7 @@ def both() -> Both:
 
 
 @pytest.fixture
-async def client(
-    tmp_path: Path, both: Both, monkeypatch: pytest.MonkeyPatch
-) -> AsyncIterator[Client]:
-    monkeypatch.delenv("ENTSOE_TOKEN", raising=False)
+async def client(tmp_path: Path, both: Both) -> AsyncIterator[Client]:
     server = mcp_server.create_server(
         tmp_path / "signal.db", fetch=both.fetch, today=lambda: date(2026, 12, 25)
     )

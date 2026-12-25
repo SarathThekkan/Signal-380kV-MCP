@@ -28,7 +28,7 @@ def find(
     conn: sqlite3.Connection, elia: Elia, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> Find:
     monkeypatch.setattr(sources, "load_dotenv", lambda: False)
-    monkeypatch.delenv("ENTSOE_TOKEN", raising=False)
+    monkeypatch.setenv("ENTSOE_TOKEN", "")
     catalogue.refresh(conn, fetch=elia.fetch, raw_dir=tmp_path)
 
     def search(quantity: str, start: str, end: str, place: str | None = None) -> Found:

@@ -20,6 +20,13 @@ def load(name: str) -> bytes:
     return (FIXTURES / "elia" / name).read_bytes()
 
 
+@pytest.fixture(autouse=True)
+def no_real_token(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests never see the owner's token in .env: an empty value set here is not overwritten."""
+    if not request.node.get_closest_marker("live"):
+        monkeypatch.setenv("ENTSOE_TOKEN", "")
+
+
 @pytest.fixture
 def elia_body() -> bytes:
     return (FIXTURES / "elia" / "ods134_latest.json").read_bytes()
