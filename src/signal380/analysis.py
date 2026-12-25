@@ -19,6 +19,7 @@ SELECTION = "SELECT body FROM selection WHERE data_id = ?"
 NUMBER = "SELECT body FROM result_number WHERE ref = ?"
 COMPARING = ("around_event", "compare_periods")
 ROWS = TypeAdapter(list[dict[str, Any]])
+MAX_NUMBERS = 300  # about 20,000 tokens; assistants refuse results above 25,000
 
 
 class StoredNumber(methods.Number):
@@ -208,6 +209,11 @@ def analyse(
     if checks:
         outcome = methods.Outcome(numbers=outcome.numbers + checks.numbers,
                                   notes=outcome.notes + checks.notes)  # fmt: skip
+    if len(outcome.numbers) > MAX_NUMBERS:
+        raise ValueError(
+            f"the result has {len(outcome.numbers)} numbers, more than the {MAX_NUMBERS} that "
+            "can be read; ask per month or per all, for a shorter period, or for fewer parts"
+        )
     asked = [method, options, data_ids, [chosen.fetched_at for _, chosen in loaded]]
     result_id = hashlib.sha256(json.dumps(asked, sort_keys=True, default=str).encode()).hexdigest()
     result_id = result_id[:8]

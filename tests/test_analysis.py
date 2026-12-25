@@ -132,3 +132,12 @@ def test_two_years_are_compared_on_the_same_dates(get: Get) -> None:
     assert found["net:difference"].value == pytest.approx(
         found["later:net"].value - found["earlier:net"].value, abs=0.001
     )
+
+
+def test_a_result_too_large_to_read_is_refused(get: Get) -> None:
+    chosen = get("ods026", FLOW, Y2026, controlarea="France").data_id
+    with pytest.raises(ValueError, match=r"1071 numbers.*per month"):
+        of(get, "summary", chosen, per="day")
+    assert get.conn.execute("SELECT COUNT(*) FROM result").fetchone()[0] == 0
+    result = of(get, "summary", chosen, per="month")
+    assert len(result.model_dump_json()) // 4 < 25_000

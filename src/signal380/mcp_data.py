@@ -133,7 +133,7 @@ def register(
     ) -> analysis.Result:
         """Calculate from selections made with get_data. Never add or average values yourself:
         use this. Every number it returns has a ref; state numbers only with their ref's value,
-        and repeat the notes that limit them."""
+        and repeat the notes that limit them. A result holds at most 300 numbers."""
         try:
             with closing(db.connect(db_file)) as conn:
                 return analysis.analyse(conn, method, data_ids, options or {}, fetch=fetch)
