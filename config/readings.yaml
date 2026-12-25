@@ -26,6 +26,7 @@ readings:
      status: {field: outagestatus, keep: Active},
      source_url: "https://opendata.elia.be/explore/dataset/ods202/", checked_on: 2026-12-25}
   - {dataset: ods203, field: null, kind: messages, message_id: id, version: version,
+     same_message: [assetname, startdatetime, enddatetime],
      status: {field: outagestatus, keep: Active},
      source_url: "https://opendata.elia.be/explore/dataset/ods203/", checked_on: 2026-12-25}
   - {dataset: ods031, field: measured, kind: power, several_rows: true,

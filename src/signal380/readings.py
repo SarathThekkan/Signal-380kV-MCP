@@ -87,6 +87,7 @@ class Reading(BaseModel):
     warn_above: float | None = None  # a size that looks wrong
     message_id: str | None = None
     version: str | None = None
+    same_message: list[str] = []  # rows without a message_id that agree on these are one
     status: Status | None = None
     quality_field: str | None = None
     several_rows: bool = False  # more than one row per time: add them before anything else

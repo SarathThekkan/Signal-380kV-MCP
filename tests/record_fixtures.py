@@ -74,6 +74,13 @@ def queries() -> None:
         conn.close()
 
 
+def messages() -> None:
+    """All outage messages of the nuclear units, every version."""
+    units = "productionunitname like 'DOEL' or productionunitname like 'TIHANGE'"
+    raw = sources.fetch(SOURCE, {"where": units, "limit": -1}, path="ods202/exports/json")
+    save("ods202_nuclear", raw.body)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    {"catalogue": catalogue, "queries": queries}[sys.argv[1]]()
+    {"catalogue": catalogue, "queries": queries, "messages": messages}[sys.argv[1]]()
