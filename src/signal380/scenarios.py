@@ -201,6 +201,8 @@ def scenario(
         effects.append(Effect(sentence=sentence, at_most=number, origin_text=size.origin_text,
                               warnings=size.warnings))  # fmt: skip
     kept = [e.at_most for e in effects]
-    analysis.keep(conn, result_id, "scenario", {"target": target}, [], [], kept)
+    sources_of = {e.at_most.ref: e.origin_text for e in effects}
+    options = {"target": target, "sources": sources_of}
+    analysis.keep(conn, result_id, "scenario", options, [], [], kept)
     return Scenario(target=TARGETS[target], period=period, effects=effects,
                     could_change=COULD_CHANGE)  # fmt: skip

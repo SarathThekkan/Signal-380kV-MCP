@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 
-from signal380 import catalogue, mcp_data, sources
+from signal380 import catalogue, mcp_briefing, mcp_data, sources
 from signal380.rules import BRUSSELS
 
 # The first 512 characters matter most: some assistants read no more.
@@ -31,4 +31,5 @@ def create_server(
 ) -> MCPServer:
     server = MCPServer("380kV Signal", instructions=INSTRUCTIONS)
     mcp_data.register(server, db_file, fetch=fetch, today=today)
+    mcp_briefing.register(server, db_file, today=today)
     return server

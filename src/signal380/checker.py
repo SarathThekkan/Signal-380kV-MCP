@@ -94,7 +94,7 @@ def _backing(row: dict[str, Any]) -> set[float]:
     return numbers
 
 
-def _numbers_backed(text: str, rows: list[dict[str, Any]]) -> bool:
+def numbers_backed(text: str, rows: list[dict[str, Any]]) -> bool:
     """True if each number in the text is a row's date or time, or one of its values rounded to
     the decimals written."""
     allowed: set[float] = set().union(*[_backing(r) for r in rows])
@@ -128,7 +128,7 @@ def _supported(s: Statement, row: dict[str, Any]) -> bool:
     return (
         _date_matches(s.date, row.get("ts", ""))
         and s.provisional == bool(row.get("provisional", False))
-        and _numbers_backed(s.text, [row])
+        and numbers_backed(s.text, [row])
     )
 
 
@@ -146,7 +146,7 @@ def check(
     short = answer.short_answer if answer and whole else ""
     searched = sorted({r["source_id"] for r in tool_results.values()}) or list(load_register())
     return Answer(
-        short_answer=short if _numbers_backed(short, rows) else "",
+        short_answer=short if numbers_backed(short, rows) else "",
         statements=kept,
         not_found=[] if kept else searched,
         evidence={
