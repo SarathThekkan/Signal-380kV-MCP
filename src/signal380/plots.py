@@ -116,6 +116,27 @@ def _lines(many: list[Series]) -> list[Point]:
     return found
 
 
+def _indexed(data: list[Point]) -> tuple[list[Point], str] | None:
+    """Each series as 100 in the first period all of them have, and that period."""
+    held: dict[str, dict[str, float]] = {}
+    for p in data:
+        if p["value"] is not None and p["value"] > 0:
+            held.setdefault(p["series"], {})[p["t"]] = p["value"]
+    shared = set.intersection(*(set(v) for v in held.values())) if held else set()
+    if len(held) < len({p["series"] for p in data}) or not shared:
+        return None
+    base = min(shared)
+    found = [{**p, "index": None if p["value"] is None
+              else round(100 * p["value"] / held[p["series"]][base], 2)} for p in data]  # fmt: skip
+    return found, base
+
+
+def _one_index(data: list[Point], base: str, color: dict[str, Any]) -> dict[str, Any]:
+    panel = _panel(data, f"index, {base} = 100", "line", True, color)
+    panel["encoding"]["y"]["field"] = "index"
+    return panel
+
+
 def _color(data: list[Point]) -> dict[str, Any]:
     names = list(dict.fromkeys(p["series"] for p in data))
     legend = {"orient": "bottom", "labelLimit": 600} if len(names) > 1 else None
@@ -181,6 +202,9 @@ def spec(many: list[Series], kind: Kind) -> dict[str, Any]:
     data = _lines(many)
     color, bucketed = _color(data), many[0].step != "raw"
     units = list(dict.fromkeys(p["unit"] for p in data))
+    monthly = len(units) > 1 and kind == "line" and many[0].step == "month"
+    if monthly and (found := _indexed(data)):
+        return _one_index(*found, color)
     panels = [_panel([p for p in data if p["unit"] == u], u, kind, bucketed, color)
               for u in units]  # fmt: skip
     return panels[0] if len(panels) == 1 else {"vconcat": panels}
@@ -206,6 +230,8 @@ def caption(many: list[Series], chart: dict[str, Any], credits: list[str]) -> st
         text.append(f"average per {many[0].step}")
     elif any(len(s.rows) / len(_parts(s)) > MOST_POINTS for s in many):
         text.append("shown as daily average")
+    if "encoding" in chart and chart["encoding"]["y"]["field"] == "index":
+        text.append(f"shown as an {chart['encoding']['y']['title']}, because the units differ")
     missing = sum(
         sum(_value(r) is None for r in s.rows) if s.step == "raw" else s.missing for s in many
     )

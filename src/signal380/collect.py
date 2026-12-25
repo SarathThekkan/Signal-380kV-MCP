@@ -21,7 +21,7 @@ from pydantic import (
     ValidationError,
 )
 
-from signal380 import db, sources
+from signal380 import db, sources, xlsx
 from signal380.rules import BRUSSELS
 from signal380.scrub import scrub
 from signal380.sources import Source
@@ -172,8 +172,46 @@ def _xml(body: bytes) -> list[Record]:
     return list(found.values())
 
 
+MONTH = re.compile(r"(\d{4})M(\d{2})")
+MONTHLY_SHEET = "Monthly Prices"
+
+
+def _month(name: str) -> tuple[datetime, int]:
+    """The start of a Brussels month, and its length in minutes."""
+    year, month = int(name[:4]), int(name[5:])
+    start = datetime(year, month, 1, tzinfo=BRUSSELS)
+    end = datetime(year + month // 12, month % 12 + 1, 1, tzinfo=BRUSSELS)
+    return start, int((end.timestamp() - start.timestamp()) // 60)
+
+
+def _xlsx(body: bytes) -> list[Record]:
+    """A table of months: two rows of names and units, then one row per month. A column is read
+    by "name unit", so a changed unit is refused."""
+    rows = xlsx.sheet(body, MONTHLY_SHEET, xml_root)
+    first = next((i for i, r in enumerate(rows) if MONTH.fullmatch(r.get("A", ""))), 0)
+    if first < 2:
+        raise ValueError("no table of months")
+    names, units = rows[first - 2], rows[first - 1]
+    columns = {key: f"{name} {units.get(key, '')}" for key, name in names.items()}
+    records = []
+    for row in rows[first:]:
+        if MONTH.fullmatch(row.get("A", "")):
+            start, minutes = _month(row["A"])
+            found = {
+                name: None if row.get(key) in (None, "\u2026", "..") else row[key]
+                for key, name in columns.items()
+            }
+            records.append(Record.model_validate(
+                {**found, "datetime": start, "resolutioncode": f"PT{minutes}M"}))  # fmt: skip
+    return records
+
+
 # by the source's format
-PARSERS: dict[str, Callable[[bytes], list[Record]]] = {"json": _json, "xml": _xml}
+PARSERS: dict[str, Callable[[bytes], list[Record]]] = {
+    "json": _json,
+    "xml": _xml,
+    "xlsx": _xlsx,
+}
 
 
 def _rss(body: bytes) -> list[Item]:
@@ -198,7 +236,7 @@ COUNT_DOCUMENTS = "SELECT COUNT(*) FROM document WHERE source_id = ?"
 def _default_params(source: Source) -> dict[str, str | int] | None:
     if source.format == "json":
         return PARAMS
-    if source.format == "rss":
+    if source.format in ("rss", "xlsx"):
         return source.params or None
     # ENTSO-E needs a period: yesterday to the end of tomorrow, when day-ahead is published.
     midnight = datetime.now(BRUSSELS).replace(hour=0, minute=0, second=0, microsecond=0)

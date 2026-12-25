@@ -93,6 +93,8 @@ class Elia:
         raw_dir: Path = Path("data/raw"),
     ) -> Raw:
         self.asked.append(path)
+        if not source_id.startswith("elia"):
+            raise FetchError("only Elia is stood in for")
         if self.failure == "offline":
             raise FetchError("ConnectError")
         status = 503 if self.failure == "error page" else 200

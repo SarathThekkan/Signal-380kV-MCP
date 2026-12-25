@@ -77,6 +77,7 @@ sources:
     base_url: https://web-api.tp.entsoe.eu/api
     allowed_hosts: [web-api.tp.entsoe.eu]
     refresh_min: 60
+    timeout_s: 90
     auth_env: ENTSOE_TOKEN
     auth_param: securityToken
     provisional: false  # auction results are final
@@ -85,6 +86,21 @@ sources:
     params: {documentType: A44, in_Domain: 10YBE----------2, out_Domain: 10YBE----------2}
     series:
       day_ahead_price: {field: price.amount, unit: EUR/MWh}
+  - id: worldbank_gas
+    name: World Bank Commodity Price Data, monthly gas price Europe
+    kind: market
+    format: xlsx
+    # The address changes about once a year: the link "Monthly prices" on worldbank.org/en/research/commodity-markets
+    base_url: https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
+    allowed_hosts: [thedocs.worldbank.org]
+    refresh_min: 1440
+    timeout_s: 90
+    auth_env: null
+    provisional: false
+    terms_status: checked
+    terms_note: CC BY 4.0 by default, read on 25 December 2026. No restriction is stated for this series; its sources are Bloomberg, World Gas Intelligence and the World Bank.
+    series:
+      gas_price_europe: {field: "Natural gas, Europe ($/mmbtu)", unit: USD/MMBtu}
   - id: entsoe_load
     name: ENTSO-E Transparency, actual total load BE
     provisional: true  # measured values can still be revised

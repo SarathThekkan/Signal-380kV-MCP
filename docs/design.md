@@ -301,6 +301,7 @@ The role changes what is searched first and how much is shown. It never changes 
 | EUR-Lex and European Commission feeds | None | Already collected |
 | ENTSO-E: day-ahead price and load | Free data token, **optional**: each user requests their own | Already collected |
 | ENTSO-E: outages of plants outside Belgium | Same token | Works for one day at a time (checked 25 December 2026); no tool uses it yet |
+| World Bank monthly gas price, Europe | None | Works; downloaded on demand, see design-gas-price.md |
 | ACER daily LNG price | None | Page works, working days only. **Blocked until the owner has checked the terms** |
 | ACER news feed | None | Works; links and dates need repair. **Blocked until the owner has checked the terms** |
 
@@ -401,7 +402,7 @@ Phase A (M1 to M8) builds the engine, phase B (M9 to M11) the product, phase C (
 | M3b Scenarios | `scenario`, `config/outlooks.yaml`, the list of directions | The 2027 import and data centre cases pass; an assumption without an origin is refused |
 | M4 Charts, brief and report | `plot`, `make_brief`, `make_report`, checks of calculated numbers | A wrong number is dropped with a reason; a chart is visible in Claude Desktop; the Nemo Link report opens as one file |
 | **Stop and review** | **Ask your own questions for a few days** | **You decide whether to continue** |
-| M5 Gas price | ACER LNG source, after its terms are cleared | The one-plot case passes |
+| M5 Gas price | World Bank monthly series, see design-gas-price.md | The one-plot case passes |
 | M6 Regulation Tracker | `topics.yaml`, document search, grouping of repeats | The formula and CREG cases pass |
 | M7 Roles and `whats_new` | Two roles, weekly brief saved as a report in the app, written without a model | The same question gives a different focus and the same facts per role |
 | M8 Acceptance | 25 questions, with and without the tool | Section 10 is met, or the misses are listed |

@@ -24,6 +24,22 @@ def test_same_unit_shares_one_axis() -> None:
     assert "vconcat" not in chart and len({p["series"] for p in points(chart)}) == 2
 
 
+def test_monthly_series_with_different_units_share_one_graph_as_an_index() -> None:
+    def monthly(unit: str, *values: float) -> Any:
+        found = [{"bucket": f"2026-0{m}", "minutes": 44640, "split": None, "total": v,
+                  "negative": None, "count": 1, "low": v, "high": v}
+                 for m, v in enumerate(values, start=1)]  # fmt: skip
+        made = series(found, reading=PRICE, unit=unit)
+        return made.model_copy(update={"step": "month"})
+
+    chart = plots.spec([monthly("USD/MMBtu", 10, 15), monthly("EUR/MWh", 80, 40)], "line")
+    assert "vconcat" not in chart
+    assert chart["encoding"]["y"] == {"field": "index", "type": "quantitative",
+                                      "title": "index, 2026-01 = 100"}  # fmt: skip
+    assert [(p["index"], p["value"]) for p in points(chart)] == [
+        (100, 10), (150, 15), (100, 80), (50, 40)]  # fmt: skip
+
+
 def test_different_units_give_two_panels() -> None:
     price = series(day(), reading=PRICE, unit="EUR/MWh")
     chart = plots.spec([series(day()), price], "line")

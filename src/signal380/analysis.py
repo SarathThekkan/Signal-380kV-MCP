@@ -139,7 +139,10 @@ def load_series(conn: sqlite3.Connection, data_id: str) -> tuple[methods.Series,
         raise sources.SourceError(f"unknown data_id: {data_id}; call get_data first")
     chosen = dataset.Selection.model_validate_json(stored["body"])
     parts = sorted(chosen.split_values or [])
-    name = " ".join([chosen.dataset_id, chosen.field, *chosen.filters.values(), *parts])
+    words = [chosen.dataset_id, chosen.field, *chosen.filters.values(), *parts]
+    if chosen.dataset_id.startswith(catalogue.CORE):  # its field is only "value"
+        words = [chosen.dataset_id.removeprefix(catalogue.CORE)]
+    name = " ".join(words)
     found = methods.Series(
         name=name, parts=parts, unit=chosen.unit, step=chosen.step,
         rows=dataset.rows(conn, data_id),

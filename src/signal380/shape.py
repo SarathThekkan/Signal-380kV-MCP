@@ -1,33 +1,45 @@
 """What is done with rows once they are here: adding per day or month, counting gaps, notes."""
 
-from datetime import UTC, date, datetime, time, timedelta
+from collections.abc import Callable, Iterator
+from datetime import date, timedelta
 from typing import Any
 
 from signal380.query import Query, Row, merged
-from signal380.rules import BRUSSELS
+from signal380.rules import BRUSSELS, midnight, moment, text
+
+__all__ = ["bucketed", "midnight", "missing_bucketed", "missing_raw", "moment", "notes_for",
+           "public", "text", "trimmed"]  # fmt: skip
 
 
-def midnight(day: date) -> datetime:
-    return datetime.combine(day, time(), BRUSSELS).astimezone(UTC)
-
-
-def text(moment: datetime) -> str:
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def moment(text: str) -> datetime:
-    return datetime.fromisoformat(text)
+def _evened(rows: list[Row], bucket: Callable[[Row], str]) -> Iterator[Row]:
+    """A day or month with longer and shorter periods is cut into the shortest, so that its
+    average is one over time: the day-ahead price went from hours to quarter-hours."""
+    shortest: dict[str, int] = {}
+    for r in rows:
+        if r.minutes:
+            shortest[bucket(r)] = min(r.minutes, shortest.get(bucket(r), r.minutes))
+    for r in rows:
+        minutes = shortest.get(bucket(r))
+        if not r.minutes or not minutes or r.minutes == minutes:
+            yield r
+            continue
+        for part in range(r.minutes // minutes):
+            key = text(moment(r.key) + timedelta(minutes=part * minutes))
+            yield r.model_copy(update={"key": key, "minutes": minutes})
 
 
 def bucketed(rows: list[Row], step: str) -> list[Row]:
     """Quarter-hours added up per Brussels day or month."""
     width = 10 if step == "day" else 7
+
+    def bucket(r: Row) -> str:
+        return moment(r.key).astimezone(BRUSSELS).date().isoformat()[:width]
+
     return merged(
         r.model_copy(update={
-            "key": moment(r.key).astimezone(BRUSSELS).date().isoformat()[:width],
-            "low": r.value, "high": r.value,
+            "key": bucket(r), "low": r.value, "high": r.value,
         })
-        for r in rows
+        for r in _evened(rows, bucket)
     )  # fmt: skip
 
 

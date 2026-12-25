@@ -5,7 +5,7 @@
 version: 1
 
 # One value per month, dated on the first day: the last value covers its whole month.
-monthly: [ods074]
+monthly: [ods074, "core:gas_price_europe"]
 # Messages about the future: dates after today are plans, not missing values.
 plans: [ods202, ods203]
 
@@ -77,6 +77,13 @@ terms:
       systeemonevenwicht, onbalans systeem, onbalans, onevenwicht, desequilibre, desequilibre systeme,
       systemungleichgewicht]
   - {dataset: ods162, field: systemimbalance, means: "system imbalance per quarter-hour, today and yesterday", words: *system_imbalance}
+
+  - dataset: core:gas_price_europe
+    field: value
+    means: European gas price (Dutch TTF), one value per month in US dollars; use step month
+    words: [gas price, natural gas price, gas market price, wholesale gas price, ttf, ttf price,
+      ttf gas price, gasprijs, aardgasprijs, groothandelsprijs gas, prix gaz, prix gaz naturel,
+      gaspreis, erdgaspreis]
 
   - dataset: core:day_ahead_price
     field: value

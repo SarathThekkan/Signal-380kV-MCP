@@ -15,6 +15,7 @@ The MIT licence covers the code only. The data keeps the licence of its source.
 | EUR-Lex feed | None | Re-use allowed; metadata CC0 | Yes | **Yes**, with credit |
 | European Commission energy news feed | None | CC BY 4.0 unless marked otherwise | Yes | **Yes**, text only, no images |
 | BCG and PwC reports (data centres) | None | Copyright of the publisher | A person types in single figures | Figure, title, date and link only; never the file |
+| World Bank: monthly European gas price | None | CC BY 4.0 by default | Yes, each installation downloads its own | **No**: made-up samples only |
 | ACER: LNG price and news | None | **Not cleared** | **No**, blocked | No |
 
 `config/sources.yaml` holds the same sources for the code. The code refuses a source whose
@@ -56,6 +57,22 @@ What follows for this project:
 2. The tool never comes with ENTSO-E data. Each user requests a token and accepts the terms.
 3. Documents, screenshots, the video and posts show no ENTSO-E values.
 4. A report that contains ENTSO-E values says: "Contains ENTSO-E data that is not free to republish. Ask the owner before you share this."
+
+## World Bank, Commodity Price Data
+
+| | |
+| --- | --- |
+| Address | The link "Monthly prices" on `https://www.worldbank.org/en/research/commodity-markets` |
+| Terms | [Dataset terms](https://datacatalog.worldbank.org/public-licenses): CC BY 4.0 unless labelled otherwise |
+| Credit line | World Bank, Commodity Price Data (The Pink Sheet). |
+| Our limits | Once a day |
+
+- Read on 25 December 2026: the file states no restriction for "Natural gas, Europe". Its sources are
+  **Bloomberg, World Gas Intelligence** and the World Bank. The World Bank's terms say third-party
+  data can have its own conditions, so check again before republishing values.
+- The address of the file changes about once a year. When it does, `get_data` says the source did
+  not answer or serves an old month; put the new link in `config/sources.yaml`.
+- One value per month, in US dollars per million Btu (Dutch TTF).
 
 ## EUR-Lex
 

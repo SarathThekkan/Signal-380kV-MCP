@@ -4,7 +4,7 @@ A rule that cannot judge returns a skip reason. Simulated rows are never baselin
 import hashlib
 from collections import defaultdict
 from collections.abc import Callable, Iterator
-from datetime import datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from itertools import pairwise
 from statistics import mean, median, stdev
 from typing import Any, cast
@@ -18,6 +18,18 @@ from signal380.sources import REGISTER
 RULES_FILE = REGISTER.parent / "rules.yaml"
 WEEK = timedelta(weeks=1)
 BRUSSELS = ZoneInfo("Europe/Brussels")
+
+
+def midnight(day: date) -> datetime:
+    return datetime.combine(day, time(), BRUSSELS).astimezone(UTC)
+
+
+def text(moment: datetime) -> str:
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def moment(text: str) -> datetime:
+    return datetime.fromisoformat(text)
 
 
 class Point(BaseModel):

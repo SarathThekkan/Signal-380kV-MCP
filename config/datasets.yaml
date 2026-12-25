@@ -9,6 +9,13 @@ datasets:
     fields: [{name: value, label: Day-ahead price, meaning: Price of the period, unit: EUR/MWh, type: double}]
     time_field: ts
     url: https://transparency.entsoe.eu/
+  - id: core:gas_price_europe
+    source_id: worldbank_gas
+    title: Gas price in Europe, monthly average
+    description: Dutch TTF gas price, one value per month, in US dollars per million Btu.
+    fields: [{name: value, label: Gas price, meaning: Average of the month, unit: USD/MMBtu, type: double}]
+    time_field: ts
+    url: https://www.worldbank.org/en/research/commodity-markets
   - id: core:load_actual
     source_id: entsoe_load
     title: Actual total load in Belgium, as published by ENTSO-E

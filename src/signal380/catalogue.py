@@ -3,6 +3,7 @@
 import re
 import sqlite3
 from calendar import monthrange
+from contextlib import suppress
 from datetime import UTC, date, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
@@ -11,7 +12,7 @@ from typing import Any, Protocol, TypeVar
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from signal380 import db, sources
+from signal380 import core, db, sources
 from signal380.collect import plain
 from signal380.readings import Place, Term, Terms, load_terms
 from signal380.rules import BRUSSELS
@@ -19,12 +20,12 @@ from signal380.rules import BRUSSELS
 ELIA = "elia_od_catalogue"
 CORE = "core:"
 PAGE = 100
+NO_TOKEN = core.NO_TOKEN
 MAX_AGE = timedelta(hours=24)
 MAX_HITS = 5
 MAX_CANDIDATES = 10  # each one may need a request of some seconds
 LATE = timedelta(days=2)  # data that stops this short before the end of a period still fits
 NO_DATA = "no suitable data"
-NO_TOKEN = "This needs the free ENTSO-E token. You can add it in Settings."  # noqa: S105  # nosec B105
 OWN_DATASETS = sources.REGISTER.with_name("datasets.yaml")
 Shape = TypeVar("Shape", bound=BaseModel)
 
@@ -142,6 +143,15 @@ def _own() -> list[Dataset]:
     return [Dataset.model_validate(d) for d in data["datasets"]]
 
 
+def _keep(conn: sqlite3.Connection, datasets: list[Dataset], read: str) -> None:
+    rows = [
+        {"id": d.id, "source_id": d.source_id, "refreshed_at": read,
+         "body": d.model_dump_json(exclude={"first", "last"})}
+        for d in datasets
+    ]  # fmt: skip
+    db.upsert(conn, "dataset", rows, ("id",))
+
+
 def refresh(
     conn: sqlite3.Connection, fetch: Fetch = sources.fetch, raw_dir: Path = sources.RAW_DIR
 ) -> int:
@@ -156,12 +166,7 @@ def refresh(
         found += [_dataset(entry) for entry in page.results]
         total = page.total_count
     now = _now()
-    rows = [
-        {"id": d.id, "source_id": d.source_id, "refreshed_at": now,
-         "body": d.model_dump_json(exclude={"first", "last"})}
-        for d in [*found, *_own()]
-    ]  # fmt: skip
-    db.upsert(conn, "dataset", rows, ("id",))
+    _keep(conn, [*found, *_own()], now)
     db.insert(conn, "DELETE FROM dataset WHERE refreshed_at < ?", (now,))
     return len(found)
 
@@ -173,6 +178,7 @@ def ensure(
     does not answer."""
     read = conn.execute("SELECT MAX(refreshed_at) FROM dataset").fetchone()[0]
     if read and datetime.now(UTC) - datetime.fromisoformat(read) < MAX_AGE:
+        _keep(conn, _own(), read)  # an update of the tool may bring new ones
         return
     try:
         refresh(conn, fetch, raw_dir)
@@ -203,6 +209,23 @@ def _asked_today(conn: sqlite3.Connection, dataset_id: str) -> bool:
     return datetime.now(UTC) - datetime.fromisoformat(row[0]) < MAX_AGE
 
 
+def _stored_coverage(
+    conn: sqlite3.Connection, dataset: Dataset, fetch: Fetch, raw_dir: Path
+) -> tuple[str | None, str | None]:
+    """A monthly file says itself what it holds. With a token, ENTSO-E can be asked for any day
+    since it began; without one only what is stored counts."""
+    source = sources.load_register()[dataset.source_id]
+    if core.monthly(source.id):
+        today = datetime.now(BRUSSELS).date()
+        with suppress(sources.SourceError):  # the dates stored before are still true
+            core.fill(conn, dataset.id, source.id, today, today, fetch=fetch, raw_dir=raw_dir)
+    elif sources.is_set_up(source):
+        return core.FIRST.isoformat(), datetime.now(BRUSSELS).date().isoformat()
+    sql = "SELECT MIN(ts), MAX(ts) FROM market_value WHERE series = ?"
+    first, last = conn.execute(sql, (dataset.id.removeprefix(CORE),)).fetchone()
+    return first, last
+
+
 def coverage(
     conn: sqlite3.Connection,
     dataset_id: str,
@@ -215,10 +238,7 @@ def coverage(
     if dataset is None:
         raise ValueError(f"unknown dataset: {dataset_id}")
     if dataset_id.startswith(CORE):
-        series = dataset_id.removeprefix(CORE)
-        sql = "SELECT MIN(ts), MAX(ts) FROM market_value WHERE series = ?"
-        first, last = conn.execute(sql, (series,)).fetchone()
-        return first, last
+        return _stored_coverage(conn, dataset, fetch, raw_dir)
     known = (dataset.first, dataset.last)
     if dataset.time_field is None or _asked_today(conn, dataset_id):
         return known
@@ -319,11 +339,11 @@ def _span(dataset_id: str, dates: tuple[str | None, str | None], terms: Terms) -
     return _Span(dataset_id=dataset_id, first=_day(dates[0]), last=last)
 
 
-def _date_problem(span: _Span, start: date, end: date, plans: bool) -> str:
+def _date_problem(span: _Span, start: date, end: date, plans: bool, late: timedelta) -> str:
     """Why the dates do not fit the period, or an empty text."""
     if span.first > start:
         return f"starts on {_said(span.first)}"
-    enough = span.last >= start if plans else span.last >= max(start, end - LATE)
+    enough = span.last >= start if plans else span.last >= max(start, end - late)
     return "" if enough else f"ends on {_said(span.last)}"
 
 
@@ -397,7 +417,9 @@ class _Search:
         if span is None:
             return "no dates are known for this data"
         self.spans.append(span)
-        return _date_problem(span, self.start, self.until, dataset.id in self.terms.plans)
+        monthly_file = dataset.id.startswith(CORE) and core.monthly(dataset.source_id)
+        late = core.PUBLISHED_AFTER if monthly_file else LATE
+        return _date_problem(span, self.start, self.until, dataset.id in self.terms.plans, late)
 
     def check(self, term: Term) -> None:
         dataset = load(self.conn, term.dataset)

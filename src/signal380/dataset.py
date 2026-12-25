@@ -10,7 +10,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
-from signal380 import catalogue, sources
+from signal380 import catalogue, core, sources
+from signal380.core import FRESH, MAX_DOWNLOADS, SETTLED, WINDOW
 from signal380.query import Fetch, Query, Row
 from signal380.readings import load_readings, unit_of
 from signal380.rules import BRUSSELS
@@ -29,11 +30,13 @@ from signal380.shape import (
 Step = Literal["raw", "day", "month"]
 MAX_YEARS = 3  # raw values only
 MAX_ROWS = 200_000
-MAX_DOWNLOADS, WINDOW = 20, timedelta(minutes=10)
-FRESH, SETTLED = timedelta(minutes=60), timedelta(days=45)
 PREVIEW = 20
 NO_UNIT = "unit not given by the source"
-CREDITS = {"elia": "Elia Open Data, CC BY 4.0", "entsoe": "ENTSO-E Transparency Platform"}
+CREDITS = {
+    "elia": "Elia Open Data, CC BY 4.0",
+    "entsoe": "ENTSO-E Transparency Platform",
+    "worldbank": "World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0",
+}
 NUMBERS = ("int", "double")
 
 STORED = """SELECT fetched_at, start, "end" FROM chunk
@@ -202,8 +205,11 @@ def _load(
     """The rows of a query, when their parts were fetched, and notes. Without `fetch` only
     what is stored is read."""
     now, step = now or datetime.now(UTC), query.step
-    fetched, notes = [text(now)], []
+    fetched, notes = [text(now)], list[str]()
     if query.dataset.id.startswith("core:"):
+        if fetch:
+            fetched, notes = core.fill(conn, query.dataset.id, query.dataset.source_id, start, end,
+                                       fetch=fetch, raw_dir=raw_dir, now=now)  # fmt: skip
         found = _core(conn, query.dataset.id.removeprefix("core:"), start, end)
         local = True
     else:
@@ -237,6 +243,15 @@ def _provenance(query: Query) -> dict[str, str | None]:
     }
 
 
+def _whole_months(query: Query, start: date) -> date:
+    """A monthly series has no finer step, and its first month counts in full."""
+    if not query.dataset.id.startswith("core:") or not core.monthly(query.dataset.source_id):
+        return start
+    if query.step != "month":
+        raise sources.SourceError("this series has one value per month; use step 'month'")
+    return start.replace(day=1)
+
+
 def get_data(
     conn: sqlite3.Connection,
     dataset_id: str,
@@ -253,6 +268,7 @@ def get_data(
     """Values of one field for Brussels days `start` to `end`, both included."""
     now = now or datetime.now(UTC)
     query, unit = _query(conn, dataset_id, field, filters, step)
+    start = _whole_months(query, start)
     _check_size(query, start, end)
     rows, fetched, extra = _load(conn, query, start, end, fetch=fetch, raw_dir=raw_dir, now=now)
     if split_values:

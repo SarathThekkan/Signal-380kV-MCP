@@ -1,6 +1,7 @@
 """The catalogue of datasets, read from the recorded Elia catalogue of 24 December 2026."""
 
 import sqlite3
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -19,7 +20,7 @@ def filled(conn: sqlite3.Connection, elia: Elia, tmp_path: Path) -> sqlite3.Conn
 def test_refresh_stores_every_dataset(conn: sqlite3.Connection, elia: Elia, tmp_path: Path) -> None:
     assert catalogue.refresh(conn, fetch=elia.fetch, raw_dir=tmp_path) == 110
     ids = {r[0] for r in conn.execute("SELECT id FROM dataset")}
-    assert len(ids) == 112 and {"core:day_ahead_price", "core:load_actual", "ods026"} <= ids
+    assert len(ids) == 113 and {"core:day_ahead_price", "core:gas_price_europe", "ods026"} <= ids
 
 
 def test_fields_carry_unit_and_meaning(filled: sqlite3.Connection) -> None:
@@ -61,7 +62,7 @@ def test_a_failed_refresh_keeps_the_old_catalogue(
     elia.failure = failure
     with pytest.raises(sources.SourceError):
         catalogue.refresh(filled, fetch=elia.fetch, raw_dir=tmp_path)
-    assert filled.execute("SELECT COUNT(*) FROM dataset").fetchone()[0] == 112
+    assert filled.execute("SELECT COUNT(*) FROM dataset").fetchone()[0] == 113
 
 
 def test_a_dataset_that_elia_removed_is_gone_after_a_refresh(
@@ -107,6 +108,18 @@ def test_a_dataset_without_dates_has_no_coverage(
 ) -> None:
     found = catalogue.coverage(filled, "ods121", fetch=elia.fetch, raw_dir=tmp_path)
     assert found == (None, None) and elia.asked == []
+
+
+def test_a_new_own_dataset_shows_before_the_next_refresh(
+    conn: sqlite3.Connection, elia: Elia, tmp_path: Path
+) -> None:
+    catalogue.refresh(conn, fetch=elia.fetch, raw_dir=tmp_path)
+    conn.execute("UPDATE dataset SET refreshed_at = ?", (datetime.now(UTC).isoformat(),))
+    conn.execute("DELETE FROM dataset WHERE id = 'core:gas_price_europe'")  # as before an update
+    conn.commit()
+    elia.asked.clear()
+    catalogue.ensure(conn, fetch=elia.fetch, raw_dir=tmp_path)
+    assert catalogue.load(conn, "core:gas_price_europe") is not None and elia.asked == []
 
 
 def test_coverage_of_a_stored_series_comes_from_the_database(

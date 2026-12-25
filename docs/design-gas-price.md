@@ -1,4 +1,4 @@
-# Design: gas price (M5), for approval
+# Design: gas price (M5), approved 25 December 2026
 
 ## Intent
 

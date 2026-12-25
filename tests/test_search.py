@@ -150,12 +150,12 @@ def test_an_end_before_the_start_is_refused(find: Find) -> None:
 
 
 def test_the_gap_row_holds_only_the_search(find: Find, conn: sqlite3.Connection) -> None:
-    find("gas price", "2026-12-01", "2026-12-31", "Belgium")
+    find("coal price", "2026-12-01", "2026-12-31", "Belgium")
     (row,) = gaps(conn)
     assert set(row.keys()) == {
         "id", "asked_at", "quantity", "place", "start", "end", "role", "why"
     }  # fmt: skip
-    assert (row["quantity"], row["place"], row["start"]) == ("gas price", "Belgium", "2026-12-01")
+    assert (row["quantity"], row["place"], row["start"]) == ("coal price", "Belgium", "2026-12-01")
 
 
 def test_a_source_that_is_not_set_up_is_named(find: Find, conn: sqlite3.Connection) -> None:

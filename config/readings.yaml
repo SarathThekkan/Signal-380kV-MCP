@@ -51,5 +51,8 @@ readings:
      source_url: "https://opendata.elia.be/explore/dataset/ods009/", checked_on: 2026-12-25}
   - {dataset: "core:day_ahead_price", field: value, kind: price,
      source_url: "https://transparency.entsoe.eu/", checked_on: 2026-12-25}
+  - {dataset: "core:gas_price_europe", field: value, kind: price,
+     note: "Gas: Dutch TTF, monthly average in US dollars; the World Bank names Bloomberg and World Gas Intelligence as sources.",
+     source_url: "https://www.worldbank.org/en/research/commodity-markets", checked_on: 2026-12-25}
   - {dataset: "core:load_actual", field: value, kind: power,
      source_url: "https://transparency.entsoe.eu/", checked_on: 2026-12-25}
