@@ -105,3 +105,30 @@ def test_an_unknown_option_is_refused(get: Get) -> None:
         of(get, "usage_rate", nemo(get, Y2026))
     with pytest.raises(ValueError, match="colour"):
         of(get, "summary", nemo(get, Y2026), colour="red")
+
+
+def test_chooz_days(get: Get) -> None:
+    chosen = get("ods026", FLOW, Y2026, controlarea="France")
+    event = {"start": "2026-12-16T13:00", "end": "2026-12-19T13:30"}
+    found = numbers(of(get, "around_event", chosen.data_id, **event))
+    got = [found[f"2026-12-{day}:net_import"].value for day in range(15, 20)]
+    assert got == pytest.approx([416, 737, 849, 120, 2421], abs=1)
+
+
+def test_only_four_periods_reached_5000(get: Get) -> None:
+    chosen = get("ods134", "imbalanceprice", DECEMBER)
+    result = of(get, "similar_events", chosen.data_id, level=5000)
+    found = numbers(result)
+    assert found["count"].value == 4
+    assert all(found[f"latest{i}"].start.startswith("2026-12-07") for i in range(1, 5))
+    assert any("2026-12-01 to 2026-12-23" in note for note in result.notes)
+
+
+def test_two_years_are_compared_on_the_same_dates(get: Get) -> None:
+    ids = [get("ods026", FLOW, p, controlarea="France").data_id for p in (Y2026, Y2025)]
+    found = numbers(of(get, "compare_periods", *ids))
+    assert found["later:net"].value == pytest.approx(13.46, abs=0.01)
+    assert found["earlier:net"].value == pytest.approx(9.9, abs=0.05)
+    assert found["net:difference"].value == pytest.approx(
+        found["later:net"].value - found["earlier:net"].value, abs=0.001
+    )

@@ -46,6 +46,7 @@
 | `src/signal380/shape.py` | Rows per day or month, gaps, notes |
 | `src/signal380/messages.py` | Latest active version of outage messages, joined outages |
 | `src/signal380/methods.py` | Pure calculations |
+| `src/signal380/compare.py` | Comparing periods, events and series |
 | `src/signal380/analysis.py` | Loads selections, runs a method, stores results with refs |
 | `src/signal380/scenarios.py` | "What if" calculations |
 | `src/signal380/plots.py` | Chart specifications from stored results |

@@ -2,7 +2,7 @@
 
 import itertools
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -39,6 +39,16 @@ class Series(BaseModel):
     rows: list[dict[str, Any]]
     missing: int = 0  # of the whole selection; used where the rows do not carry it
     doubtful: int = 0
+    first: date | None = None  # Brussels days the data covers, needed for day and month rows
+    last: date | None = None
+
+
+def bucket_days(key: str) -> tuple[date, date]:
+    """The first and last day of a day or month bucket."""
+    first = date.fromisoformat(key if len(key) == 10 else f"{key}-01")
+    if len(key) == 10:
+        return first, first
+    return first, (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
 
 
 def _after(ts: str, minutes: int) -> str:
@@ -46,11 +56,14 @@ def _after(ts: str, minutes: int) -> str:
     return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _span(rows: list[dict[str, Any]], raw: bool) -> tuple[str, str]:
-    if not raw:
-        return min(r["bucket"] for r in rows), max(r["bucket"] for r in rows)
-    last = max(rows, key=lambda r: r["ts"])
-    return min(r["ts"] for r in rows), _after(last["ts"], last["minutes"] or 0)
+def _span(s: Series, rows: list[dict[str, Any]]) -> tuple[str, str]:
+    """From and to: UTC times for periods, Brussels days for day and month rows."""
+    if s.step != "raw":
+        first = bucket_days(min(r["bucket"] for r in rows))[0]
+        last = bucket_days(max(r["bucket"] for r in rows))[1]
+        return str(max(first, s.first or first)), str(min(last, s.last or last))
+    latest = max(rows, key=lambda r: r["ts"])
+    return min(r["ts"] for r in rows), _after(latest["ts"], latest["minutes"] or 0)
 
 
 def _gaps(s: Series, rows: list[dict[str, Any]]) -> int:
@@ -74,7 +87,7 @@ def _doubtful(s: Series, rows: list[dict[str, Any]]) -> int:
 
 def _number(s: Series, rows: list[dict[str, Any]], key: str, label: str, value: float,
             unit: str) -> Number:  # fmt: skip
-    start, end = _span(rows, s.step == "raw")
+    start, end = _span(s, rows)
     return Number(key=key, label=label, value=round(value, 6), unit=unit, start=start, end=end,
                   missing=_gaps(s, rows), doubtful=_doubtful(s, rows))  # fmt: skip
 
