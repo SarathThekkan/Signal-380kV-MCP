@@ -25,7 +25,7 @@ Link for each: `https://opendata.elia.be/explore/dataset/<id>/`
 | 2 | `ods201` `generatedpower` | Generation in Belgium per fuel | MW | 15 min | Never negative | [ ] |
 | 3 | `ods001` `totalload` | Total load on the Belgian grid, losses included | MW (**Elia writes `0`**) | 15 min | Consumption | [ ] |
 | 4 | `ods134` `imbalanceprice` | Price for settling imbalances | EUR/MWh | 15 min | Can be negative | [ ] |
-| 4 | `ods134` `systemimbalance` | Imbalance of the Belgian system | MW | 15 min | **Negative = shortage**, positive = surplus | [ ] |
+| 4 | `ods134` `systemimbalance` | Imbalance of the Belgian system | MW | 15 min | **Negative = shortage**, positive = surplus; −25 to +25 MW counts as balanced | [ ] |
 | 5 | `ods202` | Outage messages of power plants over 100 MW | MW | From start to end | `technicalpmax` minus `availablepowerduringoutage` = lost capacity | [ ] |
 | 6 | `ods203` | Outage messages of the 380/220 kV grid | none | From start to end | Future dates are indicative (Elia's words) | [ ] |
 | 7 | `ods031` `measured` | Wind generation, measured and scaled up | MW | 15 min | Small negative values occur (lowest −85) | [ ] |
@@ -69,7 +69,7 @@ of the next month.
 | 3 | `ods203` without `id`: an `Active` and a `Cancelled` row for the same outage cannot be linked for certain | Drop an outage if a `Cancelled` row has the same asset, start and end, and say that older data is less certain | |
 | 4 | `ods202`: 291 rows have more available power than the unit's maximum | Count the lost capacity as 0 there, and say how many rows | |
 | 5 | `ods074` has two totals, "BE area" (actions activated in the Belgian area) and "BE system" (actions for the Belgian system). Since 2019 they differ: 16.0 and 15.4 million EUR | Use "BE area" and name it in the answer | |
-| 6 | `ods134` `systemimbalance`: Elia's description gives no sign. The data does: below −500 MW the price averaged 497 EUR/MWh, above 500 MW it averaged −395 | Negative = shortage | |
+| 6 | `ods134` `systemimbalance`: the field description gives no sign. Elia's [imbalance price page](https://www.elia.be/en/electricity-market-and-system/imbalance-price-explanation-methodology) does: when it is positive, Elia activates downward reserves. The data agrees: below −500 MW the price averaged 497 EUR/MWh, above 500 MW it averaged −395. The page also says the price formula will change | Negative = shortage | |
 
 ## Not in the ten
 
