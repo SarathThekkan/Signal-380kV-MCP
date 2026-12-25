@@ -1,0 +1,49 @@
+# How to read each dataset: docs/readings.md, checked by the owner on 25 December 2026.
+# field: null for message datasets. whole: the rows that hold the total, the others are parts of it.
+# split_values: how many values split_by has, to estimate the size of a download.
+version: 1
+readings:
+  - {dataset: ods026, field: physicalflowatborder, kind: power, positive_means: export,
+     split_by: controlarea, split_values: 5, warn_above: 6000,
+     source_url: &flows "https://opendata.elia.be/explore/dataset/ods026/", checked_on: 2026-12-25}
+  - {dataset: ods160, field: physicalflowatborder, kind: power, positive_means: export,
+     split_by: controlarea, split_values: 5, warn_above: 6000,
+     source_url: "https://opendata.elia.be/explore/dataset/ods160/", checked_on: 2026-12-25}
+  - {dataset: ods201, field: generatedpower, kind: power, split_by: fueltypeentsoe, split_values: 12,
+     source_url: "https://opendata.elia.be/explore/dataset/ods201/", checked_on: 2026-12-25}
+  - {dataset: ods001, field: totalload, kind: power, unit: MW,
+     source_url: "https://opendata.elia.be/explore/dataset/ods001/", checked_on: 2026-12-25}
+  - {dataset: ods134, field: imbalanceprice, kind: price, quality_field: qualitystatus,
+     source_url: "https://opendata.elia.be/explore/dataset/ods134/", checked_on: 2026-12-25}
+  - {dataset: ods134, field: systemimbalance, kind: power, quality_field: qualitystatus,
+     source_url: "https://www.elia.be/en/electricity-market-and-system/imbalance-price-explanation-methodology",
+     checked_on: 2026-12-25}
+  - {dataset: ods162, field: imbalanceprice, kind: price, quality_field: qualitystatus,
+     source_url: "https://opendata.elia.be/explore/dataset/ods162/", checked_on: 2026-12-25}
+  - {dataset: ods162, field: systemimbalance, kind: power, quality_field: qualitystatus,
+     source_url: "https://opendata.elia.be/explore/dataset/ods162/", checked_on: 2026-12-25}
+  - {dataset: ods202, field: null, kind: messages, message_id: mrid, version: version,
+     status: {field: outagestatus, keep: Active},
+     source_url: "https://opendata.elia.be/explore/dataset/ods202/", checked_on: 2026-12-25}
+  - {dataset: ods203, field: null, kind: messages, message_id: id, version: version,
+     status: {field: outagestatus, keep: Active},
+     source_url: "https://opendata.elia.be/explore/dataset/ods203/", checked_on: 2026-12-25}
+  - {dataset: ods031, field: measured, kind: power,
+     source_url: "https://opendata.elia.be/explore/dataset/ods031/", checked_on: 2026-12-25}
+  - {dataset: ods032, field: measured, kind: power, whole: {region: Belgium},
+     source_url: "https://opendata.elia.be/explore/dataset/ods032/", checked_on: 2026-12-25}
+  - {dataset: ods209, field: measured_upscaled, kind: power, unit: MW,
+     whole: {region: Belgium, gridconnectiontype: Total},
+     source_url: "https://opendata.elia.be/explore/dataset/ods209/", checked_on: 2026-12-25}
+  - {dataset: ods074, field: congbearea_redispatchingandcountertrading, kind: cost,
+     source_url: "https://opendata.elia.be/explore/dataset/ods074/", checked_on: 2026-12-25}
+  - {dataset: ods192, field: production, kind: intensity,
+     source_url: "https://opendata.elia.be/explore/dataset/ods192/", checked_on: 2026-12-25}
+  - {dataset: ods192, field: consumption, kind: intensity,
+     source_url: "https://opendata.elia.be/explore/dataset/ods192/", checked_on: 2026-12-25}
+  - {dataset: ods009, field: nettransfercapacity, kind: capacity, split_by: direction, split_values: 2,
+     source_url: "https://opendata.elia.be/explore/dataset/ods009/", checked_on: 2026-12-25}
+  - {dataset: "core:day_ahead_price", field: value, kind: price,
+     source_url: "https://transparency.entsoe.eu/", checked_on: 2026-12-25}
+  - {dataset: "core:load_actual", field: value, kind: power,
+     source_url: "https://transparency.entsoe.eu/", checked_on: 2026-12-25}

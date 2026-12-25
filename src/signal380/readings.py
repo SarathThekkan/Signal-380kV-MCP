@@ -1,15 +1,22 @@
-"""How to read the data: everyday words for datasets and places, from config/terms.yaml."""
+"""How to read the data: everyday words for datasets and places (config/terms.yaml) and the meaning,
+unit and direction of each dataset (config/readings.yaml)."""
 
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
+from typing import Literal
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from signal380 import sources
 
 TERMS = sources.REGISTER.with_name("terms.yaml")
+READINGS = sources.REGISTER.with_name("readings.yaml")
+Kind = Literal[
+    "power", "energy", "price", "cost", "capacity", "count", "share", "intensity", "messages"
+]
 
 
 def _split(text: str) -> list[str]:
@@ -59,3 +66,62 @@ class Terms(BaseModel):
 
 def load_terms(path: Path = TERMS) -> Terms:
     return Terms.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+class Status(BaseModel):
+    field: str
+    keep: str
+
+
+class Reading(BaseModel):
+    """What one field of a dataset means, as checked by the owner."""
+
+    dataset: str
+    field: str | None
+    kind: Kind
+    split_by: str | None = None  # values of this field are kept apart
+    split_values: int = 1  # how many there are
+    unit: str | None = None  # only where the source gives none or a wrong one
+    whole: dict[str, str] = {}  # rows that hold the total; the others are parts of it
+    positive_means: Literal["export", "import"] | None = None
+    warn_above: float | None = None  # a size that looks wrong
+    message_id: str | None = None
+    version: str | None = None
+    status: Status | None = None
+    quality_field: str | None = None
+    source_url: str
+    checked_on: date
+
+    @model_validator(mode="after")
+    def _complete(self) -> "Reading":
+        if self.kind == "messages" and not (self.message_id and self.version and self.status):
+            raise ValueError("messages need message_id, version and status")
+        if self.kind == "power" and self.unit not in (None, "MW"):
+            raise ValueError("power is read in MW")
+        return self
+
+    def with_whole(self, filters: dict[str, str]) -> dict[str, str]:
+        """The reader's filters, and the total rows where the reader chose nothing."""
+        return {**self.whole, **filters}
+
+
+class _Readings(BaseModel):
+    readings: list[Reading]
+
+
+def load_readings(path: Path = READINGS) -> dict[tuple[str, str | None], Reading]:
+    found: dict[tuple[str, str | None], Reading] = {}
+    rows = _Readings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8"))).readings
+    for row in rows:
+        if (row.dataset, row.field) in found:
+            raise ValueError(f"{row.dataset} {row.field} is listed twice")
+        found[(row.dataset, row.field)] = row
+    return found
+
+
+def unit_of(reading: Reading, source_unit: str | None) -> str | None:
+    """The unit of a field: the checked one, else the source's. Power must be MW."""
+    unit = reading.unit or source_unit
+    if reading.kind == "power" and unit != "MW":
+        raise ValueError(f"{reading.dataset} {reading.field}: power is read in MW, not {unit}")
+    return unit

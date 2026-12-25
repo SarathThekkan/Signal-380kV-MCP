@@ -21,17 +21,17 @@ Link for each: `https://opendata.elia.be/explore/dataset/<id>/`
 
 | # | Dataset and field | Meaning | Unit | Period | Direction or sign | Checked |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `ods026` `physicalflowatborder` | Physical flow on one border | MW | 15 min | **Positive = export from Belgium**, negative = import (Elia's words) | [ ] |
-| 2 | `ods201` `generatedpower` | Generation in Belgium per fuel | MW | 15 min | Never negative | [ ] |
-| 3 | `ods001` `totalload` | Total load on the Belgian grid, losses included | MW (**Elia writes `0`**) | 15 min | Consumption | [ ] |
-| 4 | `ods134` `imbalanceprice` | Price for settling imbalances | EUR/MWh | 15 min | Can be negative | [ ] |
-| 4 | `ods134` `systemimbalance` | Imbalance of the Belgian system | MW | 15 min | **Negative = shortage**, positive = surplus; −25 to +25 MW counts as balanced | [ ] |
-| 5 | `ods202` | Outage messages of power plants over 100 MW | MW | From start to end | `technicalpmax` minus `availablepowerduringoutage` = lost capacity | [ ] |
-| 6 | `ods203` | Outage messages of the 380/220 kV grid | none | From start to end | Future dates are indicative (Elia's words) | [ ] |
-| 7 | `ods031` `measured` | Wind generation, measured and scaled up | MW | 15 min | Small negative values occur (lowest −85) | [ ] |
-| 8 | `ods032` `measured` until 25 Oct 2026, `ods209` `measured_upscaled` after | Solar generation, measured and scaled up | MW (`ods209` field has no unit; Elia's description says MW) | 15 min | Never negative | [ ] |
-| 9 | `ods074` `congbearea_redispatchingandcountertrading` | Net cost of solving congestion in the Belgian area | EUR | 1 month | Positive = cost, negative = income | [ ] |
-| 10 | `ods192` `production` and `consumption` | CO2 per kWh produced in Belgium, and per kWh used | g CO2eq/kWh | 1 hour | | [ ] |
+| 1 | `ods026` `physicalflowatborder` | Physical flow on one border | MW | 15 min | **Positive = export from Belgium**, negative = import (Elia's words) | [x] |
+| 2 | `ods201` `generatedpower` | Generation in Belgium per fuel | MW | 15 min | Never negative | [x] |
+| 3 | `ods001` `totalload` | Total load on the Belgian grid, losses included | MW (**Elia writes `0`**) | 15 min | Consumption | [x] |
+| 4 | `ods134` `imbalanceprice` | Price for settling imbalances | EUR/MWh | 15 min | Can be negative | [x] |
+| 4 | `ods134` `systemimbalance` | Imbalance of the Belgian system | MW | 15 min | **Negative = shortage**, positive = surplus; −25 to +25 MW counts as balanced | [x] |
+| 5 | `ods202` | Outage messages of power plants over 100 MW | MW | From start to end | `technicalpmax` minus `availablepowerduringoutage` = lost capacity | [x] |
+| 6 | `ods203` | Outage messages of the 380/220 kV grid | none | From start to end | Future dates are indicative (Elia's words) | [x] |
+| 7 | `ods031` `measured` | Wind generation, measured and scaled up | MW | 15 min | Small negative values occur (lowest −85) | [x] |
+| 8 | `ods032` `measured` until 25 Oct 2026, `ods209` `measured_upscaled` after | Solar generation, measured and scaled up | MW (`ods209` field has no unit; Elia's description says MW) | 15 min | Never negative | [x] |
+| 9 | `ods074` `congbearea_redispatchingandcountertrading` | Net cost of solving congestion in the Belgian area | EUR | 1 month | Positive = cost, negative = income | [x] |
+| 10 | `ods192` `production` and `consumption` | CO2 per kWh produced in Belgium, and per kWh used | g CO2eq/kWh | 1 hour | | [x] |
 
 ### How to add them up
 

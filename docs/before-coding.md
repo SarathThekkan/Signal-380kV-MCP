@@ -21,7 +21,7 @@ Short documents, one or two pages each. Tick a line when the owner has approved 
 
 ## Before M2 starts
 
-- [ ] `docs/readings.md`: meaning, unit and direction of the ten most used datasets, checked by the owner against Elia's descriptions.
+- [x] `docs/readings.md`: meaning, unit and direction of the ten most used datasets, checked by the owner against Elia's descriptions. Checked on 25 December 2026.
 
 ## Later, not needed now
 
